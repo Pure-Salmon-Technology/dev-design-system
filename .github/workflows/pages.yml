@@ -36,7 +36,11 @@ jobs:
 
       - run: npm ci
 
+      # Pages serves the site at /<repository name>/, so take the path from the
+      # repository. Renaming the repository then does not break the site.
       - run: npx turbo run build --filter=docs
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
       # Pages runs Jekyll by default, and Jekyll skips directories starting with
       # an underscore — which silently drops the whole _next folder and serves a
