@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const variants: Variant[] = [
   {
@@ -28,7 +29,7 @@ const variants: Variant[] = [
     name: 'Rows-per-page select',
     platform: 'Desktop',
     description:
-      'A native <select> restyled to match. It keeps native semantics: and the theme sets color-scheme so the OS paints the popup to match the skin instead of a light backdrop under light text.',
+      'A native <select> restyled to match. It keeps native semantics, and the theme sets color-scheme so the OS paints the popup to match the skin instead of a light backdrop under light text.',
     preview: (
       <div className="inline-flex items-center gap-2 text-[13px] text-slate-600">
         Rows per page
@@ -57,7 +58,7 @@ const variants: Variant[] = [
     name: 'Stacked enum list',
     platform: 'Desktop',
     description:
-      'When there are many or long options, a dropdown becomes a guessing game. Use a full-width radio list instead: the selected row takes a cyan border and primary-bg fill.',
+      'For many or long options, use a full-width radio list instead: the selected row takes a cyan border and primary-bg fill.',
     preview: (
       <div className="flex w-[420px] flex-col gap-1.5">
         {[
@@ -173,8 +174,8 @@ export default function SelectPage() {
       intro={
         <>
           Choosing one value from a known set. Short lists use a dropdown; long or wordy lists use
-          a stacked radio list on desktop and a full-height option sheet on mobile, because a
-          native popup hides its options until you commit to opening it.
+          a stacked radio list, so all options are visible.
+          <Mobile> On mobile the list opens as a full-height option sheet.</Mobile>
         </>
       }
       variants={variants}
@@ -185,12 +186,11 @@ export default function SelectPage() {
           <>
             Any theme that restyles a native <code className="font-mono text-[12px]">select</code>{' '}
             must also set <code className="font-mono text-[12px]">color-scheme</code>. Without it the
-            OS paints a light popup behind light text; the rows-per-page picker was unreadable in
-            dark mode for exactly this reason.
+            OS paints a light popup behind light text, which is unreadable in dark mode.
           </>,
           <>
             Past roughly five options, or any option longer than a few words, switch to the stacked
-            list. The dropdown stops being a shortcut once you have to open it to read it.
+            list.
           </>,
           <>Selection is border + fill + a check glyph; never fill alone.</>,
         ],

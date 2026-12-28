@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const Chevron = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#666F7D" strokeWidth="2" strokeLinecap="round" className="shrink-0">
@@ -12,7 +13,7 @@ const variants: Variant[] = [
     name: 'Mobile · list row',
     platform: 'Mobile',
     description:
-      'The workhorse of the phone build. A 38px icon tile, a two-line text block, and a trailing region for a value, badge or chevron. Rows divide on slate-100 inside a 16px-radius card.',
+      'The most used row on the phone. A 38px icon tile, a two-line text block, and a trailing region for a value, badge or chevron. Rows divide on slate-100 inside a 16px-radius card.',
     preview: (
       <PhoneFrame>
         {[
@@ -189,8 +190,8 @@ export default function ListRowPage() {
       title="List row"
       intro={
         <>
-          The mobile build&rsquo;s equivalent of a table row, and the desktop pattern for anything
-          that drills in. A row is a single target with a clear leading identity, a truncating
+          For lists where a click opens more detail.
+          <Mobile> On mobile it replaces the table row.</Mobile> A row is a single target with a clear leading identity, a truncating
           subtitle, and a trailing region that never competes with the title.
         </>
       }
@@ -200,12 +201,10 @@ export default function ListRowPage() {
         heading: 'Rules',
         items: [
           <>
-            The subtitle truncates; the title does not. If both can shrink, the row loses its
-            identity at exactly the width where you most need it.
+            The subtitle truncates; the title does not.
           </>,
           <>
-            The last row drops its divider. A hairline sitting against the card edge reads as a
-            rendering fault.
+            The last row drops its divider.
           </>,
           <>
             Rows are 48px minimum, and the tappable region is the whole row; never just the

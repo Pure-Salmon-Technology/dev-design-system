@@ -5,6 +5,7 @@ import Link from 'next/link'
 import CodeBlock from '../../../components/CodeBlock'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { asset } from '../../../components/asset'
+import { inScope, mobileItems } from '../../../components/scope'
 
 const styleClass = `{
   "base": {
@@ -131,7 +132,7 @@ export default function IgnitionPage() {
       <h2 className="mt-10 text-base font-bold text-ink">1 · The theme file</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         Tokens become CSS custom properties on <code className="font-mono text-xs">:root</code>,
-        with an <code className="font-mono text-xs">--njord-</code> prefix so they never collide
+        with an <code className="font-mono text-xs">--njord-</code>{' '}prefix so they never collide
         with Ignition&rsquo;s own variables. This is the complete file; copy or download it, drop it
         on the gateway, and every token in this system is available to every view.
       </p>
@@ -154,7 +155,7 @@ export default function IgnitionPage() {
             <code className="font-mono text-[12px]">config.json</code> and{' '}
             <code className="font-mono text-[12px]">resource.json</code>.
           </p>
-          <p>Three ways this bites, all of which fail quietly rather than loudly:</p>
+          <p>Three common mistakes. None of them shows an error:</p>
           <ul className="space-y-1.5">
             {[
               <>
@@ -188,8 +189,7 @@ export default function IgnitionPage() {
             <code className="font-mono text-[12px]">
               /data/api/v1/resources/com.inductiveautomation.perspective/themes/copy-base-themes
             </code>
-            , then confirm the relative import path resolves on your install: the docs and the
-            field reports differ on it, so verify rather than trust either.
+            , then confirm the relative import path resolves on your install, because sources disagree on it.
           </p>
         </div>
       </div>
@@ -277,7 +277,7 @@ export default function IgnitionPage() {
         <code className="font-mono text-xs">hover</code>,{' '}
         <code className="font-mono text-xs">active</code>,{' '}
         <code className="font-mono text-xs">focus</code> and{' '}
-        <code className="font-mono text-xs">disabled</code> variants; which is exactly the set the
+        <code className="font-mono text-xs">disabled</code> variants, which is exactly the set the
         web build uses. Values are <code className="font-mono text-xs">var()</code> references, never
         literals.
       </p>
@@ -291,7 +291,7 @@ export default function IgnitionPage() {
       <h2 className="mt-10 text-base font-bold text-ink">5 · Severity in one expression</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         Severity drives badges, dots, rails and row tints. Bind the class name once and every
-        component that shows severity stays consistent; including when the ramp is re-tuned.
+        component that shows severity stays consistent, including when the ramp is re-tuned.
       </p>
       <CodeBlock label="Expression binding → props.style.classes" code={bindingExample} />
 
@@ -312,7 +312,7 @@ export default function IgnitionPage() {
         ready to copy. Build them in this order and nothing later is blocked.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
-        {Object.entries(ignitionSpecs).map(([slug, spec], i) => (
+        {Object.entries(ignitionSpecs).filter(([slug]) => inScope(`/components/${slug}`)).map(([slug, spec], i) => (
           <Link
             key={slug}
             href={`/components/${slug}`}
@@ -357,10 +357,10 @@ export default function IgnitionPage() {
               <code className="font-mono text-[12px]">ia.container.coord</code> for SCADA mimics,
               where absolute geometry is the point.
             </>,
-            <>
+            ...mobileItems(<>
               Perspective mobile sessions get the mobile variants. Do not scale the desktop view
               down; the layouts are rebuilt, not reflowed.
-            </>,
+            </>),
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
               <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />

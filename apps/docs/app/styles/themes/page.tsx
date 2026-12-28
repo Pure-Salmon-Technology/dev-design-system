@@ -140,7 +140,7 @@ export default function ThemesPage() {
               without destroying its meaning: they mark it with a left rail instead.
             </>,
             <>
-              All three skins are AA-clean. A theme is never an excuse to drop contrast.
+              All three skins are AA-clean.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

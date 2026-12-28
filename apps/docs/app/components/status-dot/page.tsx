@@ -121,8 +121,7 @@ export default function StatusDotPage() {
       intro={
         <>
           The smallest status marker in the system: a 9px filled circle, always paired with a
-          label. It appears inline in lists, inside connection pills, and as a 3px (desktop) or 4px
-          (mobile) rail on the leading edge of a row.
+          label. It appears inline in lists, inside connection pills, and as a 3px rail on the leading edge of a row.
         </>
       }
       variants={variants}
@@ -133,10 +132,8 @@ export default function StatusDotPage() {
           <>
             <strong className="font-semibold text-ink">Equipment runs on three states, not
             two.</strong> Green running, <strong>amber in service but stopped</strong>, grey out
-            of service. The amber case is the only one worth walking over to: a stopped machine
-            that is still in service is a decision waiting to be made, while one taken out of
-            service is already accounted for. Collapsing the two into a single &ldquo;not
-            running&rdquo; grey hides the only one that needs an operator.
+            of service. Amber is the one to check: the machine should be available but is not
+            running. Never show amber and grey as one &ldquo;not running&rdquo; colour.
           </>,
           <>
             Where one symbol stands for several identical machines, carry the multiplicity as a{' '}
@@ -144,8 +141,7 @@ export default function StatusDotPage() {
             One drum filter drawn, three dots under it.
           </>,
           <>
-            The dot never travels alone. It is a redundancy cue beside a word, so the state survives
-            colour-blindness and monochrome printing; a bare dot is not a status.
+            Always put a word beside the dot, so the state is clear without colour.
           </>,
           <>
             Dots use the <code className="font-mono text-[12px]">sev-*</code> marks. Text beside them
@@ -153,8 +149,7 @@ export default function StatusDotPage() {
             most common contrast failure in the system.
           </>,
           <>
-            The 1px ink ring at 16% is not decoration; without it a bright dot dissolves into a
-            status-tint fill of the same hue.
+            The 1px ink ring at 16% keeps the dot visible on a background of the same colour.
           </>,
           <>
             In dark mode the ring flips to white at 20%, and in the legacy skin a dot inside a

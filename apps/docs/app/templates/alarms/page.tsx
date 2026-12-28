@@ -13,7 +13,7 @@ export default function AlarmsTemplatePage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Templates</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Alarms</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        The screen an operator lives on. Page header with tab strip, filter bar, alarm table, and a
+        The main alarm screen. Page header with tab strip, filter bar, alarm table, and a
         detail drawer that opens over the list without leaving it.
       </p>
 
@@ -148,9 +148,7 @@ it already handles shelving, acknowledgement and paging.`}
         ]}
         watchFor={[
           <>
-            <strong>Sort is priority, then age · never newest-first.</strong> This is the single
-            most common way this screen gets built wrong, and it is a safety property rather than a
-            preference.
+            <strong>Sort is priority, then age · never newest-first.</strong> This is a safety rule.
           </>,
           <>
             The drawer opens <em>over</em> the list. An operator who opens an alarm must not lose

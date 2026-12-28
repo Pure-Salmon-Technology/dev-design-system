@@ -6,7 +6,7 @@ const variants: Variant[] = [
     name: 'Annunciator ribbon',
     platform: 'Desktop',
     description:
-      'The persistent ISA-18.2 annunciator under the top bar. Two rows: severity + alarm name + actions on line one, tag / area / age on line two; so the alarm identity survives any viewport width.',
+      'The persistent ISA-18.2 annunciator under the top bar. Two rows: severity + alarm name + actions on line one, tag / area / age on line two.',
     preview: (
       <div className="w-[760px] overflow-hidden rounded-lg border border-slate-200">
         <div className="grid min-h-[56px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 border-b border-slate-200 border-l-4 border-l-critical bg-critical-bg py-2 pl-6 pr-5">
@@ -53,7 +53,7 @@ const variants: Variant[] = [
     name: 'Severity levels',
     platform: 'Desktop',
     description:
-      'The left border and background follow the severity ramp. Low and diagnostic fall back to the neutral slate-50 surface; they annunciate, but they do not colour the chrome.',
+      'The left border and background follow the severity ramp. Low and diagnostic fall back to the neutral slate-50 surface.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-lg border border-slate-200">
         {[
@@ -85,7 +85,7 @@ border-l-slate-400 bg-slate-50     {/* Low / Diagnostic */}`,
     name: 'All clear',
     platform: 'Desktop',
     description:
-      'The ribbon never disappears; an empty annunciator is indistinguishable from a broken one. It collapses to a 30px quiet line on the plain surface with no left rail.',
+      'The ribbon never disappears. With no alarms it collapses to a 30px quiet line on the plain surface with no left rail.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-lg border border-slate-200">
         <div className="flex min-h-[30px] items-center gap-2 border-l-4 border-l-transparent bg-white py-0 pl-6 pr-5">
@@ -159,7 +159,7 @@ export default function AlarmRibbonPage() {
       intro={
         <>
           The persistent annunciator required by ISA-18.2. It shows the single highest-priority
-          unacknowledged alarm plus a count of the rest, on every screen, and it is always present; even when there is nothing to annunciate.
+          unacknowledged alarm plus a count of the rest, on every screen, even when there are no alarms.
         </>
       }
       variants={variants}
@@ -169,22 +169,18 @@ export default function AlarmRibbonPage() {
         items: [
           <>
             <strong className="font-semibold text-ink">The ribbon owns unacknowledged.</strong>{' '}
-            It is the one surface that annunciates, which is why no screen carries a second alarm
-            line of its own; a third alarm surface was proposed for the department sheet and
-            rejected for exactly that reason.
+            Do not add a second alarm line to any screen.
           </>,
           <>
             <strong className="font-semibold text-ink">Severity earns height.</strong> Critical
-            keeps the full ribbon card. High and below collapse to a one-line strip of about 48px,
-            so a screen carrying several low alarms is not buried by its own annunciator. An alarm
-            newer than two minutes carries a <strong>New</strong> chip and pulses three times, then
-            stops: a pulse that never ends becomes furniture.
+            keeps the full ribbon card. High and below collapse to a one-line strip of about 48px. An alarm
+            newer than two minutes carries a <strong>New</strong> chip and pulses three times, then stops.
           </>,
           <>
             <strong className="font-semibold text-ink">Never state a consequence the alarm
-            philosophy has not approved.</strong> A generated &ldquo;what this means / respond
-            within&rdquo; line was built and pulled: the product must not invent process
-            explanations. This line needs the customer&rsquo;s own wording or it does not ship.
+            philosophy has not approved.</strong>{' '}Do not generate text such as &ldquo;what this
+            means&rdquo; or &ldquo;respond within&rdquo;. Use the customer&rsquo;s own approved
+            wording, or leave it out.
           </>,
           <>
             The ribbon is never removed. An all-clear state collapses it to a quiet line; hiding it
@@ -192,12 +188,10 @@ export default function AlarmRibbonPage() {
             broken&rdquo;.
           </>,
           <>
-            Below 980px the actions drop to their own row rather than squeezing the alarm name. The
-            identity of the alarm outranks the convenience of the buttons.
+            Below 980px the actions drop to their own row, so the alarm name keeps its space.
           </>,
           <>
-            The meta line uses a fixed 11px at slate-600. It sits on a critical or warning tint,
-            where slate-500 only reaches 4.12:1; and an em-relative size shrank it to 8.6px.
+            The meta line uses a fixed 11px at slate-600. It sits on a critical or warning tint, where slate-500 is too light to read (4.12:1).
           </>,
           <>
             Acknowledge is the ink button; everything else is a link. There is exactly one

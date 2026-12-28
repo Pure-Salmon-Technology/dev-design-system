@@ -6,7 +6,7 @@ const variants: Variant[] = [
     name: 'Empty table',
     platform: 'Desktop',
     description:
-      'The header stays; the body carries a single 13px slate-400 line at 34px vertical padding. It names the reason (filters, not data), so the operator knows which lever to pull.',
+      'The header stays; the body carries a single 13px slate-400 line at 34px vertical padding. It names the reason (filters, not data).',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-xl border border-slate-200 bg-white">
         <table className="w-full border-collapse">
@@ -40,7 +40,7 @@ const variants: Variant[] = [
     name: 'Empty with a way out',
     platform: 'Desktop',
     description:
-      'When the emptiness is caused by something the operator set, offer the reversal directly. A dead end with no action is a design failure, not an empty state.',
+      'When the emptiness is caused by something the operator set, offer the reversal directly.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3 border-b border-slate-200 px-5 py-4">
@@ -87,7 +87,7 @@ const variants: Variant[] = [
     name: 'All clear',
     platform: 'Mobile',
     description:
-      'A genuinely good empty state; nothing is wrong. It uses the success well rather than a neutral one, so it reads as reassurance rather than absence.',
+      'A genuinely good empty state; nothing is wrong. It uses the success well rather than a neutral one.',
     preview: (
       <PhoneFrame className="border-none bg-transparent shadow-none">
         <div className="px-[30px] py-[50px] text-center text-slate-400">
@@ -157,15 +157,14 @@ export default function EmptyStatePage() {
         items: [
           <>
             Never render a blank area. An empty table keeps its header; an empty screen keeps its
-            chrome. A blank region is indistinguishable from a failed load.
+            chrome. A blank area looks like a failed load.
           </>,
           <>
             State the <em>cause</em>. &ldquo;No alarms match these filters&rdquo; and &ldquo;No
             active alarms&rdquo; mean opposite things and must never share wording.
           </>,
           <>
-            All-clear uses the success well; nothing-yet uses the neutral slate well. Tone tells the
-            operator whether this is good news before they read a word.
+            All-clear uses the success well; nothing-yet uses the neutral slate well.
           </>,
           <>
             If the operator caused the emptiness, offer the reversal in the empty state itself.

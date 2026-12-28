@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const Check = ({ size = 11 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
@@ -162,8 +163,8 @@ export default function CheckboxPage() {
       intro={
         <>
           Multi-select uses a square checkbox; single-select uses a round radio. Both fill with
-          brand cyan when active. Desktop draws them at 16px / 14px; mobile scales the checkbox to
-          22px and always wraps it in a full row target.
+          brand cyan when active. They are drawn at 16px / 14px.
+          <Mobile> Mobile scales the checkbox to 22px and always wraps it in a full row target.</Mobile>
         </>
       }
       variants={variants}
@@ -173,15 +174,15 @@ export default function CheckboxPage() {
         items: [
           <>
             Square means &ldquo;any number&rdquo;, round means &ldquo;exactly one&rdquo;. Never mix
-            the shapes within one group; the shape is the affordance.
+            the shapes within one group.
           </>,
           <>
             A table header checkbox over a partial selection is <strong>indeterminate</strong>, not
             checked. Checked means every row on the page is selected.
           </>,
           <>
-            The tap target is the row, not the box. On mobile the row is 52px tall even though the
-            box is drawn at 22px.
+            The tap target is the row, not the box. 
+            <Mobile> On mobile the row is 52px tall even though the box is drawn at 22px.</Mobile>
           </>,
         ],
       }}

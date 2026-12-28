@@ -1,5 +1,6 @@
 import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { mobileItems } from '../../../components/scope'
 
 const variants: Variant[] = [
   {
@@ -110,7 +111,7 @@ const variants: Variant[] = [
     name: 'Search trigger',
     platform: 'Desktop',
     description:
-      'The top-bar entry point. It advertises the shortcut rather than hiding it, and sheds the label then the keycap as the bar narrows: the icon alone survives.',
+      'The top-bar entry point. It shows the shortcut. As the bar narrows, the label goes first, then the shortcut; the icon stays.',
     preview: (
       <div className="flex items-center gap-6">
         <button className="inline-flex h-[34px] items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-[13px] text-slate-500 hover:border-slate-300 hover:bg-white">
@@ -139,7 +140,7 @@ const variants: Variant[] = [
     name: 'No results',
     platform: 'Desktop',
     description:
-      'The palette keeps its input and footer and states the miss in the body. It never collapses to nothing: a shrinking panel under a typing cursor is disorienting.',
+      'The palette keeps its input and footer and states the miss in the body. It keeps its size when nothing is found.',
     preview: (
       <div className="flex w-full justify-center rounded-lg bg-[rgba(15,24,43,0.45)] p-8">
         <div className="flex w-[560px] flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
@@ -176,9 +177,7 @@ export default function CommandPalettePage() {
       title="Command palette"
       intro={
         <>
-          Keyboard-first navigation across screens, alarms, equipment and actions. It is the fastest
-          route to anywhere in the console, which is why the top bar advertises its shortcut instead
-          of hiding it behind an icon.
+          Keyboard-first navigation across screens, alarms, equipment and actions. The top bar shows its shortcut.
         </>
       }
       variants={variants}
@@ -195,13 +194,11 @@ export default function CommandPalettePage() {
             pixel as you arrow through the list.
           </>,
           <>
-            The footer keeps the keyboard map visible. A palette is a keyboard tool, and hiding its
-            keys defeats it.
+            The footer keeps the keyboard map visible.
           </>,
-          <>
-            There is no mobile counterpart. The phone uses the search bottom sheet, where the
-            keyboard already owns half the screen.
-          </>,
+          ...mobileItems(<>
+            There is no mobile counterpart. The phone uses the search bottom sheet.
+          </>),
         ],
       }}
     />

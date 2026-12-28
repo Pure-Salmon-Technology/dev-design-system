@@ -324,8 +324,7 @@ rebuilding the chrome on each screen.`}
         watchFor={[
           <>
             The ribbon is <strong>always mounted</strong>, including when nothing is in alarm; it
-            collapses to an all-clear line. A ribbon that disappears trains operators to stop
-            looking at that band.
+            collapses to an all-clear line.
           </>,
           <>
             The unacknowledged count on the Alarms nav item must come from the same query as the

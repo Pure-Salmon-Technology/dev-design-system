@@ -1,19 +1,20 @@
 import Link from 'next/link'
 
 import { spacing, layoutSpacing, clearance, shell, target } from '@njord/tokens'
+import { Mobile, scopedUse } from '../../../components/scope'
 
 // Both scales come from the token package, so a name shown here is a name that
 // actually ships in the theme file.
 const steps = Object.entries(spacing).map(([token, s]) => ({
   token,
   px: Number.parseInt(s.value, 10),
-  use: s.use,
+  use: scopedUse(s.use),
 }))
 
 const fluid = Object.entries(layoutSpacing).map(([token, s]) => ({
   token: `--${token}`,
   value: s.value,
-  use: s.use,
+  use: scopedUse(s.use),
 }))
 
 export default function SpacingPage() {
@@ -23,8 +24,7 @@ export default function SpacingPage() {
       <h1 className="text-2xl font-bold tracking-tight text-ink">Spacing</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
         A 2px base unit for component-level spacing, and a fluid clamp scale for layout. The shell
-        has no fixed width; gutters and gaps grow with the viewport so a 1920px monitor feels used
-        rather than stretched.
+        has no fixed width; gutters and gaps grow with the viewport so wide monitors are used well.
       </p>
 
       {/* ── Scale ── */}
@@ -33,13 +33,10 @@ export default function SpacingPage() {
         <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
           A few values are measured off a{' '}
           <strong className="font-semibold text-ink">neighbouring element</strong>, not off the
-          scale. Each keeps content out of the lane something else occupies; the tab bar, a
-          floating close button, the top of the viewport. Their value is dictated by that
-          neighbour&rsquo;s size, so rounding them onto the ladder would break the very thing they
-          exist to avoid.
+          scale. Each keeps content out of the lane something else occupies, such as a floating close button or the top of the screen. Do not round them to the scale.
         </p>
         <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-white">
-          {Object.entries(clearance).map(([token, c], i) => (
+          {Object.entries(clearance).filter(([, c]) => scopedUse(c.use)).map(([token, c], i) => (
             <div
               key={token}
               className={`flex flex-wrap items-baseline gap-x-3 px-4 py-2.5 ${
@@ -48,14 +45,14 @@ export default function SpacingPage() {
             >
               <span className="w-28 shrink-0 font-mono text-[11px] text-primary-text">{token}</span>
               <span className="w-36 shrink-0 font-mono text-xs text-slate-500">{c.value}</span>
-              <span className="text-[13px] text-slate-600">{c.use}</span>
+              <span className="text-[13px] text-slate-600">{scopedUse(c.use)}</span>
             </div>
           ))}
         </div>
         <p className="mt-3 text-[12px] leading-relaxed text-slate-600">
           They belong with the <code className="font-mono text-[11px]">env(safe-area-inset)</code>{' '}
-          exemption, not with spacing steps; and they are named for what they clear, never for
-          their number, so the name still reads true when the tab bar changes height. See{' '}
+          exemption, not with spacing steps, and they are named for what they clear, never for
+          their number, so the name is still right when the value changes. See{' '}
           <Link
             href="/patterns/empty-state"
             className="font-semibold text-primary-text hover:underline"
@@ -70,7 +67,7 @@ export default function SpacingPage() {
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
         Each step is named for its pixel value, <span className="font-mono text-xs">sp-14</span>{' '}
         is 14px. Reference it as <span className="font-mono text-xs">var(--njord-sp-14)</span> in
-        Perspective or <span className="font-mono text-xs">var(--sp-14)</span> on the web. The base
+        Perspective or <span className="font-mono text-xs">var(--sp-14)</span>{' '}on the web. The base
         is 2px rather than 4px because control interiors genuinely need 2, 6, 10 and 14: a
         segmented-control track, a badge, a button&rsquo;s optical padding. Forcing those onto a 4px
         grid makes chips and badges visibly fat.
@@ -126,6 +123,7 @@ export default function SpacingPage() {
         </pre>
       </div>
 
+      <Mobile>
       {/* ── Mobile ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Mobile spacing</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -149,6 +147,7 @@ export default function SpacingPage() {
           </div>
         ))}
       </div>
+      </Mobile>
 
       {/* ── Shell dimensions ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Shell dimensions</h2>
@@ -189,7 +188,7 @@ export default function SpacingPage() {
         ))}
       </div>
       <div className="mt-5 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        <strong className="text-ink">WCAG 2.5.5 is about the target, not the ink.</strong> A
+        <strong className="text-ink">WCAG 2.5.5 is about the target, not the ink.</strong>{' '}A
         compact control keeps its visual size and gains an invisible hit area around it; do not
         inflate a control&rsquo;s height to satisfy this, or every dense toolbar in the product
         grows. Implement it as a transparent pseudo-element that extends past the control&rsquo;s
@@ -206,7 +205,7 @@ export default function SpacingPage() {
               double-pads the child and detaches its hairline from the card edge.
             </>,
             <>
-              Divider &ldquo;lines&rdquo; inside wrapping grids are 1px <em>gaps</em> with a ring on
+              Divider &ldquo;lines&rdquo; inside wrapping grids are 1px{' '}<em>gaps</em> with a ring on
               each cell, so a wrapped row never shows an orphaned rule and an empty track still
               reads as card surface.
             </>,
@@ -215,7 +214,7 @@ export default function SpacingPage() {
               scrolls sideways, and no column is ever hidden.
             </>,
             <>
-              Compact density tightens padding and gaps across cards, KPIs and tables; and never
+              Compact density tightens padding and gaps across cards, KPIs and tables, and never
               shrinks a font or a hit target.
             </>,
           ].map((item, i) => (

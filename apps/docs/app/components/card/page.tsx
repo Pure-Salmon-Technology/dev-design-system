@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const variants: Variant[] = [
   {
@@ -168,8 +169,8 @@ export default function CardPage() {
       title="Card"
       intro={
         <>
-          The container every screen is built from. Desktop cards are 12px radius with a soft
-          shadow; mobile cards are 16px radius with a lighter one. A card either owns its padding
+          The container every screen is built from. Cards have a 12px radius and a soft shadow.{' '}
+          <Mobile>Mobile cards have a 16px radius and a lighter one. </Mobile> A card either owns its padding
           or hands it to a full-bleed child; never both.
         </>
       }
@@ -181,7 +182,7 @@ export default function CardPage() {
           <>
             If a card&rsquo;s direct child is structural (a header, filter bar, table, bulk bar or
             divided row list) the card drops its padding. Keeping both double-pads the child and
-            detaches its hairline from the card edge, which reads as a frame inside a frame.
+            detaches its hairline from the card edge.
           </>,
           <>
             An opaque, square, full-bleed first child (a table header, a bulk bar) must round its

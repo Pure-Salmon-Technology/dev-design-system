@@ -1,4 +1,5 @@
 import { SymPump, Eq, CLUSTER } from '../../../components/scada'
+import { Mobile, mobileItems } from '../../../components/scope'
 
 export default function ScadaLoopPage() {
   return (
@@ -90,6 +91,7 @@ export default function ScadaLoopPage() {
         </div>
       </div>
 
+      <Mobile>
       <h2 className="mt-10 text-base font-bold text-ink">Mobile</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         Phones do not get a mimic. The same loop becomes a hero status line plus a list of readings: a pinch-zoomable schematic on a 393px screen is unusable in a plant.
@@ -118,6 +120,7 @@ export default function ScadaLoopPage() {
           </button>
         ))}
       </div>
+      </Mobile>
 
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
@@ -132,16 +135,15 @@ export default function ScadaLoopPage() {
               float gets the halo outline.
             </>,
             <>
-              Selecting a node fills the dock; it never navigates away. Losing the diagram to see a
-              detail defeats the point of a mimic.
+              Selecting a node fills the dock; it never navigates away.
             </>,
             <>
               Mimics scale with their pane and never declare a minimum width. The two-pane layout
               stacks at 1180px with a clamped rail.
             </>,
-            <>
+            ...mobileItems(<>
               There is no mobile mimic. On a phone the loop is a status line and a list of readings.
-            </>,
+            </>),
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
               <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />

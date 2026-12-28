@@ -6,7 +6,7 @@ const variants: Variant[] = [
     name: 'Alarm detail drawer',
     platform: 'Desktop',
     description:
-      'Slides in from the right at min(440px, 94vw) over a lighter scrim than a dialog uses; the list behind stays readable, because the drawer is context, not an interruption.',
+      'Slides in from the right at min(440px, 94vw) over a lighter scrim than a dialog uses, so the list behind stays readable.',
     preview: (
       <div className="relative w-[700px] overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
         <div className="p-5">
@@ -155,12 +155,11 @@ export default function DrawerPage() {
         heading: 'Rules',
         items: [
           <>
-            The scrim is lighter than a dialog&rsquo;s (32% against 46%). A drawer is context; the
-            list behind it must stay legible.
+            The scrim is lighter than a dialog&rsquo;s (32% against 46%). The list behind it must stay readable.
           </>,
           <>
             It slides on <code className="font-mono text-[12px]">transform</code>, not width or
-            right offset, so the animation stays on the compositor.
+            right offset, which keeps the animation smooth.
           </>,
           <>
             The timeline is a two-column grid with a fixed 62px time gutter, so timestamps align

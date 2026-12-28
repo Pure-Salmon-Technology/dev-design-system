@@ -83,7 +83,7 @@ const variants: Variant[] = [
     name: 'Filled and toned',
     platform: 'Desktop',
     description:
-      'A filled variant for KPI cards. The tone follows the value’s status; but the status is always also stated in words, because a red line alone is not an alarm.',
+      'A filled variant for KPI cards. The tone follows the value’s status. Always state the status in words too.',
     preview: (
       <div className="grid w-[520px] grid-cols-2 gap-4">
         {[
@@ -119,7 +119,7 @@ const variants: Variant[] = [
     name: 'Mobile · in a vitals tile',
     platform: 'Mobile',
     description:
-      'Sized to the tile width and stripped back further. On a phone it is decoration on top of the number; the number is what gets read.',
+      'Sized to the tile width and stripped back further. The number is the important part.',
     preview: (
       <PhoneFrame className="border-none bg-transparent shadow-none">
         <div className="grid grid-cols-2 gap-2.5">
@@ -180,11 +180,10 @@ export default function SparklinePage() {
             it has no scale, and it is invisible to a screen reader.
           </>,
           <>
-            Mark the final point. Without it, which end is &ldquo;now&rdquo; is a coin flip.
+            Mark the final point. It shows which end is &ldquo;now&rdquo;.
           </>,
           <>
-            Tone may follow status, but the status is stated in words underneath. A red line is not
-            an alarm.
+            Tone may follow status, but always state the status in words underneath.
           </>,
           <>
             No axes, no gridlines, no tooltip. The moment any of those are needed, the component is

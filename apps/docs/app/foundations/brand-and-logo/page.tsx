@@ -6,9 +6,8 @@ export default function BrandAndLogoPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Foundations</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Brand &amp; logo</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Branding lives in exactly one place: the top of the navigation rail. Everywhere else the
-        interface is neutral chrome, because in an alarm console every pixel of colour and emphasis
-        is reserved for process state.
+        The logo appears in one place: the top of the sidebar. Everything else stays neutral, so
+        colour is free to show process state.
       </p>
 
       {/* ── Placement ── */}

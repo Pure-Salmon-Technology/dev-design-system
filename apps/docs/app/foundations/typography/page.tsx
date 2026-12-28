@@ -1,4 +1,5 @@
 import { typeScale, mobileTypeScale, fontWeights } from '@njord/tokens'
+import { Mobile } from '../../../components/scope'
 
 const order = [
   'display', 'metric', 'h1', 'title', 'readout', 'h2', 'cardTitle', 'bodyStrong', 'body',
@@ -23,7 +24,7 @@ export default function TypographyPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Foundations</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Typography</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Two families with one rule between them: <strong>Inter</strong> carries language,{' '}
+        Two font families: <strong>Inter</strong> carries language,{' '}
         <strong>JetBrains Mono</strong> carries every number, tag, duration and setpoint. If the
         plant assigned it, it is mono; if a person wrote it, it is sans.
       </p>
@@ -134,6 +135,7 @@ export default function TypographyPage() {
         })}
       </div>
 
+      <Mobile>
       {/* ── Mobile ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Mobile overrides</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -161,6 +163,7 @@ export default function TypographyPage() {
           </div>
         ))}
       </div>
+      </Mobile>
 
       {/* ── Weights ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Weights</h2>
@@ -181,6 +184,7 @@ export default function TypographyPage() {
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
         <ul className="mt-3 space-y-2">
+          {[
             <>
               <strong className="font-semibold text-ink">
                 <code className="font-mono text-[12px]">line-height: 1</code> is correct on a
@@ -188,18 +192,13 @@ export default function TypographyPage() {
               </strong>{' '}
               A button label, a badge, a percentage centred in a ring: applying the role&rsquo;s
               leading there changes the geometry for no legibility gain. Everywhere the text can
-              wrap or sits in a flow, the role&rsquo;s pixel leading is explicit. Keeping that
-              distinction is what stops a type sweep from quietly resizing every control.
+              wrap or sits in a flow, the role&rsquo;s pixel leading is explicit.
             </>,
             <>
               <strong className="font-semibold text-ink">Audit the resolved CSSOM, not a list of
               files.</strong> Walk <code className="font-mono text-[12px]">document.styleSheets</code>{' '}
-              and check every rule that actually resolved. A hand-maintained file list is a blind
-              spot: one audit omitted the token file itself, which carried ~40 theme-override rules
-              no ladder had ever been checked against, including a legacy-only heading that was
-              invisible in a default-light screenshot.
+              and check every rule that actually resolved. A list of files is easy to get wrong and can miss theme overrides.
             </>,
-          {[
             <>
               Every mono role is <code className="font-mono text-[12px]">tabular-nums</code>. A
               polling value with proportional digits jitters, and a column of durations will not
@@ -215,8 +214,7 @@ export default function TypographyPage() {
               font-size sweep. The layout reflows at the new size, so nothing can overlap.
             </>,
             <>
-              Never set a sentence in mono, and never set an equipment tag in sans. The family is
-              what tells an operator whether a string is a word or an address.
+              Never set a sentence in mono, and never set an equipment tag in sans.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

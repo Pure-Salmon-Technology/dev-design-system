@@ -28,6 +28,7 @@ ClaudeDesignExport/fonts/
 # the design-system/prototype reconciliation, the prompts used to drive the
 # prototype, and the raw Claude Design export. Kept on disk, out of the repo.
 Merge.md
+HANDOVER-*.md
 CLAUDE-DESIGN-PROMPT*.md
 ClaudeDesignExport/
 

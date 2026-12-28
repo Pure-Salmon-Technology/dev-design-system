@@ -117,7 +117,7 @@ const variants: Variant[] = [
     name: 'Narrow · shedding chrome',
     platform: 'Desktop',
     description:
-      'The bar sheds its least important pieces before anything can clip: search label and shortcut at 1240px, then the crumb trail and clock at 1080px. Title and scope survive to the end.',
+      'The bar sheds its least important pieces before anything can clip: search label and shortcut at 1240px, then the crumb trail and clock at 1080px. Title and scope go last.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-lg border border-slate-200">
         <div className="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4">
@@ -221,23 +221,19 @@ export default function TopBarPage() {
             <strong className="font-semibold text-ink">One meaning per surface.</strong> The top
             bar owns <em>standing</em> alarms: a labelled pair of counts by priority. It does
             <em> not</em> also report unacknowledged, which belongs to the ribbon and the sidebar
-            badge. Four numbers for two facts is how an operator stops trusting any of them.
+            badge.
           </>,
           <>
             <strong className="font-semibold text-ink">The bell carries a dot, never a count.</strong>{' '}
-            A number on the bell duplicates the sidebar badge and invites the reader to reconcile
-            two figures that are counting different things. Every count on the bar states its
+            A number would repeat the sidebar badge. Every count on the bar states its
             meaning in its own tooltip.
           </>,
           <>
             <strong className="font-semibold text-ink">Under squeeze the page title goes first,
             not the scope.</strong> The title is already shown by the active sidebar item; the
             scope is shown nowhere else. Below 1180px the title hides <em>with its separator</em>.
-            There is no width floor on the scope: a floor resolves against the bar while the
-            32px-min pickers absorb the shrink anyway, and per-label floors strand the caret away
-            from short names. The ordering is the fix, and{' '}
-            <code className="font-mono text-[12px]">min-width: 32px</code> on each picker is what
-            protects the affordance.
+            The scope has no minimum width of its own;{' '}
+            <code className="font-mono text-[12px]">min-width: 32px</code> on each picker keeps it usable.
           </>,
           <>
             Squeeze order is fixed: the <strong>scope</strong> gives way first, then the trailing

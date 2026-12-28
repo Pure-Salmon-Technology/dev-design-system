@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { ifMobile } from '../../../components/scope'
 
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
@@ -133,9 +134,8 @@ export default function ToastPage() {
       title="Toast"
       intro={
         <>
-          Transient confirmation that an action completed, on a dark ink surface at both sizes.
-          Toasts report outcomes; they never ask questions. Anything needing a decision is a dialog
-          or a bottom sheet.
+          Transient confirmation that an action completed, on a dark ink surface.
+          For a question, use a dialog{ifMobile(' or a bottom sheet', '')}.
         </>
       }
       variants={variants}
@@ -145,15 +145,14 @@ export default function ToastPage() {
         items: [
           <>
             Name the object and the count. &ldquo;4 alarms acknowledged&rdquo; is useful;
-            &ldquo;Saved&rdquo; is not: especially after a bulk action.
+            &ldquo;Saved&rdquo; is not, especially after a bulk action.
           </>,
           <>
             Anything reversible carries <strong>Undo</strong> in the toast. That is the only place
             the operator will look for it.
           </>,
           <>
-            A toast is wrapped in a live region so a screen reader announces it. A visual-only
-            confirmation is no confirmation.
+            A toast is wrapped in a live region so a screen reader announces it.
           </>,
           <>
             Connection loss is <em>not</em> a toast. It is a persistent banner with a queued-write

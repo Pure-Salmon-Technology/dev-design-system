@@ -57,9 +57,9 @@ export default function SeverityAndStatusPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Foundations</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Severity &amp; status</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        The alarm vocabulary, governed by ISA-18.2 and ISA-101. Severity says how urgently to act;
-        state says where the alarm is in its lifecycle; suppression says why it is not annunciating.
-        The three are independent, and the interface shows all three at once.
+        How alarms are shown, following ISA-18.2 and ISA-101. Severity says how urgently to act;
+        state says where the alarm is in its lifecycle; suppression says why it is silent. All three
+        can apply at once, and the interface shows them all.
       </p>
 
       {/* ── Severity ── */}
@@ -85,7 +85,7 @@ export default function SeverityAndStatusPage() {
 
       <div className="mt-5 rounded-lg border border-[color-mix(in_srgb,var(--color-medium)_28%,transparent)] bg-medium-bg px-4 py-3 text-[12px] leading-relaxed text-medium-text">
         <strong>Medium has its own royal blue</strong> (#2563EB), deliberately not the brand cyan.
-        Under ISA-101 alarm colour is reserved for alarm state; and cyan already means link, focus
+        Under ISA-101 alarm colour is reserved for alarm state, and cyan already means link, focus
         and selection everywhere else in the console.
       </div>
 
@@ -93,7 +93,7 @@ export default function SeverityAndStatusPage() {
       <h2 className="mt-10 text-base font-bold text-ink">Filled severity chips</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         A solid badge that carries its own label, for the places a tint would disappear: on a
-        tinted alarm ribbon, on a tab-bar badge. Each fill is paired with the one ink that clears
+        tinted alarm ribbon, on a count badge. Each fill is paired with the one ink that clears
         AA on it at 9px. Use the pair; never mix a fill with a different ink.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -171,7 +171,7 @@ export default function SeverityAndStatusPage() {
       {/* ── Suppression ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Suppression</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        A second, independent axis. A shelved alarm that is still active is <em>both</em> shelved
+        Separate from the state. A shelved alarm that is still active is <em>both</em> shelved
         and unacknowledged; showing only the suppression hides a live process condition.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -199,7 +199,7 @@ export default function SeverityAndStatusPage() {
             <>
               Use the <code className="font-mono text-[12px]">mark</code> for fills,{' '}
               <code className="font-mono text-[12px]">ink</code> for a number sitting on that fill,
-              and <code className="font-mono text-[12px]">text</code> for a foreground on an
+              and <code className="font-mono text-[12px]">text</code>{' '}for a foreground on an
               ordinary surface. Mixing them up is the system&rsquo;s most common contrast failure.
             </>,
             <>

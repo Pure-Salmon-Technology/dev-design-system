@@ -38,8 +38,7 @@ export default function OnCallPage() {
       <h1 className="text-2xl font-bold tracking-tight text-ink">On-call and paging</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
         Who a standing alarm reaches when nobody is at the console, on which channel, and what
-        happens when it goes unanswered. It is the one part of the console that acts on its own
-        while the control room is empty, so its language has to be precise about what it promises.
+        happens when it goes unanswered. Its wording must be exact about what the system does.
       </p>
 
       {/* ── The naming rule ── */}
@@ -47,11 +46,9 @@ export default function OnCallPage() {
         <strong className="font-semibold text-ink">
           It is a paging window, not a schedule.
         </strong>{' '}
-        The window belongs to the <em>group</em> and says when that group is reachable. It is never
-        a person&rsquo;s working hours, and assigning someone to a group does not roster them. Call
-        it a schedule and the screen starts making a promise about employment that the product
-        cannot keep; the copy says only that assigning someone makes them reachable in the window
-        and nothing more. An always-on window is <strong>&ldquo;Around the clock&rdquo;</strong>,
+        The window belongs to the <em>group</em>{' '}and says when that group is reachable. It is never
+        a person&rsquo;s working hours, and assigning someone to a group does not roster them. Do
+        not call it a schedule. Say only that the person can be reached in the window. An always-on window is{' '}<strong>&ldquo;Around the clock&rdquo;</strong>,
         not &ldquo;24/7&rdquo;.
       </div>
 
@@ -59,8 +56,7 @@ export default function OnCallPage() {
       <h2 className="mt-10 text-base font-bold text-ink">Escalation is an ordered list</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
         A tier is a recipient, the channels they can be reached on, and when the page repeats.
-        Order is the whole model, which is what lets it absorb a response signal later without
-        being rebuilt.
+        Tiers run in order.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="grid grid-cols-[52px_minmax(0,1fr)_140px_180px] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500">
@@ -85,18 +81,14 @@ export default function OnCallPage() {
       <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
         <strong className="text-ink">Say &ldquo;resend after&rdquo;, not &ldquo;escalate if
         unanswered after&rdquo;</strong>, unless the dispatcher actually reports that a page was
-        answered. Most do not. The second phrasing claims the system knows something it does not,
-        and an operator who believes it will stop watching. If answer reporting arrives, the tier
-        list gains a response column and the copy changes; the model does not, because an ordered
-        list is already what response-driven escalation needs.
+        answered. Most do not. The second wording claims something the system does not know.
       </div>
 
       {/* ── Coverage ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Coverage</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
         A group covers an <strong>area</strong>. Empty means the whole facility, which is the safe
-        default: a group that covers nothing silently pages nobody. Area coverage is what lets a
-        building own its own duty phone, instead of leaning on priority to approximate geography.
+        default: a group that covers nothing silently pages nobody. With areas, a building can have its own duty phone.
       </p>
 
       <Rules
@@ -104,8 +96,7 @@ export default function OnCallPage() {
         items={[
           <>
             <strong className="font-semibold text-ink">Never claim a person responded.</strong>{' '}
-            Unless the dispatcher reports it, the product knows only that it sent a page. Every
-            label, log line and report has to stay inside that.
+            Unless the dispatcher reports it, the product knows only that it sent a page. This applies to every label, log and report.
           </>,
           <>
             <strong className="font-semibold text-ink">Two independent channels, and do not
@@ -132,8 +123,7 @@ export default function OnCallPage() {
             <strong className="font-semibold text-ink">State the assumptions in one place.</strong>{' '}
             This pattern is built on answers the integrator may not have yet: whether a page is
             reported as answered, whether every duty phone takes every channel, where the roster
-            lives. Each is a single flag with a documented default, so a wrong guess is one value
-            to change rather than an excavation across five screens.
+            lives. Make each one a single setting with a documented default.
           </>,
         ]}
       />

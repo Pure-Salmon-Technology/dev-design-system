@@ -1,5 +1,6 @@
 import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile, ifMobile, mobileItems } from '../../../components/scope'
 
 const variants: Variant[] = [
   {
@@ -190,8 +191,8 @@ export default function ButtonPage() {
       intro={
         <>
           Triggers an action. Emphasis runs primary &rarr; secondary &rarr; ghost; danger is
-          reserved for destructive intent. Desktop buttons are 13px and compact; mobile
-          buttons are a 50px tall bar so they clear a gloved thumb.
+          reserved for destructive intent. Buttons are 13px and compact.
+          <Mobile> Mobile buttons are a 50px tall bar so they clear a gloved thumb.</Mobile>
         </>
       }
       variants={variants}
@@ -200,13 +201,13 @@ export default function ButtonPage() {
         heading: 'Rules',
         items: [
           <>
-            The desktop primary is <strong>ink</strong>, not brand cyan. Cyan is reserved for
+            The{ifMobile(' desktop', '')} primary is <strong>ink</strong>, not brand cyan. Cyan is reserved for
             links, focus rings and selection: an action painted cyan competes with them.
           </>,
-          <>
+          ...mobileItems(<>
             Mobile primary <em>is</em> cyan, because on the phone there is no dense chrome for it
             to compete with and the bar needs to read as the one committing action.
-          </>,
+          </>),
           <>
             Never put text on bare <code className="font-mono text-[12px]">success</code>; it is a
             2.3:1 indicator green. Use <code className="font-mono text-[12px]">success-solid</code>{' '}

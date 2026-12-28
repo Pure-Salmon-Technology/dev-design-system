@@ -1,4 +1,5 @@
 import type { Ignition } from './ComponentDoc'
+import { Mobile, ifMobile, mobileItems } from './scope'
 
 /**
  * Ignition Perspective implementation notes, one entry per component.
@@ -18,8 +19,8 @@ export const ignitionSpecs: Record<string, Ignition> = {
   button: {
     maps: (
       <>
-        <C>ia.input.button</C> with a <C>njord/btn/*</C> style class. The mobile
-        variants are the same component with <C>njord/btn/m-*</C>.
+        <C>ia.input.button</C> with a <C>njord/btn/*</C> style class.
+        <Mobile> The mobile variants are the same component with <C>njord/btn/m-*</C>.</Mobile>
       </>
     ),
     styles: {
@@ -127,10 +128,10 @@ export const ignitionSpecs: Record<string, Ignition> = {
 }`,
     },
     notes: [
-      <>
+      ...mobileItems(<>
         Mobile fields are 15px for a reason: below 16px iOS zooms the viewport on
         focus, and a Perspective mobile session inherits that behaviour.
-      </>,
+      </>),
       <>
         Put <C>props.style.classes</C> on the field itself, not a wrapper;
         Perspective applies the focus variant to the input element.
@@ -142,8 +143,7 @@ export const ignitionSpecs: Record<string, Ignition> = {
     maps: (
       <>
         <C>ia.input.dropdown</C> for short lists; an{' '}
-        <C>ia.display.flex-repeater</C> for the stacked enum and the mobile
-        option sheet.
+        <C>ia.display.flex-repeater</C> for the stacked list{ifMobile(' and the mobile option sheet', '')}.
       </>
     ),
     styles: {
@@ -227,8 +227,7 @@ export const ignitionSpecs: Record<string, Ignition> = {
         supports the tri-state: use it rather than showing a full check.
       </>,
       <>
-        Mobile scales the box to 22px but the row stays the target. Put the click
-        handler on the containing flex, not the checkbox.
+        <Mobile>Mobile scales the box to 22px but the row stays the target. </Mobile>Put the click handler on the containing flex, not the checkbox.
       </>,
     ],
   },
@@ -236,8 +235,11 @@ export const ignitionSpecs: Record<string, Ignition> = {
   'toggle-switch': {
     maps: (
       <>
-        <C>ia.input.toggle-switch</C> for the mobile settings rows; a styled{' '}
-        <C>ia.display.label</C> pill for the desktop account menu.
+        <Mobile>
+          <C>ia.input.toggle-switch</C> for the mobile settings rows.{' '}
+        </Mobile>
+        A styled{' '}
+        <C>ia.display.label</C> pill for the account menu.
       </>
     ),
     styles: {
@@ -310,8 +312,7 @@ self.getSibling("Reason").props.text = (
         is re-ranged.
       </>,
       <>
-        Disable the commit and explain why in words. A red border with no sentence
-        tells an operator nothing.
+        Disable the commit and explain why in words.
       </>,
     ],
   },
@@ -448,7 +449,6 @@ if({../rowCount} > 0, "",
       </>,
       <>
         All-clear uses the success well, nothing-yet uses the neutral slate well.
-        Tone tells the operator whether this is good news before they read a word.
       </>,
     ],
   },
@@ -618,8 +618,7 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
         side, never collapsed into one.
       </>,
       <>
-        Keep the letter glyph. In a dense table colour alone fails for roughly one
-        in twelve male operators.
+        Keep the letter glyph. About one in twelve men are colour-blind.
       </>,
     ],
   },
@@ -628,7 +627,7 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
   'alarm-row': {
     maps: (
       <>
-        <C>ia.display.alarm-status-table</C> with row and column style bindings;
+        <C>ia.display.alarm-status-table</C> with row and column style bindings,
         or an embedded view in <C>ia.display.flex-repeater</C> when the row needs
         custom actions.
       </>
@@ -731,7 +730,7 @@ return {
     notes: [
       <>
         The ribbon is never hidden. When nothing is unacknowledged it collapses to
-        a 30px all-clear line; binding <C>props.visible</C> to false makes
+        a 30px all-clear line; binding <C>props.visible</C>{' '}to false makes
         &ldquo;no alarms&rdquo; look identical to a broken binding.
       </>,
       <>
@@ -778,8 +777,7 @@ system.perspective.sendMessage("njord.toast",
         appears only in selection mode.
       </>,
       <>
-        Always include a visible clear-selection action. Selection mode must never
-        be a trap.
+        Always include a visible clear-selection action.
       </>,
     ],
   },
@@ -1090,10 +1088,10 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
         Selection is a fill plus a leading dot, never a border: a border shifts
         the row by a pixel as you arrow through.
       </>,
-      <>
+      ...mobileItems(<>
         There is no mobile counterpart. The phone uses the search bottom sheet,
         where the keyboard already owns half the screen.
-      </>,
+      </>),
     ],
   },
 
@@ -1191,8 +1189,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
   'list-row': {
     maps: (
       <>
-        An embedded view inside <C>ia.display.flex-repeater</C>: the mobile
-        equivalent of a table row.
+        An embedded view inside <C>ia.display.flex-repeater</C>.
       </>
     ),
     styles: {
@@ -1264,8 +1261,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
         operator can see what they touched before saving.
       </>,
       <>
-        Write and audit in the same call. A setpoint change with no recorded reason
-        is what alarm-management audits fail on.
+        Write and audit in the same call.
       </>,
     ],
   },
@@ -1318,10 +1314,10 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
         is indistinguishable from a failed query.
       </>,
       <>Compact density changes padding only; never a font size or a hit target.</>,
-      <>
+      ...mobileItems(<>
         On a mobile session use the card layout instead. A horizontally scrolling
         table on a 393px screen is unusable in a plant.
-      </>,
+      </>),
     ],
   },
 
@@ -1377,7 +1373,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
   sparkline: {
     maps: (
       <>
-        <C>ia.chart.simple-timeseries</C> with axes, grid and tooltip disabled; or
+        <C>ia.chart.simple-timeseries</C> with axes, grid and tooltip disabled, or
         the sparkline column renderer on <C>ia.display.table</C>.
       </>
     ),
@@ -1457,7 +1453,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
   'scada-symbols': {
     maps: (
       <>
-        Perspective ships P&amp;ID symbols: <C>ia.symbol.pump</C>,{' '}
+        Perspective ships P&amp;ID symbols:{' '}<C>ia.symbol.pump</C>,{' '}
         <C>ia.symbol.valve</C>, <C>ia.symbol.motor</C>, <C>ia.symbol.vessel</C>.
         Place them in <C>ia.container.coord</C>: the one place absolute geometry
         is correct.
@@ -1607,8 +1603,7 @@ if sel:
     },
     notes: [
       <>
-        Keep <C>modal=False</C> so the list behind stays usable; a drawer is
-        context, not an interruption.
+        Keep <C>modal=False</C> so the list behind stays usable.
       </>,
       <>
         Reuse one popup id. A new id per row stacks popups and the operator ends up
@@ -1655,8 +1650,7 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
     },
     notes: [
       <>
-        Cap the height at 82%. A sheet that fills the screen is a page and should
-        have been pushed onto the navigation stack.
+        Cap the height at 82%. If it needs more space, make it a page.
       </>,
       <>
         Any input goes at the top of the sheet; the keyboard takes the lower half

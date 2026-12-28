@@ -1,25 +1,26 @@
 import { durations, easings, keyframes } from '@njord/tokens'
+import { scopedUse } from '../../../components/scope'
 
 // Durations, easings and keyframes all come from the token package; every name
 // shown here is a name that ships in the theme file.
-const durationRows = Object.entries(durations).map(([token, d]) => ({
+const durationRows = Object.entries(durations).filter(([, x]) => scopedUse(x.use)).map(([token, d]) => ({
   token,
   ms: d.value,
-  use: d.use,
+  use: scopedUse(d.use),
 }))
 
-const easingRows = Object.entries(easings).map(([token, e]) => ({
+const easingRows = Object.entries(easings).filter(([, x]) => scopedUse(x.use)).map(([token, e]) => ({
   token,
   curve: e.value,
-  use: e.use,
+  use: scopedUse(e.use),
 }))
 
-const named = Object.entries(keyframes).map(([name, k]) => ({
+const named = Object.entries(keyframes).filter(([, x]) => scopedUse(x.use)).map(([name, k]) => ({
   name,
   css: k.css.replace(/var\(--PRIMARY_BG\)/g, 'primary-bg')
     .replace(/var\(--PRIMARY\)/g, 'primary')
     .replace(/var\(--SURFACE\)/g, 'surface'),
-  use: k.use,
+  use: scopedUse(k.use),
 }))
 
 export default function MotionPage() {
@@ -28,9 +29,7 @@ export default function MotionPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Styles</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Motion</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Motion here is functional, never decorative. It shows where a panel came from and confirms
-        that a press registered: nothing more. In a control room, an animation that delays
-        information is a defect.
+        Motion shows where a panel came from and confirms a press. It must never delay information.
       </p>
 
       {/* ── Durations ── */}
@@ -99,7 +98,7 @@ export default function MotionPage() {
       {/* ── Reduced motion ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Reduced motion</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Both builds honour the OS setting, collapsing every animation and transition to effectively
+        NJORD follows the operating system setting, collapsing every animation and transition to effectively
         zero. Nothing is lost, because motion is never the only carrier of meaning.
       </p>
       <pre className="mt-4 overflow-x-auto rounded-md bg-ink px-4 py-3 font-mono text-[11px] leading-relaxed text-slate-300">
@@ -123,12 +122,11 @@ export default function MotionPage() {
               or offsets forces layout on every frame.
             </>,
             <>
-              Entry may animate; <strong>arrival of information may not</strong>. An alarm appears
+              Panels may animate. <strong>New information may not</strong>. An alarm appears
               at full opacity the instant it exists.
             </>,
             <>
-              Nothing exceeds 300ms except the deliberate one-second row highlight, which is a
-              wayfinding cue rather than a transition.
+              Nothing exceeds 300ms except the deliberate one-second row highlight.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

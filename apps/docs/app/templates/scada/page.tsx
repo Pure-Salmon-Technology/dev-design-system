@@ -144,8 +144,7 @@ cannot reflow and will not survive a different screen size.`}
         watchFor={[
           <>
             <strong>Normal equipment is neutral gray.</strong> Running and stopped are both
-            desaturated; abnormal red is the only saturated symbol colour on the screen. A colourful
-            resting mimic is the classic ISA-101 failure.
+            desaturated; abnormal red is the only saturated symbol colour on the screen.
           </>,
           <>
             The fluid legend is not optional. Line coding carries no meaning without it, and gases

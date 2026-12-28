@@ -1,12 +1,12 @@
+import { mobileItems } from '../../../components/scope'
+
 export default function AlarmRegisterPage() {
   return (
     <div className="max-w-[900px]">
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Alarm register</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        The rationalization record: every configured alarm, its priority, and the reasoning behind
-        it. Where the alarm feed is about <em>now</em>, the register is about whether the alarm
-        system itself is well designed.
+        Every configured alarm, its priority and the reason for it.
       </p>
 
       {/* KPI strip */}
@@ -83,8 +83,7 @@ export default function AlarmRegisterPage() {
       {/* Rationale */}
       <h2 className="mt-10 text-base font-bold text-ink">The rationalization record</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Three fields, always the same three. They are what turns a threshold into an alarm someone
-        can act on.
+        Three fields, always the same three. They tell the operator what to do.
       </p>
       <div className="mt-5 flex flex-col gap-3 rounded-[10px] border border-slate-200 border-l-[3px] border-l-warning bg-slate-50 px-4 py-3.5">
         {[
@@ -115,10 +114,9 @@ export default function AlarmRegisterPage() {
               Review dates are shown as status, not as data. Overdue reads in warning-text so the
               backlog is visible from the strip.
             </>,
-            <>
-              The register is editable on mobile: field engineers rationalize at the equipment, and
-              a read-only phone view would push the work back to a desk.
-            </>,
+            ...mobileItems(<>
+              The register is editable on mobile: field engineers rationalize at the equipment.
+            </>),
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
               <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />

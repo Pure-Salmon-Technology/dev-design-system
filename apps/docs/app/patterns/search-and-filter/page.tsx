@@ -1,3 +1,5 @@
+import { Mobile } from '../../../components/scope'
+
 export default function SearchAndFilterPage() {
   return (
     <div className="max-w-[900px]">
@@ -5,7 +7,7 @@ export default function SearchAndFilterPage() {
       <h1 className="text-2xl font-bold tracking-tight text-ink">Search &amp; filter</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
         Narrowing a list down to what matters. The filter bar groups a label with its control, keeps
-        applied filters visible as chips, and wraps rather than clipping; because the bar grows
+        applied filters visible as chips, and wraps rather than clipping, because the bar grows
         every time a new facet is added.
       </p>
 
@@ -59,6 +61,7 @@ export default function SearchAndFilterPage() {
         </div>
       </div>
 
+      <Mobile>
       {/* Mobile */}
       <h2 className="mt-10 text-base font-bold text-ink">Mobile</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -101,45 +104,39 @@ export default function SearchAndFilterPage() {
           </div>
         </div>
       </div>
+      </Mobile>
 
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
         <ul className="mt-3 space-y-2">
+          {[
             <>
-              <strong className="font-semibold text-ink">Let the control&rsquo;s shape carry the
-              distinction.</strong> Presets and chips apply on click; anything that issues a query
-              reveals its fields and waits for Apply. Once the two look different, the operator
-              stops having to remember which is which, and no screen needs a second Search button
-              to explain itself.
+              <strong className="font-semibold text-ink">Make instant and delayed filters look different.</strong> Presets and chips apply on click; anything that issues a query
+              reveals its fields and waits for Apply.
             </>,
             <>
               <strong className="font-semibold text-ink">Separate what QUERIES from what
               SLICES.</strong> A control that changes the data fetched (a date range hitting the
               historian) needs an explicit Search. A control that narrows the set already returned
-              applies live. Put them in two rows and there is no second Search button to explain,
-              because only one row can trigger a fetch.
+              applies live. Put them in two separate rows.
             </>,
             <>
               <strong className="font-semibold text-ink">A count on a chip must never contradict
-              the click.</strong> Read each chip&rsquo;s count from the set the <em>other</em>
-              filters allow, not from the unfiltered total. Otherwise a chip promising 12 returns
-              3 and the operator stops believing the numbers.
+              the click.</strong> Read each chip&rsquo;s count from the set the <em>other</em>{' '}
+              filters allow, not from the unfiltered total. Otherwise a chip that says 12 can return 3.
             </>,
             <>
-              <strong className="font-semibold text-ink">State the cost of an expensive query
-              before it runs.</strong> Range times interval times visible series, in the line above
-              the button, with the cheap alternative offered beside it. Cost is read from the range
-              and the interval, never from what the chart drew: a chart that caps its own sample
-              count reports what it rendered, not what the historian was asked for. Cost the
-              PENDING fields, because a warning after Apply is not a warning.
+              <strong className="font-semibold text-ink">Warn before a slow query runs.</strong> Above
+              the button, show how many points will be fetched and offer a download instead.
+              Calculate it from the chosen range, interval and number of series, before the operator
+              presses Apply.
             </>,
-          {[
             <>
               A label binds to its control with a 9px gap; the 18px bar gap separates whole groups.
               That is what makes a long bar readable.
             </>,
             <>
-              A from &rarr; to pair is <em>one</em> control and never splits across rows; a split
+              A from &rarr; to pair is{' '}<em>one</em> control and never splits across rows; a split
               range reads as two unrelated times.
             </>,
             <>
@@ -151,8 +148,7 @@ export default function SearchAndFilterPage() {
               label.
             </>,
             <>
-              Group dividers disappear once the bar wraps: an orphaned rule at the start of a line
-              reads as a rendering fault.
+              Group dividers disappear once the bar wraps.
             </>,
             <>
               Always show the result count against the total, and always offer &ldquo;Clear

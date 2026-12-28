@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile, mobileItems } from '../../../components/scope'
 
 const pg =
   'inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-md border border-transparent px-2 text-[13px] font-semibold text-slate-600 hover:bg-slate-100'
@@ -143,9 +144,8 @@ export default function PaginationPage() {
       title="Pagination"
       intro={
         <>
-          Moves through a long register. Desktop uses a numbered pager in the table footer with a
-          rows-per-page control; mobile drops paging entirely for progressive loading, because a
-          pager on a phone throws away the scroll position.
+          Moves through a long register. A numbered pager in the table footer, with a rows-per-page control.
+          <Mobile> Mobile loads more rows instead, so the operator keeps their place in the list.</Mobile>
         </>
       }
       variants={variants}
@@ -166,9 +166,9 @@ export default function PaginationPage() {
             <code className="font-mono text-[12px]">color-scheme</code> set by the theme or the OS
             paints a light popup under light text.
           </>,
-          <>
+          ...mobileItems(<>
             On mobile, load-more appends. It never replaces the list or resets the scroll.
-          </>,
+          </>),
         ],
       }}
     />

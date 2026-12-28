@@ -1,9 +1,10 @@
 import { radii as radiiTokens, elevation } from '@njord/tokens'
+import { Mobile, SHOW_MOBILE, mobileItems } from '../../../components/scope'
 
 // Both scales come from the token package. Names are shown without a prefix;
 // add --njord- for Ignition, --radius- / --shadow- for the web build.
 const SHADOW_USE: Record<string, string> = {
-  sm:   'Secondary buttons, active segment, mobile cards',
+  sm:   'Secondary buttons, active segment',
   base: 'Cards and KPI tiles',
   md:   'Popovers, standalone panels',
   lg:   'Dialogs, sheets, toasts, dropdowns',
@@ -24,7 +25,7 @@ const shadows = Object.entries(elevation).map(([step, css]) => ({
   use: SHADOW_USE[step] ?? '',
 }))
 
-const radii = Object.entries(radiiTokens).map(([step, value]) => ({
+const radii = Object.entries(radiiTokens).filter(([step]) => SHOW_MOBILE || step !== 'xl').map(([step, value]) => ({
   token: `radius-${step}`,
   ignition: `njord-r-${step}`,
   px: Number.parseInt(value, 10),
@@ -48,9 +49,8 @@ export default function ElevationAndRadiiPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Foundations</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Elevation &amp; radii</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Four shadow steps and five radii. Elevation is restrained by design: this is a control room
-        interface, and a stack of floating panels makes it harder to tell what is live from what is
-        a menu.
+        Shadow steps and corner radii. Keep shadows light, so it is clear what is a screen and
+        what is a menu.
       </p>
 
       {/* ── Elevation ── */}
@@ -92,6 +92,7 @@ export default function ElevationAndRadiiPage() {
         ))}
       </div>
 
+      <Mobile>
       {/* ── Mobile ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Mobile radii</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -106,6 +107,7 @@ export default function ElevationAndRadiiPage() {
           </div>
         ))}
       </div>
+      </Mobile>
 
       {/* ── Layering ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Layer order</h2>
@@ -116,7 +118,7 @@ export default function ElevationAndRadiiPage() {
           ['Drawer', '151', 'Right panel, min(440px, 94vw)'],
           ['Dialog scrim', '2000', 'rgba(15,24,43,0.46) · heavier, demands a decision'],
           ['Command palette', '200', 'rgba(15,24,43,0.45)'],
-          ['Mobile sheet', '90', 'rgba(15,24,43,0.40)'],
+          ...mobileItems(['Mobile sheet', '90', 'rgba(15,24,43,0.40)']),
           ['Toast', '80', 'Above content, below any scrim'],
         ].map(([l, z, note]) => (
           <div key={l} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-slate-100 px-5 py-3 last:border-b-0">
@@ -132,8 +134,7 @@ export default function ElevationAndRadiiPage() {
         <ul className="mt-3 space-y-2">
           {[
             <>
-              A drawer&rsquo;s scrim is lighter than a dialog&rsquo;s. The drawer is context: the list
-              behind it must stay legible; the dialog is an interruption.
+              A drawer&rsquo;s scrim is lighter than a dialog&rsquo;s. The list behind a drawer must stay readable.
             </>,
             <>
               Shadow indicates layer, never emphasis. A card is not more important because it floats

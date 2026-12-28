@@ -6,7 +6,7 @@ const variants: Variant[] = [
     name: 'Equipment tag',
     platform: 'Desktop + Mobile',
     description:
-      'The plant identifier for a piece of equipment or an instrument. Always mono, 12px, 0.3px tracking, slate-600; it is a machine-readable code, and mono is what signals that.',
+      'The plant identifier for a piece of equipment or an instrument. Always mono, 12px, 0.3px tracking, slate-600.',
     preview: (
       <div className="flex flex-wrap items-center gap-5">
         {['TK-04', 'PT-1201', 'PU-11A', 'FIC-0342', 'DO-0403'].map((t) => (
@@ -24,7 +24,7 @@ const variants: Variant[] = [
     name: 'Tag in context',
     platform: 'Desktop',
     description:
-      'Beside a human name the tag is the quiet half. The name is sans and carries the meaning; the tag is mono and carries the address.',
+      'Beside a name, the tag is the quieter text. The name is sans and the tag is mono.',
     preview: (
       <div className="w-[440px] overflow-hidden rounded-lg border border-slate-200 bg-white">
         {[
@@ -119,7 +119,7 @@ const variants: Variant[] = [
     name: 'Mobile · tag in an alarm row',
     platform: 'Mobile',
     description:
-      'The tag shrinks with the row but keeps mono. On the phone it sits in the meta line under the alarm name, never competing with it for the first read.',
+      'The tag shrinks with the row but keeps mono. On the phone it sits in the meta line under the alarm name.',
     preview: (
       <PhoneFrame className="p-3">
         <div className="relative overflow-hidden rounded-[14px] border border-slate-200 bg-white px-[13px] py-3">
@@ -156,9 +156,9 @@ export default function TagPage() {
       title="Tag"
       intro={
         <>
-          The mono label that carries a machine identity: an equipment tag, an instrument ID, a
+          The mono label for plant data: an equipment tag, an instrument ID, a
           reading, a duration. If a human wrote it, it is sans; if the plant assigned it, it is
-          mono. That split is the whole rule.
+          mono.
         </>
       }
       variants={variants}

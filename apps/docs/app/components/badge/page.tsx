@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const badge =
   'inline-flex items-center gap-[5px] rounded-sm px-2 py-[3px] text-[10px] font-bold uppercase tracking-[0.5px] whitespace-nowrap'
@@ -154,8 +155,8 @@ export default function BadgePage() {
       title="Badge"
       intro={
         <>
-          A short, uppercase label that classifies the thing beside it. Desktop badges are 10px;
-          mobile tightens to 9px. Counts are always mono so a number changing from 9 to 10 does not
+          A short, uppercase label that classifies the thing beside it. Badges are 10px.{' '}
+          <Mobile>Mobile badges are 9px. </Mobile> Counts are always mono so a number changing from 9 to 10 does not
           shift the row.
         </>
       }
@@ -174,8 +175,7 @@ export default function BadgePage() {
             colour is reserved for alarm state, and cyan already means link / focus / selection.
           </>,
           <>
-            A badge classifies; it does not act. If it is clickable it is a chip or a button, and it
-            needs a hit target to match.
+            A badge is not clickable. If it needs a click, use a chip or a button.
           </>,
           <>
             On a legacy-skin alarm row every badge goes flat outline, because it sits on one of

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import CodeBlock from './CodeBlock'
+import { Mobile, SHOW_MOBILE } from './scope'
 
 export type Platform = 'Desktop' | 'Mobile' | 'Desktop + Mobile'
 
@@ -67,7 +68,9 @@ export default function ComponentDoc({
       <div className="mt-2 text-sm leading-relaxed text-slate-500">{intro}</div>
 
       <div className="mt-8 space-y-4">
-        {variants.map(({ name, platform, description, preview, code }) => (
+        {variants
+          .filter((v) => SHOW_MOBILE || v.platform !== 'Mobile')
+          .map(({ name, platform, description, preview, code }) => (
           <div
             key={name}
             className="overflow-hidden rounded-xl border border-slate-200 bg-white"
@@ -78,11 +81,11 @@ export default function ComponentDoc({
             <div className="border-t border-slate-200 px-5 py-4">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm font-semibold text-ink">{name}</p>
-                <span
+                <Mobile><span
                   className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${platformTone[platform]}`}
                 >
                   {platform}
-                </span>
+                </span></Mobile>
               </div>
               <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
                 {description}
@@ -120,7 +123,7 @@ export default function ComponentDoc({
             {ignition.styles && (
               <CodeBlock label={ignition.styles.path} code={ignition.styles.json} />
             )}
-            {ignition.view && (
+            {ignition.view && (SHOW_MOBILE || !ignition.view.path?.endsWith(': mobile')) && (
               <CodeBlock
                 label={ignition.view.path ?? 'view.json · component'}
                 code={ignition.view.json}

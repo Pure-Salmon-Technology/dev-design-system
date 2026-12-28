@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Mobile, ifMobile, inScope } from '../../components/scope'
 
 type Entry = {
   name: string
@@ -7,13 +8,13 @@ type Entry = {
   platform: 'Desktop' | 'Mobile' | 'Both'
 }
 
-const groups: { group: string; items: Entry[] }[] = [
+const allGroups: { group: string; items: Entry[] }[] = [
   {
     group: 'Actions & input',
     items: [
-      { name: 'Button', href: '/components/button', description: 'Primary, secondary, ghost and danger, at both sizes.', platform: 'Both' },
+      { name: 'Button', href: '/components/button', description: 'Primary, secondary, ghost and danger.', platform: 'Both' },
       { name: 'Input', href: '/components/input', description: 'Text fields, search and textareas.', platform: 'Both' },
-      { name: 'Select', href: '/components/select', description: 'Dropdowns, stacked enums and the mobile option sheet.', platform: 'Both' },
+      { name: 'Select', href: '/components/select', description: ifMobile('Dropdowns, stacked lists and the mobile option sheet.', 'Dropdowns and stacked lists.'), platform: 'Both' },
       { name: 'Checkbox & radio', href: '/components/checkbox', description: 'Multi- and single-select, including indeterminate.', platform: 'Both' },
       { name: 'Toggle switch', href: '/components/toggle-switch', description: 'Settings that apply immediately.', platform: 'Both' },
       { name: 'Stepper', href: '/components/stepper', description: 'Setpoints and alarm limits, with range and history.', platform: 'Both' },
@@ -61,10 +62,10 @@ const groups: { group: string; items: Entry[] }[] = [
     items: [
       { name: 'Filter tabs', href: '/components/filter-tabs', description: 'Switch which slice of a dataset is shown.', platform: 'Both' },
       { name: 'Filter chips', href: '/components/filter-chips', description: 'Applied filters, visible and dismissible.', platform: 'Both' },
-      { name: 'List row', href: '/components/list-row', description: 'The mobile equivalent of a table row.', platform: 'Both' },
+      { name: 'List row', href: '/components/list-row', description: ifMobile('The mobile equivalent of a table row.', 'A row that opens more detail.'), platform: 'Both' },
       { name: 'Param row', href: '/components/param-row', description: 'One editable process value.', platform: 'Both' },
       { name: 'Data table', href: '/components/data-table', description: 'Dense tabular data with density and overflow rules.', platform: 'Desktop' },
-      { name: 'Pagination', href: '/components/pagination', description: 'Pager on desktop, load-more on mobile.', platform: 'Both' },
+      { name: 'Pagination', href: '/components/pagination', description: ifMobile('Pager on desktop, load-more on mobile.', 'Page numbers and rows per page.'), platform: 'Both' },
       { name: 'Sparkline', href: '/components/sparkline', description: 'A word-sized trace beside a value.', platform: 'Both' },
       { name: 'Trend chart', href: '/components/trend-chart', description: 'History with a scale and thresholds.', platform: 'Both' },
       { name: 'SCADA symbols', href: '/components/scada-symbols', description: 'Equipment, pipes and fluid line coding.', platform: 'Desktop' },
@@ -81,6 +82,10 @@ const groups: { group: string; items: Entry[] }[] = [
   },
 ]
 
+const groups = allGroups
+  .map((g) => ({ ...g, items: g.items.filter((c) => inScope(c.href)) }))
+  .filter((g) => g.items.length > 0)
+
 const tone: Record<Entry['platform'], string> = {
   Desktop: 'border-slate-200 bg-slate-50 text-slate-500',
   Mobile: 'border-primary/30 bg-primary-bg text-primary-text',
@@ -95,9 +100,8 @@ export default function ComponentsPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Components</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Components</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        {total} components imported from the NJORD Redesign project. Each page documents the
-        desktop and mobile variants together, with the rules that govern them and copy-paste
-        markup.
+        {total} components imported from the NJORD Redesign project. Each page shows the variants, the rules and code to copy.
+        <Mobile> Desktop and mobile are on the same page.</Mobile>
       </p>
 
       <div className="mt-8 space-y-10">
@@ -115,11 +119,11 @@ export default function ComponentsPage() {
                 >
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-semibold text-ink">{name}</p>
-                    <span
+                    <Mobile><span
                       className={`ml-auto shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${tone[platform]}`}
                     >
                       {platform}
-                    </span>
+                    </span></Mobile>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">{description}</p>
                 </Link>

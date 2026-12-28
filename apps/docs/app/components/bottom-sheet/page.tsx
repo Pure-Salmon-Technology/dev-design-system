@@ -100,7 +100,7 @@ const variants: Variant[] = [
     name: 'Centred confirm',
     platform: 'Mobile',
     description:
-      'A destructive confirm does not slide from the bottom: it pops in the centre with a 20px radius, so it is clearly a decision rather than a drawer of options.',
+      'A destructive confirm does not slide from the bottom: it pops in the centre with a 20px radius.',
     preview: (
       <PhoneFrame className="relative p-0">
         <div className="h-[120px]" />
@@ -141,8 +141,7 @@ export default function BottomSheetPage() {
       intro={
         <>
           The mobile equivalent of a dialog. Options, pickers and search rise from the bottom edge
-          within thumb reach; destructive confirms pop in the centre instead, because a decision
-          should not appear where a swipe habitually lands.
+          within thumb reach; destructive confirms pop in the centre instead, so they are not dismissed by accident.
         </>
       }
       variants={variants}
@@ -151,8 +150,7 @@ export default function BottomSheetPage() {
         heading: 'Rules',
         items: [
           <>
-            Maximum height is 82%. A sheet that fills the screen is a page, and it should have been
-            pushed onto the navigation stack instead.
+            Maximum height is 82%. If it needs more space, make it a page.
           </>,
           <>
             Bottom padding is{' '}

@@ -1,6 +1,7 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { alarmRowInk } from '@njord/tokens'
+import { Mobile } from '../../../components/scope'
 
 const st =
   'inline-flex items-center gap-[5px] whitespace-nowrap rounded-sm border py-0.5 pl-[5px] pr-[7px] font-mono text-[10px] font-bold tracking-[0.6px]'
@@ -56,7 +57,7 @@ const variants: Variant[] = [
     name: 'Alarm table row',
     platform: 'Desktop',
     description:
-      'Severity is a 3px inset rail plus a faint priority tint: critical at 7%, high at 6%. The tint makes the highest-priority rows conspicuous in a dense list (EEMUA 191) without shouting.',
+      'Severity is a 3px inset rail plus a faint priority tint: critical at 7%, high at 6%. The tint makes the most important rows easy to find in a long list (EEMUA 191).',
     preview: (
       <div className="w-[820px] overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full border-collapse">
@@ -136,7 +137,7 @@ const variants: Variant[] = [
     name: 'Selected and just-arrived',
     platform: 'Desktop',
     description:
-      'Selection paints primary-bg and out-specifies the priority tint. A row arrived at from a trend marker adds a cyan rail and a one-second highlight fade, so a cross-screen jump lands somewhere visible.',
+      'Selection paints primary-bg and out-specifies the priority tint. A row arrived at from a trend marker adds a cyan rail and a one-second highlight fade, so the operator can see which row was opened.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-lg border border-slate-200 bg-white">
         <div className="flex items-center gap-3 border-b border-slate-100 bg-primary-bg px-3.5 py-3">
@@ -228,9 +229,8 @@ export default function AlarmRowPage() {
       title="Alarm row"
       intro={
         <>
-          One alarm in a list. Desktop uses a table row with a severity rail and a faint priority
-          tint; mobile uses a 14px card with a 4px rail. On both, the alarm <em>name</em> is the
-          identity; it is never the thing that gets truncated to make room for controls.
+          One alarm in a list: a table row with a severity rail and a faint priority tint.{' '}
+          <Mobile>Mobile uses a 14px card with a 4px rail. </Mobile>The alarm <em>name</em> is never cut off to make room for controls.
         </>
       }
       variants={variants}
@@ -261,7 +261,7 @@ export default function AlarmRowPage() {
               A saturated legacy row re-points its own ink.
             </strong>{' '}
             Nothing inside a filled row may use the ordinary text tokens:{' '}
-            <code className="font-mono text-[11px]">--fg</code> is dark ink and would vanish on a
+            <code className="font-mono text-[11px]">--fg</code>{' '}is dark ink and would vanish on a
             red fill. Declare three custom properties on the row&rsquo;s cells and let every child
             inherit them:{' '}
             <code className="font-mono text-[11px]">--alm-ink</code> for text and glyphs,{' '}

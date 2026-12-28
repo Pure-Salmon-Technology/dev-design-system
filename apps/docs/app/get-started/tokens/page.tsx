@@ -68,7 +68,7 @@ const families = [
   {
     prefix: '--njord-r-* · --njord-shadow*',
     name: 'Radii and elevation',
-    what: 'Five radii, four shadows. Elevation is shallow on purpose; a control room screen is read at a glance, and heavy depth reads as noise.',
+    what: 'Five radii, four shadows. Shadows are light, so screens stay easy to read.',
   },
   {
     prefix: '--njord-font-{sans,mono}',
@@ -85,10 +85,9 @@ export default function DesignTokens() {
       </p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Design tokens</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
-        Every colour, type role, radius and shadow in this system has a name. One rule sits under
-        all of it: a value is never typed as a literal into a screen; it is referenced by name, so
-        it can be re-tuned once and change everywhere. This page is what the names mean and how to
-        pair them.
+        Every colour, type role, radius and shadow in this system has a name. Always use the name,
+        never the value, so a change in one place applies everywhere. This page explains the names
+        and how to combine them.
       </p>
 
       <div className="mt-6 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
@@ -128,9 +127,9 @@ export default function DesignTokens() {
       </p>
 
       {/* ── Pairing ── */}
-      <h2 className="mt-9 text-base font-bold text-ink">Pairing rules the names encode</h2>
-      <Card title="The suffixes are not decoration">
-        Each one has exactly one job, and swapping them is the most common way to fail contrast.
+      <h2 className="mt-9 text-base font-bold text-ink">Which names go together</h2>
+      <Card title="What the endings mean">
+        Each has one use. Mixing them up makes text hard to read.
         <Bullets
           items={[
             <>
@@ -174,7 +173,7 @@ export default function DesignTokens() {
   }
 }
 
-/* wrong — invisible to every re-skin, and to the next person */
+/* wrong: does not change with the skin */
 { "base": { "style": { "backgroundColor": "#D8302B" } } }`}
         />
       </Card>
@@ -182,9 +181,8 @@ export default function DesignTokens() {
       <Card title="Skins are the same tokens, re-pointed">
         Three skins ship: modern (default), dark and legacy. A skin is a list of overrides under a
         selector: no second stylesheet, no forked components. The dark skin is already in the theme
-        file as <C>.njord-theme-dark</C>. Components that reference tokens correctly inherit it for
-        free; components with an inline hex do not, which makes the skins a useful test of whether
-        the implementation is honest. See{' '}
+        file as <C>.njord-theme-dark</C>. Components that use tokens follow it. Components with a
+        typed-in colour do not. See{' '}
         <Link href="/styles/themes" className="font-semibold text-primary-text hover:underline">
           Themes
         </Link>

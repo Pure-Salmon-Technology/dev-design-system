@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile, mobileItems } from '../../../components/scope'
 
 const variants: Variant[] = [
   {
@@ -210,9 +211,8 @@ export default function KpiCardPage() {
       intro={
         <>
           A single number with its label and context. The number is always mono and tabular so a
-          live value updating in place never shifts its neighbours. Desktop stacks eyebrow →
-          metric → delta; mobile enlarges the metric to 30px and moves status into a coloured
-          sub-line and left rail.
+          live value updating in place never shifts its neighbours. From top to bottom: label, number, change.
+          <Mobile> Mobile enlarges the metric to 30px and moves status into a coloured sub-line and left rail.</Mobile>
         </>
       }
       variants={variants}
@@ -222,7 +222,7 @@ export default function KpiCardPage() {
         items: [
           <>
             The metric is <code className="font-mono text-[12px]">tabular-nums</code>, without
-            exception. Proportional digits make a polling value jitter.
+            exception. Otherwise the number jumps sideways when it updates.
           </>,
           <>
             The unit is a separate, smaller, quieter span; it is not part of the number and should
@@ -232,11 +232,10 @@ export default function KpiCardPage() {
             A four-card row splits 2×2 below 1180px rather than leaving one orphan on a three-wide
             row.
           </>,
-          <>
+          ...mobileItems(<>
             Status on mobile is carried by three things at once: border tone, left rail and the
-            sub-line&rsquo;s text colour. Never by the metric&rsquo;s own colour; a red number
-            reads as a red <em>value</em>.
-          </>,
+            sub-line&rsquo;s text colour. Never by the metric&rsquo;s own colour.
+          </>),
         ],
       }}
     />

@@ -27,7 +27,7 @@ const writingRules = [
   {
     rule: 'Cause before consequence',
     guidance:
-      'Rationalization text runs cause → consequence → operator action, in that order. It is the sequence an operator thinks in.',
+      'Rationalization text runs cause → consequence → operator action, in that order.',
     example: {
       do: 'Cone output insufficient for biomass. Fish stress within 30 minutes. Raise the DO setpoint by 0.5 mg/L.',
       dont: 'Check the oxygen system.',
@@ -53,7 +53,7 @@ const writingRules = [
   {
     rule: 'Say why, not just no',
     guidance:
-      'A blocked action explains the rule that blocked it and what would unblock it. A bare error teaches an operator nothing.',
+      'A blocked action explains the rule that blocked it and what would unblock it.',
     example: {
       do: 'Above the 12.0 mg/L maximum for this tank.',
       dont: 'Invalid input.',
@@ -78,8 +78,7 @@ export default function UXWritingPage() {
           UX Writing Guidelines
         </h1>
         <p className="mt-2 text-sm text-neutral-500">
-          Principles and rules for writing UI copy that is clear, consistent, and
-          genuinely useful.
+          Rules for clear, consistent interface text.
         </p>
       </div>
 
@@ -107,7 +106,7 @@ export default function UXWritingPage() {
           2. Clear and simple communication
         </h2>
         <p className="mt-2 text-sm text-neutral-500">
-          Say the most with the least. If a word doesn't help the user, cut it.
+          Say the most with the least. If a word doesn&rsquo;t help the user, cut it.
         </p>
         <div className="mt-5 space-y-3">
           <div className="grid grid-cols-2 gap-2">
@@ -118,7 +117,7 @@ export default function UXWritingPage() {
             </div>
             <div className="rounded-t-lg bg-critical-bg px-3 py-2">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-critical-text">
-                Don't
+                Don&rsquo;t
               </span>
             </div>
           </div>
@@ -143,8 +142,7 @@ export default function UXWritingPage() {
           3. Respectful conversations
         </h2>
         <p className="mt-2 text-sm text-neutral-500">
-          The product speaks to real people in real moments; sometimes stressful
-          ones. Write accordingly.
+          Operators may be under stress. Keep it calm and clear.
         </p>
         <div className="mt-5 space-y-3">
           {[
@@ -167,8 +165,7 @@ export default function UXWritingPage() {
           4. Writing rules
         </h2>
         <p className="mt-2 text-sm text-neutral-500">
-          Mechanical decisions made once so writers don't have to debate them every
-          time.
+          Capitals, punctuation and numbers.
         </p>
         <div className="mt-5 divide-y divide-neutral-100 rounded-xl border border-neutral-200">
           {writingRules.map(({ rule, guidance, example }) => (
@@ -184,7 +181,7 @@ export default function UXWritingPage() {
                 </div>
                 <div className="rounded-md border border-[color-mix(in_srgb,var(--color-critical)_28%,transparent)] bg-critical-bg px-3 py-2">
                   <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-critical-text">
-                    Don't
+                    Don&rsquo;t
                   </p>
                   <p className="text-xs text-slate-700">{example.dont}</p>
                 </div>

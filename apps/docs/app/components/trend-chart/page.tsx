@@ -209,7 +209,7 @@ const norm = (pts, pen) => {
     name: 'Y axis · Single and Separate',
     platform: 'Desktop',
     description:
-      'Single gives one scale, labelled and coloured for the focused signal. Separate gives every pen its own labelled gutter with a colour rail and its unit above it. Gutters are capped: 10 axes on a control-room monitor, 7 below 1500px and 5 below 1180px, and the gutter narrows from 54 to 46 to 40 units as the count rises, or ten gutters would eat 422 of the 980 and leave the plot narrower than its own furniture. Past the cap the focused pen always keeps its axis and the rest still plot on their own scale; an "axes 3/5" control below the gutters says so and opens the picker.',
+      'Single gives one scale, labelled and coloured for the focused signal. Separate gives every pen its own labelled gutter with a colour rail and its unit above it. Gutters are capped: 10 axes on a control-room monitor, 7 below 1500px and 5 below 1180px, and the gutter narrows from 54 to 46 to 40 units as the count rises, so the plot keeps enough space. Past the cap the focused pen always keeps its axis and the rest still plot on their own scale; an "axes 3/5" control below the gutters says so and opens the picker.',
     preview: (() => {
       const nAx = 3
       const AXW = 54
@@ -330,7 +330,7 @@ const bx = right ? Math.min(cx + 16, W - padR - bw) : Math.max(padL + 4, cx - 16
     name: 'Alarm markers and limit lines',
     platform: 'Desktop',
     description:
-      'With Alarms on, every alarm these signals raised is marked on the timeline, strictly 1:1 with its measured value: a dashed rule in the severity colour, a pennant flag at the top, and a dot on the pen at that instant. A discrete alarm — no analog value — gets a white diamond with a bolt and a grey dotted rule instead, and no dot, because there is no value to sit on. Alongside them, every alarm limit the register holds for the focused tag is drawn as a static dashed line, not only the ones that fired. Limits follow the FOCUS: with several pens on their own normalised scales a limit line has no honest position. A limit outside the visible band is not dropped — it is pinned to the edge and labelled with an arrow, so the operator knows it exists and which way it lies.',
+      'With Alarms on, every alarm these signals raised is marked on the timeline, strictly 1:1 with its measured value: a dashed rule in the severity colour, a pennant flag at the top, and a dot on the pen at that instant. A discrete alarm — no analog value — gets a white diamond with a bolt and a grey dotted rule instead, and no dot, because there is no value to sit on. Alongside them, every alarm limit the register holds for the focused tag is drawn as a static dashed line, not only the ones that fired. Limits belong to the focused pen, because each pen has its own scale. A limit outside the visible range is pinned to the edge with an arrow showing its direction.',
     preview: (() => {
       const padL = PAD_L_SINGLE
       const padT = 30
@@ -393,7 +393,7 @@ njTagLimits(fpen.pen.id).map(l => {
     name: 'Investigating an alarm',
     platform: 'Desktop',
     description:
-      'Investigate on an alarm row centres the chart on the event rather than opening a blank one. A focus bar replaces the range bar: what is being investigated, its tag, the centred timestamp, and a ± window of 15m, 30m, 1h or 3h. The alarm moment is drawn as a solid critical rule and the crossed threshold gets a labelled chip. Window navigation and the quick ranges are disabled while focused, because they would move the chart off the thing being investigated; Clear focus is the way out. Investigating ADDS the pen rather than replacing the working set, and when other signals are already plotted the toast offers Show only this, which snapshots for undo.',
+      'Investigate on an alarm row centres the chart on the event rather than opening a blank one. A focus bar replaces the range bar: what is being investigated, its tag, the centred timestamp, and a ± window of 15m, 30m, 1h or 3h. The alarm moment is drawn as a solid critical rule and the crossed threshold gets a labelled chip. Window navigation and the quick ranges are disabled while focused. Use Clear focus to leave. Investigating ADDS the pen rather than replacing the working set, and when other signals are already plotted the toast offers Show only this, which snapshots for undo.',
     preview: (
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
@@ -474,7 +474,7 @@ trendStore.solo(id)     // snapshots for undo`,
     name: 'Range bar and query cost',
     platform: 'Desktop',
     description:
-      'Quick presets sit on a segment with earlier / later window arrows. Custom reveals the explicit bar in place: start, end, sample interval, a Dynamic toggle that pins the end to now, and Apply. Interval takes effect the moment it is chosen, because it is the sampling RESOLUTION and applies to the presets too — waiting for Apply would make a quick range look broken. Everything else waits for Apply, because it issues a historian query. The bar states the resulting point count, and above a threshold it warns BEFORE Apply what the query will cost and offers the way out: download the range instead of drawing it. The cost is read from the range and the interval, never from what the chart drew — the plot caps its sample count, so that number reports the drawing, not the query.',
+      'Quick presets sit on a segment with earlier / later window arrows. Custom reveals the explicit bar in place: start, end, sample interval, a Dynamic toggle that pins the end to now, and Apply. Interval takes effect at once, because it also applies to the presets. Everything else waits for Apply. The bar shows how many points will be fetched. For a large range it warns before Apply and offers a download instead. Calculate the number from the range and the interval, not from what the chart draws.',
     preview: (
       <div className="space-y-2.5">
         <div className="flex items-center gap-2">
@@ -607,7 +607,7 @@ const pickIv = (v) => { setIv(v); store.setInterval(v) }`,
     name: 'Event timeline · discrete alarm',
     platform: 'Desktop',
     description:
-      'A discrete alarm has no analog value, so centring a chart on it would draw an empty plot. It opens an event timeline instead: the sequence of events around the alarm, the focal one marked in its severity colour. If the same equipment carries an analog signal, the footer offers to add it to the trend, which is the closest thing to a chart this alarm can honestly produce.',
+      'A discrete alarm has no analog value, so centring a chart on it would draw an empty plot. It opens an event timeline instead: the sequence of events around the alarm, the focal one marked in its severity colour. If the same equipment carries an analog signal, the footer offers to add it to the trend.',
     preview: (
       <div className="w-[560px] rounded-xl border border-slate-200 bg-white p-4">
         <div className="flex items-start gap-3 border-b border-slate-100 pb-3">
@@ -709,11 +709,10 @@ export default function TrendChartPage() {
       title="Trend chart"
       intro={
         <>
-          History with a scale, and the facility&rsquo;s investigation surface. The Trends workspace
+          Shows history on a scale. The Trends workspace
           plots any set of signals against time, marks the alarms those signals raised on the same
           timeline, and centres on one when an operator asks to investigate it. The same chart
-          appears smaller in the equipment dialog, the floating trend window and the mobile detail
-          screen.
+          appears smaller in the equipment dialog and the floating trend window.
         </>
       }
       variants={variants}
@@ -729,36 +728,25 @@ export default function TrendChartPage() {
           </>,
           <>
             <strong className="font-semibold text-ink">Alarm limits follow the focus, not the
-            plot.</strong> With several pens normalised to their own ranges, a horizontal limit line
-            has no honest position on anyone else&rsquo;s scale. When limits are shown, the focused
-            pen&rsquo;s scale also opens far enough to contain them, or a healthy signal scales to
-            its own noise and every limit falls outside the band and never draws.
+            plot.</strong>{' '}With several pens normalised to their own ranges, a limit line is only
+            correct for its own pen. When limits are shown, the focused pen&rsquo;s scale also
+            widens to include them.
           </>,
           <>
             <strong className="font-semibold text-ink">A range picker is a preset segment with
-            Custom as one of its options</strong>, revealed in place when chosen. Not an
-            always-visible Start / End / Interval bar: that puts the expensive, deliberate control
-            permanently in front of the cheap, common one, and both set the same thing with no
-            indication of which won.
+            Custom as one of its options</strong>, revealed in place when chosen. Do not show the Start / End / Interval bar all the time.
           </>,
           <>
-            <strong className="font-semibold text-ink">The shape tells the operator which kind of
-            control they are touching.</strong> A preset applies instantly, because it is cheap and
-            reversible. Custom reveals fields and waits for <strong>Apply</strong>, because it
-            issues a historian query. Interval is the exception and is deliberate: it is the
-            sampling resolution and applies to the presets too, so it takes effect on change.
+            <strong className="font-semibold text-ink">Presets apply at once, Custom waits for Apply.</strong> Interval takes effect at once, because it also applies to the presets.
           </>,
           <>
-            <strong className="font-semibold text-ink">State the cost before the operator commits
-            to it.</strong> Historian resolution and query speed are backend limits the interface
-            cannot fix. What it owes the operator is an honest estimate, read from the range and the
-            interval rather than from what was drawn, and a way out: download the range instead of
-            plotting it.
+            <strong className="font-semibold text-ink">Warn before a slow query.</strong> Show the
+            estimated number of points, based on the range and the interval, and offer a download
+            instead.
           </>,
           <>
             <strong className="font-semibold text-ink">Investigating adds a pen, it does not
-            replace the set.</strong> Context usually helps and the operator did not ask for their
-            working set to be thrown away. Offer <em>Show only this</em> in the toast instead, and
+            replace the set.</strong> Keep the signals already on the chart. Offer <em>Show only this</em> in the toast instead, and
             snapshot it so undo works.
           </>,
           <>

@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "NJORD Design System",
-  description: "Component and style documentation · desktop and mobile",
+  description: "Component and style documentation",
 };
 
 export default function RootLayout({

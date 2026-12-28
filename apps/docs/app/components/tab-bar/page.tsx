@@ -184,8 +184,8 @@ export default function TabBarPage() {
             clear the home indicator on every device.
           </>,
           <>
-            The badge counts <em>unacknowledged</em> alarms. A count that includes acknowledged
-            alarms never reaches zero, and a badge that never clears stops being read.
+            The badge counts <em>unacknowledged</em> alarms. If acknowledged alarms were included,
+            the badge would almost never clear.
           </>,
         ],
       }}

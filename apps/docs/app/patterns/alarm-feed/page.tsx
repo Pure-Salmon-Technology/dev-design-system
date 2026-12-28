@@ -1,3 +1,5 @@
+import { Mobile } from '../../../components/scope'
+
 const rows = [
   { sev: 'Critical', badge: 'bg-critical-solid text-white', rail: 'shadow-[inset_3px_0_0_var(--color-critical)]', tint: 'bg-[color-mix(in_srgb,var(--color-critical)_7%,#fff)]', dot: 'bg-sev-crit', a: 'Dissolved oxygen low-low', tag: 'DO-0403', area: 'RAS 2', age: '04:12:38', state: 'UNACK' },
   { sev: 'High', badge: 'bg-warning-bg text-warning-text', rail: 'shadow-[inset_3px_0_0_var(--color-warning)]', tint: 'bg-[color-mix(in_srgb,var(--color-warning)_6%,#fff)]', dot: 'bg-sev-high', a: 'Pump vibration high', tag: 'PU-11A', area: 'Pump sump', age: '38:04:11', state: 'ACK' },
@@ -10,8 +12,7 @@ export default function AlarmFeedPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Alarm feed</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        The live list of what is wrong right now. It composes the annunciator ribbon, filter chips,
-        the bulk bar and alarm rows into the screen an operator spends most of their shift on.
+        The live list of what is wrong right now. It combines the alarm ribbon, filter chips, bulk bar and alarm rows.
       </p>
 
       <h2 className="mt-10 text-base font-bold text-ink">Desktop</h2>
@@ -82,6 +83,7 @@ export default function AlarmFeedPage() {
         </table>
       </div>
 
+      <Mobile>
       <h2 className="mt-10 text-base font-bold text-ink">Mobile</h2>
       <div className="mt-5 w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="flex items-center gap-[7px] overflow-x-auto border-b border-slate-100 px-4 py-2.5">
@@ -111,6 +113,7 @@ export default function AlarmFeedPage() {
           ))}
         </div>
       </div>
+      </Mobile>
 
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
@@ -128,8 +131,7 @@ export default function AlarmFeedPage() {
               safety problem.
             </>,
             <>
-              Acknowledging never removes a row from the list. It changes its state tag; the alarm
-              is still active, and hiding it would be a lie.
+              Acknowledging never removes a row from the list, because the alarm is still active. Only its state tag changes.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

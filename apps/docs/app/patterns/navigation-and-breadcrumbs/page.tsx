@@ -1,10 +1,12 @@
+import { Mobile, mobileItems } from '../../../components/scope'
+
 export default function NavigationAndBreadcrumbsPage() {
   return (
     <div className="max-w-[900px]">
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Navigation &amp; breadcrumbs</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Two axes of movement. The sidebar chooses <em>what kind</em> of screen you are on; the
+        Two ways to move around. The sidebar chooses <em>what kind</em> of screen you are on; the
         breadcrumb scope chooses <em>which part of the plant</em> it applies to. Changing scope
         keeps you on the same screen.
       </p>
@@ -57,6 +59,7 @@ export default function NavigationAndBreadcrumbsPage() {
         ))}
       </div>
 
+      <Mobile>
       {/* Mobile */}
       <h2 className="mt-10 text-base font-bold text-ink">Mobile</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -84,6 +87,7 @@ export default function NavigationAndBreadcrumbsPage() {
           ))}
         </div>
       </div>
+      </Mobile>
 
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
@@ -94,7 +98,7 @@ export default function NavigationAndBreadcrumbsPage() {
               the alarm list expects the alarm list, not the dashboard.
             </>,
             <>
-              Screens carry no in-page <code className="font-mono text-[12px]">h1</code> on desktop;
+              Screens carry no in-page <code className="font-mono text-[12px]">h1</code>;
               the top bar owns the title, so switching tabs never moves the content below it.
             </>,
             <>
@@ -102,12 +106,11 @@ export default function NavigationAndBreadcrumbsPage() {
               says. Scope is kept, because it cannot be inferred.
             </>,
             <>
-              The scope label ellipsises; its caret never does. The affordance must survive the
-              squeeze.
+              The scope label ellipsises; its caret never does.
             </>,
-            <>
+            ...mobileItems(<>
               Five tab-bar destinations maximum. The sixth goes behind &ldquo;More&rdquo;.
-            </>,
+            </>),
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
               <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />

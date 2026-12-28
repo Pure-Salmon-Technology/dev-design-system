@@ -71,7 +71,7 @@ const variants: Variant[] = [
     name: 'Stale flag',
     platform: 'Desktop',
     description:
-      'An alarm active for more than 24h. It is a separate pill, not a state; a stale alarm still has a process state, and hiding one behind the other loses information.',
+      'An alarm active for more than 24h. It is a separate pill, not a state. Show both.',
     preview: (
       <div className="flex items-center">
         <span className={`${tag} bg-critical-bg text-critical-text border-[color-mix(in_srgb,var(--color-critical)_22%,transparent)]`}>
@@ -129,8 +129,7 @@ export default function StateTagPage() {
       intro={
         <>
           The ISA-18.2 alarm lifecycle state, shown as a mono chip with a leading letter glyph.
-          Process state and acknowledgement are one axis; suppression is a second, and the two are
-          shown side by side rather than collapsed into one label.
+          Suppression is separate and is shown beside it.
         </>
       }
       variants={variants}
@@ -139,8 +138,7 @@ export default function StateTagPage() {
         heading: 'Rules',
         items: [
           <>
-            The letter glyph exists so state is readable without colour. Do not drop it on desktop:
-            in a dense table, colour alone fails for roughly one in twelve male operators.
+            The letter glyph exists so state is readable without colour. Do not drop it on desktop: about one in twelve men are colour-blind.
           </>,
           <>
             Suppression never replaces process state. A shelved alarm that is still active is{' '}

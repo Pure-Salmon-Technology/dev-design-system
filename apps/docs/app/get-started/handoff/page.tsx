@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { ifMobile, inScope } from '../../../components/scope'
 
 function C({ children }: { children: ReactNode }) {
   return (
@@ -57,12 +58,14 @@ function Bullets({ items }: { items: ReactNode[] }) {
   )
 }
 
+const componentCount = Object.keys(ignitionSpecs).filter((slug) => inScope(`/components/${slug}`)).length
+
 const scope = [
   { n: 7, label: 'Foundations', href: '/foundations/color', what: 'colour, type, spacing, elevation, severity, writing, brand' },
   { n: 5, label: 'Styles', href: '/styles/icons', what: 'icons, motion, the three skins, density, this Ignition guide' },
-  { n: Object.keys(ignitionSpecs).length, label: 'Components', href: '/components', what: 'each with desktop + mobile variants and its Perspective spec' },
+  { n: componentCount, label: 'Components', href: '/components', what: 'each with its variants and its Perspective spec' },
   { n: 8, label: 'Patterns', href: '/patterns/dashboard-overview', what: 'how components compose into real screens' },
-  { n: 4, label: 'Templates', href: '/templates/dashboard', what: 'full-screen frames · dashboard, alarms, SCADA, mobile' },
+  { n: ifMobile(4, 3), label: 'Templates', href: '/templates/dashboard', what: `complete screens · dashboard, alarms, SCADA${ifMobile(', mobile', '')}` },
 ]
 
 export default function Handoff() {
@@ -75,8 +78,7 @@ export default function Handoff() {
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
         This site is the specification for the NJORD redesign, and it is complete: every token,
         component, pattern and screen you need to rebuild the application in Ignition Perspective is
-        documented here, with the Perspective JSON ready to copy. There is nothing to install and no
-        other document to chase.
+        documented here, with the Perspective JSON ready to copy.
       </p>
 
       {/* ── Migrating an existing project ── */}
@@ -97,9 +99,7 @@ export default function Handoff() {
         </Step>
         <Step n={2} title="Reskin before you restructure">
           Replace hardcoded colours, fonts and radii in your existing views with{' '}
-          <C>var(--njord-…)</C> references first, leaving the layout alone. The screens will look
-          substantially closer to the target while every binding stays exactly where it was, and it
-          surfaces token gaps early; while they are still cheap.
+          <C>var(--njord-…)</C> references first, leaving the layout alone. Bindings are not affected, and missing tokens show up early.
         </Step>
         <Step n={3} title="Then replace components, leaf-first">
           Swap the small pieces before their containers: badge, tag, status dot, state tag, then
@@ -116,11 +116,11 @@ export default function Handoff() {
       </div>
       <div className="mt-4 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
         <strong className="text-ink">Where the old project and this system disagree, this system
-        wins</strong>: that is what it is for. The exceptions are the six{' '}
+        wins</strong>. The exceptions are the six{' '}
         <a href="#non-negotiables" className="font-semibold text-ink hover:underline">
-          non-negotiables
+          fixed rules
         </a>{' '}
-        below, which are not preferences and must not be traded away for a smaller diff.
+        below, which always apply.
       </div>
 
       {/* ── Start here ── */}
@@ -135,16 +135,15 @@ export default function Handoff() {
           One CSS file carries every token. It installs as a theme folder under{' '}
           <C>data/config/resources/core/…/themes/</C> and must extend the base light theme. Then
           make Inter and JetBrains Mono resolvable. Until this is done nothing else will look right,
-          because every style class below refers to it; and the failure modes here are all silent.
+          because every style class below refers to it, and the failure modes here are all silent.
         </Step>
         <Step n={2} title="Build the style-class library" href="/styles/ignition">
-          One class per component variant, values as <C>var(--njord-…)</C> references only. The
+          One class per component variant, values as <C>var(--njord-…)</C>{' '}references only. The
           complete index is at the foot of the Ignition page; the JSON for each class is on that
           component&rsquo;s own page.
         </Step>
         <Step n={3} title="Build the components" href="/components">
-          {Object.keys(ignitionSpecs).length} of them. Each page shows the live desktop and mobile
-          variants, the geometry, the states, and a Perspective block naming the component it maps
+          {componentCount} of them. Each page shows the live variants, the geometry, the states, and a Perspective block naming the component it maps
           to plus its view JSON and gotchas.
         </Step>
         <Step n={4} title="Learn the patterns" href="/patterns/dashboard-overview">
@@ -153,19 +152,17 @@ export default function Handoff() {
           compliant, not just the visual ones.
         </Step>
         <Step n={5} title="Assemble the screens" href="/templates/dashboard">
-          Four full-screen templates. Each carries a layout spec (regions, sizing, breakpoints and
+          {ifMobile('Four', 'Three')} full-screen templates. Each carries a layout spec (regions, sizing, breakpoints and
           the component inventory) alongside the rendered reference.
         </Step>
       </div>
 
       {/* ── Non-negotiables ── */}
       <h2 id="non-negotiables" className="mt-9 scroll-mt-6 text-base font-bold text-ink">
-        The non-negotiables
+        Six fixed rules
       </h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
-        Most of this system is preference and can be argued with. These six are not: they are what
-        make it an ISA-101 / ISA-18.2 console rather than a dashboard, and breaking one breaks the
-        safety argument, not just the look.
+        These six are required by the way NJORD follows ISA-101 and ISA-18.2. Do not change them.
       </p>
       <div className="mt-4 rounded-xl border border-critical-mid bg-critical-bg p-5">
         <Bullets
@@ -178,8 +175,7 @@ export default function Handoff() {
             </>,
             <>
               <strong className="font-semibold text-ink">Colour is reserved for abnormal.</strong>{' '}
-              Normal equipment is neutral gray. If a screen at rest is colourful, an alarm has
-              nowhere left to shout from.
+              Normal equipment is neutral gray. If a normal screen is colourful, alarms do not stand out.
             </>,
             <>
               <strong className="font-semibold text-ink">Never one channel.</strong> Every state is
@@ -246,8 +242,7 @@ export default function Handoff() {
       </div>
       <div className="mt-4 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
         <span className="font-semibold text-ink">When something is not covered:</span> ask rather
-        than invent. A missing token or an unspecified state is a gap in this spec, and the fix
-        belongs here so the next person inherits it; not in one view where it will drift.
+        than invent. A missing token or an unspecified state should be fixed here, not in a single view.
       </div>
 
       {/* ── Scope ── */}
@@ -269,8 +264,7 @@ export default function Handoff() {
       </div>
       <p className="mt-3 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
         Plus three skins (modern, dark and legacy) that are the same token set re-pointed. Ship
-        modern first; the other two cost almost nothing once the components read tokens properly,
-        and they are the proof that they do.
+        modern first; the other two need little extra work once components use tokens.
       </p>
 
       <div className="mt-9 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">

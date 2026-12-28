@@ -117,8 +117,7 @@ export default function SwipeRowPage() {
       title="Swipe row"
       intro={
         <>
-          A mobile alarm row that reveals acknowledge when dragged left. It is a shortcut for the
-          most frequent action on the most frequent screen; never the only way to perform it.
+          A mobile alarm row that reveals acknowledge when dragged left. It is a shortcut, never the only way to acknowledge.
         </>
       }
       variants={variants}
@@ -128,7 +127,7 @@ export default function SwipeRowPage() {
         items: [
           <>
             Swipe is always a <strong>shortcut</strong>. The same action must exist as a button in
-            the detail screen and in the bulk bar: a hidden gesture cannot be the only path.
+            the detail screen and in the bulk bar.
           </>,
           <>
             The reveal uses <code className="font-mono text-[12px]">success-solid</code> (#00734C).
@@ -140,8 +139,7 @@ export default function SwipeRowPage() {
             scrollable. Without it a near-vertical drag is swallowed by the row.
           </>,
           <>
-            Only non-destructive actions are swipeable. Disabling an alarm needs a confirm, and a
-            confirm behind a gesture is an accident waiting to happen.
+            Only non-destructive actions are swipeable. Disabling an alarm needs a confirm, so it is never a swipe.
           </>,
           <>
             Every swipe fires a toast with Undo, because a gesture is much easier to trigger by

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Mobile } from '../../../components/scope'
 
 /* The facility Dashboard, as the application composes it. The layout here is a
    reduced-scale reproduction of screens/start.jsx plus the two full-width cards
@@ -92,10 +93,9 @@ function TankCell({ n, o2, lvl, state }: { n: number; o2: string; lvl: string; s
 
 const RULES = [
   <>
-    <strong className="font-semibold text-ink">The vitals row is exception-based, not a summary.</strong>{' '}
+    <strong className="font-semibold text-ink">The vitals row shows the worst values, not averages.</strong>{' '}
     Every card on it is a worst case with the thing that caused it named underneath: <em>Min</em> O₂
-    across every active tank, <em>Max</em> TAN, <em>Max</em> turbidity. An average across a facility
-    hides the one tank that is in trouble, which is the only tank the operator wanted to know about.
+    across every active tank, <em>Max</em> TAN, <em>Max</em> turbidity. An average would hide the one tank in trouble.
   </>,
   <>
     <strong className="font-semibold text-ink">A facility-scoped number comes from the facility
@@ -106,8 +106,7 @@ const RULES = [
   </>,
   <>
     <strong className="font-semibold text-ink">Every KPI drills into the filtered list behind
-    it</strong>, and says so by swapping its own icon for an arrow. A number an operator cannot open
-    is a dead end.
+    it</strong>, and says so by swapping its own icon for an arrow.
   </>,
   <>
     Delta and context lines are 12px, so they use the <span className="font-mono text-[12px]">-text</span>{' '}
@@ -116,20 +115,18 @@ const RULES = [
   </>,
   <>
     <strong className="font-semibold text-ink">There is no department picker anywhere on this
-    screen.</strong> A dashboard that shows one department of six is a dashboard that hides five.
-    The all-department rail is always present, and a department&rsquo;s process sheet hangs off it as
+    screen.</strong>{' '}A picker would hide the other departments. The all-department rail is always present, and a department&rsquo;s process sheet hangs off it as
     a drawer rather than replacing it.
   </>,
   <>
-    <strong className="font-semibold text-ink">Collapsing clips, it does not reflow.</strong> The
+    <strong className="font-semibold text-ink">Collapsing clips, it does not reflow.</strong>{' '}The
     Tank Vitals fold keeps every department laid out and clips to the first row&rsquo;s measured
     height, so nothing moves on toggle and no horizontal scroller appears. A clipped group is made
     inert: left focusable, Tab lands on a gauge nobody can see and the browser scrolls the hidden
     flow to reveal it, stranding the card mid-department.
   </>,
   <>
-    A department with <strong>no tanks</strong> still gets a row of chips. Unreachable is not an
-    option just because a department has no fish in it.
+    A department with <strong>no tanks</strong> still gets a row of chips. It must still be reachable.
   </>,
   <>
     The alarm feed is capped at six, sorted by severity then age. The row opens the Active list, the
@@ -436,7 +433,7 @@ export default function DashboardOverviewPage() {
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         Clicking a department&rsquo;s name in the Tank Vitals rail opens its process sheet directly
         beneath it: every process in that department as one simplified combined mimic, one symbol per
-        stage with multiplicity carried in a row of unit dots. The rail <em>is</em> the selector, so
+        stage with multiplicity carried in a row of unit dots. The rail{' '}<em>is</em>{' '}the selector, so
         there is no dropdown and the all-department view never goes away. Do not auto-expand the fold
         on pick &mdash; a department that was just clicked is by definition visible, and forcing the
         fold open pushes the drawer far below the click. There is no SCADA or fullscreen button on
@@ -454,6 +451,7 @@ export default function DashboardOverviewPage() {
         for the stage glyphs and the three-state unit dots the sheet is built from.
       </p>
 
+      <Mobile>
       {/* ── Mobile ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Mobile</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -495,6 +493,7 @@ export default function DashboardOverviewPage() {
           </div>
         </div>
       </div>
+      </Mobile>
 
       {/* ── Rules ── */}
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">

@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const seg = 'rounded-md px-4 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors'
 
@@ -142,8 +143,8 @@ export default function FilterTabsPage() {
       title="Filter tabs"
       intro={
         <>
-          Switches which slice of the same dataset is shown. Desktop uses a bordered segmented
-          strip; mobile uses a borderless track with equal-width segments. Tabs filter: they never
+          Switches which slice of the same dataset is shown. A bordered segmented strip.{' '}
+          <Mobile>Mobile uses a borderless track with equal-width segments. </Mobile> Tabs filter: they never
           navigate to a different screen.
         </>
       }
@@ -157,8 +158,7 @@ export default function FilterTabsPage() {
             it is navigation, not a tab.
           </>,
           <>
-            The strip wraps fluidly rather than at a breakpoint, because pane width and viewport
-            width are not the same thing.
+            The strip wraps fluidly rather than at a breakpoint, because a pane can be narrow on a wide screen.
           </>,
           <>
             An unavailable tab is disabled at 42% opacity, not removed. A disappearing tab makes

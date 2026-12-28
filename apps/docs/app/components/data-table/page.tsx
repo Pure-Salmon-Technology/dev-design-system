@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const th =
   'whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3.5 py-[11px] text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500'
@@ -219,9 +220,9 @@ export default function DataTablePage() {
       title="Data table"
       intro={
         <>
-          Dense tabular data on desktop. Numbers are mono and right-aligned so magnitudes line up;
-          identifiers are mono and left-aligned; prose is sans. On mobile the table is not scaled
-          down; it is rebuilt as cards.
+          Dense tabular data. Numbers are mono and right-aligned so magnitudes line up;
+          identifiers are mono and left-aligned; prose is sans. 
+          <Mobile> On mobile the table is rebuilt as cards.</Mobile>
         </>
       }
       variants={variants}
@@ -239,12 +240,11 @@ export default function DataTablePage() {
             stops short of the card edge.
           </>,
           <>
-            An empty table keeps its header and explains why it is empty. A bare blank area is
-            indistinguishable from a failed load.
+            An empty table keeps its header and explains why it is empty. A blank area looks like a failed load.
           </>,
           <>
             Compact density is a <em>spacing</em> decision. It tightens padding and grid gaps across
-            cards, KPIs and feeds; and never shrinks a font or a target.
+            cards, KPIs and feeds, and never shrinks a font or a target.
           </>,
         ],
       }}

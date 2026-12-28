@@ -159,7 +159,7 @@ export default function DialogPage() {
       title="Dialog"
       intro={
         <>
-          A modal that interrupts to collect a decision. Anchored near the top of the scrim rather
+          A window that asks the operator to decide something. Anchored near the top of the scrim rather
           than vertically centred, so a dialog whose content changes height (switching tabs inside
           it) grows downward and its header never jumps.
         </>
@@ -172,8 +172,7 @@ export default function DialogPage() {
           <>
             <strong className="font-semibold text-ink">Acknowledging everything is a danger
             confirm.</strong> Amber <code className="font-mono text-[12px]">alert-triangle</code>,
-            red primary, on both desktop and mobile. It is bulk, it is not undoable per row, and it
-            silences the annunciator; a neutral confirm understates all three.
+            red primary. It affects many alarms and cannot be undone per row.
           </>,
           <>
             Anchor with <code className="font-mono text-[12px]">align-items: flex-start</code> and a{' '}
@@ -186,7 +185,7 @@ export default function DialogPage() {
           </>,
           <>
             Destructive confirms name the object in mono. &ldquo;Are you sure?&rdquo; without
-            stating <em>what</em> is not a confirmation.
+            stating{' '}<em>what</em> is not a confirmation.
           </>,
           <>
             Below 700px the dialog goes full-width and the footer buttons stretch to share the row.

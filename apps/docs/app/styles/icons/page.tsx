@@ -4,6 +4,7 @@ import { iconSizes, iconStroke, iconSet, iconGroups } from '@njord/tokens'
 
 import CodeBlock from '../../../components/CodeBlock'
 import { iconGeometry, type IconNode } from '../../../components/lucide-geometry'
+import { Mobile, ifMobile, scopedUse } from '../../../components/scope'
 
 /**
  * One glyph, drawn from the vendored lucide geometry.
@@ -65,14 +66,13 @@ export default function IconsPage() {
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
         The set is <strong className="font-semibold text-ink">Lucide</strong>, pinned at v
         {iconSet.version}: a 24×24 outline family at stroke 2, round caps and joins, inheriting{' '}
-        <code className="font-mono text-xs">currentColor</code>. All {total} glyphs the application
+        <code className="font-mono text-xs">currentColor</code>. All {total}{' '}glyphs the application
         uses are listed below, under Lucide&rsquo;s own names.
       </p>
 
       <div className="mt-5 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-[13px] leading-relaxed text-slate-600">
-        <strong className="font-semibold text-ink">The name is the contract.</strong> Each name
-        below is the literal string passed to the icon component, and it is Lucide&rsquo;s name,
-        not a label invented for this page. There is no <code className="font-mono text-[11px]">close</code>,{' '}
+        <strong className="font-semibold text-ink">Use the exact name.</strong>{' '}Each name
+        below is the literal string passed to the icon component, and it is Lucide&rsquo;s own name. There is no{' '}<code className="font-mono text-[11px]">close</code>,{' '}
         <code className="font-mono text-[11px]">edit</code>,{' '}
         <code className="font-mono text-[11px]">trend</code> or{' '}
         <code className="font-mono text-[11px]">alert</code>; they are{' '}
@@ -146,18 +146,16 @@ export default function IconsPage() {
       <h2 className="mt-10 text-base font-bold text-ink">Sizes</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
         Always drawn on a 24×24 viewBox and rendered at one of these six sizes. Stroke stays 2 at
-        every size; it is <em>not</em> scaled with the glyph, or a small icon turns spindly and a
-        large one turns fat.
+        every size; it is <em>not</em> scaled with the glyph.
       </p>
       <div className="mt-4 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-[13px] leading-relaxed text-slate-600">
-        <strong className="font-semibold text-ink">The rule that picks one:</strong> an icon&rsquo;s
-        size follows the <em>text</em> it sits with, not the container it sits in. A 16px glyph
+        <strong className="font-semibold text-ink">The rule that picks one:</strong>{' '}an icon&rsquo;s
+        size follows the{' '}<em>text</em> it sits with, not the container it sits in. A 16px glyph
         beside 14/20 body reads as part of the sentence; the same glyph in a 40px button still
-        follows the label, not the button. Sizing by container is what produced thirteen different
-        icon sizes across the app; 10, 11, 13, 15, 17, 19, 22, 23 and 26, none of them named.
+        follows the label, not the button.
       </div>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
-        {Object.entries(iconSizes).map(([token, s], i) => {
+        {Object.entries(iconSizes).filter(([, s]) => scopedUse(s.use)).map(([token, s], i) => {
           const px = Number.parseInt(s.value, 10)
           return (
             <div
@@ -173,7 +171,7 @@ export default function IconsPage() {
               <span className="w-24 shrink-0 font-mono text-[11px] text-primary-text">
                 --{token}
               </span>
-              <span className="text-[13px] text-slate-600">{s.use}</span>
+              <span className="text-[13px] text-slate-600">{scopedUse(s.use)}</span>
             </div>
           )
         })}
@@ -182,11 +180,11 @@ export default function IconsPage() {
       {/* ── Stroke ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Stroke</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Constant across every size. The one exception is the active tab on the mobile tab bar,
-        which thickens slightly so the current tab reads without relying on colour alone.
+        Constant across every size.
+        <Mobile> The one exception is the active tab on the mobile tab bar, which is slightly thicker.</Mobile>
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
-        {Object.entries(iconStroke).map(([token, st], i) => (
+        {Object.entries(iconStroke).filter(([, s]) => scopedUse(s.use)).map(([token, st], i) => (
           <div
             key={token}
             className={`flex items-center gap-4 px-5 py-3 ${i > 0 ? 'border-t border-slate-100' : ''}`}
@@ -198,7 +196,7 @@ export default function IconsPage() {
               {st.value}
             </span>
             <span className="w-40 shrink-0 font-mono text-[11px] text-primary-text">--{token}</span>
-            <span className="text-[13px] text-slate-600">{st.use}</span>
+            <span className="text-[13px] text-slate-600">{scopedUse(st.use)}</span>
           </div>
         ))}
       </div>
@@ -239,9 +237,7 @@ export default function IconsPage() {
         <CodeBlock code={usage} label="Icon reference · app and Perspective" />
       </div>
       <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        Install only the {total} glyphs on this page rather than all {'1,700+'} in Lucide. The set
-        being small and named is the point; an open library is how thirteen sizes and four
-        different &ldquo;edit&rdquo; glyphs got in last time. Source them from{' '}
+        Install only the {total} glyphs on this page rather than all {'1,700+'} in Lucide. A small set keeps the icons consistent. Source them from{' '}
         <a
           href="https://lucide.dev"
           className="font-semibold text-ink hover:underline"
@@ -272,7 +268,7 @@ export default function IconsPage() {
               There is no third case.
             </>,
             <>
-              An icon-only control still needs a 40px (desktop) or 44px (mobile) target, even when
+              An icon-only control still needs a 40px target{ifMobile(' (44px on mobile)', '')}, even when
               the glyph is 16px.
             </>,
             <>

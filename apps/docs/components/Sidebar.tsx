@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { asset } from './asset'
+import { inScope } from './scope'
 
 const nav = [
   {
@@ -130,7 +131,7 @@ export default function Sidebar() {
               {section}
             </p>
             <ul className="space-y-0.5">
-              {links.map(({ label, href }) => {
+              {links.filter(({ href }) => inScope(href)).map(({ label, href }) => {
                 const active = pathname === href
                 return (
                   <li key={href}>

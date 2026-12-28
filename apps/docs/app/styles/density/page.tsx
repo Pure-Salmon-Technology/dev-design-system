@@ -1,3 +1,5 @@
+import { Mobile } from '../../../components/scope'
+
 const densityChanges = [
   ['Table header / cell', '11px 14px', '6px 12px'],
   ['Table cell font', '14px (body)', '12px (small)'],
@@ -15,7 +17,7 @@ export default function DensityPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Styles</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Density &amp; text size</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Two user-level preferences that survive across desktop and mobile. Density changes{' '}
+        Two settings each user can choose. Density changes{' '}
         <em>spacing</em>; text size changes <em>scale</em>. Neither one shrinks a hit target, and
         neither is allowed to cause an overlap.
       </p>
@@ -94,7 +96,7 @@ export default function DensityPage() {
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         Implemented as <code className="font-mono text-xs">zoom</code> on the working area, not a
         font-size sweep. The layout reflows at the new size, so a longer label cannot overlap its
-        neighbour; which is exactly what a font-size sweep would cause.
+        neighbour, which is exactly what a font-size sweep would cause.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {[
@@ -145,7 +147,7 @@ body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
             <strong className="font-semibold text-ink">How you apply them is your call</strong>: it
             depends on your Perspective version and how the session is laid out. Store the
             preference on a session custom property, then either bind{' '}
-            <code className="font-mono text-xs">zoom</code> on the root container of the working
+            <code className="font-mono text-xs">zoom</code>{' '}on the root container of the working
             area, or bind the session&rsquo;s own scale property if your version exposes one. The
             design constraint is the same either way:
           </p>
@@ -178,6 +180,7 @@ body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
         </div>
       </div>
 
+      <Mobile>
       {/* ── Outdoor ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Outdoor / high contrast</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -201,6 +204,7 @@ body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
           </div>
         ))}
       </div>
+      </Mobile>
 
       <div className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
@@ -214,13 +218,11 @@ body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
               so the layout reflows with it.
             </>,
             <>
-              Both preferences share their storage key across desktop and mobile
-              (<code className="font-mono text-[12px]">nj_textsize_v1</code>), so an operator sets
-              them once.
+              Both settings are saved (<code className="font-mono text-[12px]">nj_textsize_v1</code>), so a user sets them once.
             </>,
             <>
-              Every mode stays AA-clean. Outdoor mode raises contrast; it never trades it away for
-              density.
+              Every mode stays AA-clean. 
+              <Mobile> Outdoor mode raises contrast.</Mobile>
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

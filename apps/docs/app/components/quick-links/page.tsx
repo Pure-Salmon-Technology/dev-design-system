@@ -128,9 +128,8 @@ export default function QuickLinksPage() {
       title="Quick links"
       intro={
         <>
-          Signposts to a destination, used on the start page and in the help dialog. Each carries an
-          icon tile, a label and a subtitle explaining what is on the other side: a link without
-          that second line is a guess.
+          Links to other screens, used on the start page and in the help dialog. Each carries an
+          icon tile, a label and a subtitle explaining what is on the other side.
         </>
       }
       variants={variants}
@@ -139,7 +138,7 @@ export default function QuickLinksPage() {
         heading: 'Rules',
         items: [
           <>
-            The subtitle is not optional. It is what separates a quick link from a bare nav item.
+            The subtitle is not optional.
           </>,
           <>
             The entire row or tile is the target, never just the label. The chevron is a hint, not a

@@ -65,7 +65,7 @@ export const clearance = {
   },
   'cl-palette-top': {
     value: 'min(14vh, 120px)',
-    use: 'Top offset for the command palette (proportional, capped so it never drops too far',
+    use: 'Top offset for the command palette (proportional, capped so it never drops too far)',
   },
 } as const
 

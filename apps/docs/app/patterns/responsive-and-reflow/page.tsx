@@ -1,6 +1,8 @@
+import { Mobile, ifMobile } from '../../../components/scope'
+
 const rules = [
   { n: '1', t: 'The shell is fluid', d: 'No fixed app width. Gutters and gaps scale with the viewport via clamp(), so the layout grows continuously rather than jumping at breakpoints.' },
-  { n: '2', t: 'Card fields add and drop columns', d: 'auto-fit + minmax() with a real minimum. A grid re-columns instead of shrinking its contents; this is what makes 1920px feel used, not stretched.' },
+  { n: '2', t: 'Card fields add and drop columns', d: 'auto-fit + minmax() with a real minimum. A grid re-columns instead of shrinking its contents.' },
   { n: '3', t: 'Workspaces keep an asymmetric 2-pane grid', d: 'Mimic + dock, chart + pens: a flexible main pane and a clamped side rail, stacking at one shared breakpoint (1180px) rather than each screen picking its own.' },
   { n: '4', t: 'Divider borders become 1px gaps', d: 'Inside wrapping grids the hairlines are gaps with a ring on each cell, so a wrapped row never shows an orphaned rule and an empty track still reads as card surface.' },
   { n: '5', t: 'Overflow is contained by the card that owns it', d: 'A wide table scrolls inside its own wrapper. The page never scrolls sideways, and no column is ever hidden.' },
@@ -24,9 +26,10 @@ export default function ResponsiveAndReflowPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Responsive &amp; reflow</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        One fluid system, not per-screen breakpoints. The desktop build stretches from a tablet to a
-        control-room wall without a separate layout for each; below tablet width, the mobile build
-        takes over entirely.
+        {ifMobile(
+          'One layout from a tablet to a control-room wall. Below tablet width, the mobile version takes over.',
+          'One layout for every screen, from a phone to a control-room wall. There is no separate mobile version.',
+        )}
       </p>
 
       {/* Five rules */}
@@ -88,6 +91,7 @@ export default function ResponsiveAndReflowPage() {
         ))}
       </div>
 
+      <Mobile>
       {/* Desktop → mobile */}
       <h2 className="mt-10 text-base font-bold text-ink">Desktop &rarr; mobile</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
@@ -124,25 +128,21 @@ export default function ResponsiveAndReflowPage() {
           </tbody>
         </table>
       </div>
+      </Mobile>
 
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Traps</p>
         <ul className="mt-3 space-y-2">
-            <>
-              <strong className="font-semibold text-ink">A dense diagram is authored once and
-              hosted on the phone, not redrawn for it.</strong> The operator should see what the
-              control room sees. Operating live equipment stays a control-room action: the phone
-              opens its own equipment screen instead of the desktop control dialog.
-            </>,
-            <>
-              <strong className="font-semibold text-ink">Give a touch surface ONE tool.</strong> A
-              Pan/Inspect toggle meant a tap in the wrong mode was silently swallowed, which reads
-              as a dead diagram. Drag pans; a tap that did not drift more than ~8px picks the
-              nearest target within ~26px. Nearest-wins beats padded hit rectangles, which are
-              sized for one zoom level and overlap their neighbours at every other one, routing
-              taps to the wrong machine.
-            </>,
           {[
+            <>
+              <strong className="font-semibold text-ink">Draw a process diagram once.</strong> A phone shows the same diagram as the control room.
+              <Mobile> The phone opens its own equipment screen instead of the desktop control dialog.</Mobile>
+            </>,
+            <>
+              <strong className="font-semibold text-ink">Do not use a Pan / Inspect switch on touch screens.</strong> Drag moves the diagram; a tap that moves less than ~8px picks the
+              nearest target within ~26px. Do not use enlarged hit areas: they overlap when zoomed
+              out and select the wrong machine.
+            </>,
             <>
               The scroll owner must not also hold the card&rsquo;s controls. Making the card scroll
               takes the filter chips and bulk bar sideways with the table.

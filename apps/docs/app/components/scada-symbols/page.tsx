@@ -185,7 +185,7 @@ const variants: Variant[] = [
     name: 'Equipment × state',
     platform: 'Desktop',
     description:
-      'Every symbol in every state it can render, and the single place to read them. Running is a solid dark neutral, stopped a light one, and that is ALL the body ever says: an alarm neither recolours nor outlines it, because the badge alone carries the alarm. Priority is colour AND shape, so the pair survives colour-blindness. Acknowledgement is opacity only, never hue, because a hue change reads as a different alarm rather than the same one later. Suppression is a neutral dashed square, and a PLC lock-out ghosts the symbol and turns the mode chip into a lock. Hover and focus are cyan and nothing else is, so interaction can never be mistaken for a state. Each row uses its own placement from the mimic, so the badge sits where that symbol actually puts it.',
+      'Every symbol in every state it can render, in one place. Running is dark grey and stopped is light grey. An alarm never changes the symbol; only the badge shows it. Priority is shown by both colour and shape. Acknowledged badges are fainter but keep their colour. Suppression is a neutral dashed square, and a PLC lock-out ghosts the symbol and turns the mode chip into a lock. Only hover and focus are cyan. The badges sit where they do on a real screen.',
     preview: (
       <div className="overflow-x-auto">
         <table className="min-w-full border-collapse">
@@ -246,7 +246,7 @@ const variants: Variant[] = [
     name: 'The symbol set',
     platform: 'Desktop',
     description:
-      'The customer’s own symbols, recreated from the legacy SCADA capture so the picture reads the way operators already know it. A pump is a windowed disc, not a circle with a triangle; the blower is a two-leaf rotor in the same disc; the motor sits in a ring inside the drum filter and the blower cabinet. Do not substitute a textbook ISA set: it is not what is on the wall.',
+      'The customer’s own symbols, recreated from the legacy SCADA capture so the picture reads the way operators already know it. A pump is a windowed disc, not a circle with a triangle; the blower is a two-leaf rotor in the same disc; the motor sits in a ring inside the drum filter and the blower cabinet. Do not replace them with standard ISA symbols.',
     preview: (
       <div className="flex flex-wrap items-start gap-6 rounded-xl border border-slate-200 bg-white p-6">
         <Cell label="Pump">
@@ -279,7 +279,7 @@ const variants: Variant[] = [
     name: 'Department overview stages',
     platform: 'Desktop',
     description:
-      'A second, plainer set for the combined department sheet, where one symbol stands for a whole process stage. It follows the legacy Oversikt sheet: draw ONE drum filter and carry multiplicity in a row of unit dots under it, rather than stacking three full P&IDs into a card. These glyphs never show a run state and are never in alarm, because the stage is the subject and the equipment inside it is not drawn. Green is running, amber is in service but stopped, and grey is out of service; the amber case is the only one worth walking over to.',
+      'A second, plainer set for the combined department sheet, where one symbol stands for a whole process stage. It follows the legacy Oversikt sheet: draw ONE drum filter and carry multiplicity in a row of unit dots under it, rather than stacking three full P&IDs into a card. These glyphs never show a run state and are never in alarm, because they stand for a whole stage, not one machine. Green is running, amber is in service but stopped, and grey is out of service. Amber is the one to check.',
     preview: (
       <div className="flex flex-wrap items-start gap-6 rounded-xl border border-slate-200 bg-white p-6">
         <Cell label="Tank">
@@ -329,7 +329,7 @@ STAGE_HALF = { tank:46, hopper:38, drum:46, hx:36, cone:30,
     name: 'Mode chip and readout',
     platform: 'Desktop',
     description:
-      'Every controllable symbol carries an A / M chip. Manual is drawn exactly like Auto — outline and letter, never a fill — with only the colour differing: a filled chip carried more weight than the alarm badges beside it. Outline and letter share one token, so there is no second colour to keep legible. The readout box is not clickable; hovering it reveals the trend icon, and only that icon sends the value to Trends.',
+      'Every controllable symbol carries an A / M chip. Manual is drawn exactly like Auto — outline and letter, never a fill — with only the colour differing, so it does not compete with the alarm badges. The readout box is not clickable; hovering it reveals the trend icon, and only that icon sends the value to Trends.',
     preview: (
       <div className="flex flex-wrap items-center gap-9 rounded-xl border border-slate-200 bg-white p-6">
         <Cell label="Auto" w={56} h={56}>
@@ -361,7 +361,7 @@ STAGE_HALF = { tank:46, hopper:38, drum:46, hx:36, cone:30,
     name: 'Fluid line coding',
     platform: 'Desktop',
     description:
-      'Ten process fluids, each with its own pipe colour. Gases are dashed as well as coloured, so the coding survives a monochrome print and a colour-blind operator. Deliberately desaturated: routing must never shout louder than an alarm.',
+      'Ten process fluids, each with its own pipe colour. Gases are also dashed, so they can be told apart without colour. The colours are muted so alarms stand out.',
     preview: (
       <div className="grid w-[560px] grid-cols-2 gap-x-8 gap-y-3">
         {fluids.map(([l, c, dashed]) => (
@@ -396,7 +396,7 @@ STAGE_HALF = { tank:46, hopper:38, drum:46, hx:36, cone:30,
     name: 'Mimic fragment',
     platform: 'Desktop',
     description:
-      'The canonical cluster, twice. Every mimic is authored to this geometry, taken from the RAS lift pump: readout above at cy-48, mode chip left at cx-40, alarm badge under the chip at [cx-32, cy+9], run/stop trend right at cx+30, tag and description below from cy+40. Fans sit their chip lower.',
+      'The standard layout around a symbol, shown twice. Use these positions on every process screen: readout above at cy-48, mode chip left at cx-40, alarm badge under the chip at [cx-32, cy+9], run/stop trend right at cx+30, tag and description below from cy+40. Fans sit their chip lower.',
     preview: (
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-5">
         <svg
@@ -481,9 +481,8 @@ export default function ScadaSymbolsPage() {
       title="SCADA symbols"
       intro={
         <>
-          The process-mimic vocabulary: equipment shapes, pipes and readout nodes. It follows
-          ISA-101 high-performance HMI; the diagram is quiet by default, and saturated colour means
-          something is wrong.
+          Symbols, pipes and value boxes for process screens. They follow ISA-101: normal is grey,
+          and strong colour means something is wrong.
           <span className="mt-3 block">
             <a
               href={asset('/downloads/njord-process-symbols.zip')}
@@ -493,8 +492,7 @@ export default function ScadaSymbolsPage() {
               Download the symbol pack
             </a>{' '}
             · 41 symbols as flat SVG in all three skins, plus the stylesheet and the SCADA tokens.
-            For Figma, or anywhere CSS variables do not reach. Built from the same source as the
-            symbols on this page, so the two cannot drift.
+            Use it in Figma, or anywhere CSS variables do not work.
           </span>
         </>
       }
@@ -506,19 +504,16 @@ export default function ScadaSymbolsPage() {
           <>
             <strong className="font-semibold text-ink">Suppressed is neither healthy nor an
             alarm.</strong> A blocked or out-of-service alarm draws a neutral, dashed{' '}
-            <strong>square</strong> in the badge slot: dashed because we have stopped listening,
-            square so it cannot be read as the alarm circle or triangle, neutral because it is not
-            a priority. &ldquo;We stopped listening&rdquo; is not &ldquo;nothing is wrong&rdquo;.
+            <strong>square</strong>{' '}in the badge slot. The shape and colour are different from every alarm badge.
             It carries an icon rather than the register&rsquo;s B / M letters, because an
-            out-of-service <em>M</em> would sit directly under a Manual <em>M</em> mode chip in
+            out-of-service{' '}<em>M</em> would sit directly under a Manual <em>M</em> mode chip in
             the same column.
           </>,
           <>
             <strong className="font-semibold text-ink">A locked-out machine is not a suppressed
-            alarm.</strong> They are independent axes and both can be true at once. Equipment out
+            alarm.</strong> Both can be true at once. Equipment out
             of service comes per machine from the PLC: the symbol ghosts to 40% and the mode chip
-            becomes a <strong>lock</strong>, because Auto versus Manual is meaningless on a
-            machine nobody can start. Its alarm badge, if it has one, keeps full opacity on top.
+            becomes a <strong>lock</strong>. Its alarm badge, if it has one, keeps full opacity on top.
           </>,
           <>
             <strong className="font-semibold text-ink">Cyan is interaction, never state.</strong>{' '}
@@ -528,25 +523,19 @@ export default function ScadaSymbolsPage() {
           <>
             <strong className="font-semibold text-ink">Priority is colour AND shape, three
             ways.</strong> Red triangle critical, amber circle high, yellow diamond medium and
-            low. The mimic used to carry two tones where the register carries five, which made a
-            medium indistinguishable from a high; the third tone and the third shape were added
-            together, so the distinction survives colour-blindness and a monochrome print.
+            low. They can be told apart without colour.
           </>,
           <>
             <strong className="font-semibold text-ink">A symbol that can hold an alarm needs both
-            a tag and a badge anchor.</strong> Missing either and the alarm is simply never drawn:
-            dose valves had no tag, drum filters had a tag but no anchor. Both now carry an anchor
-            under their mode chip. The MBBR blower cabinet is the deliberate exception — its alarm
-            stays on the speed readout, because a badge in the chip column would sit on the
-            process-air riser.
+            a tag and a badge anchor.</strong> If either is missing, the alarm is never drawn. The
+            MBBR blower cabinet is the exception: its alarm is on the speed readout, because a badge
+            under the mode chip would cover the air pipe.
           </>,
           <>
             <strong className="font-semibold text-ink">Hover is two stacked shadows, not one
             with a spread.</strong>{' '}
             <code className="font-mono text-[11px]">drop-shadow()</code> takes no spread argument,
-            so <code className="font-mono text-[11px]">drop-shadow(0 0 0 2px …)</code> is invalid
-            and silently dropped — which left every bare pump, fan and valve with no hover state
-            at all while the boxed symbols looked fine. Stack two shadows instead.
+            so <code className="font-mono text-[11px]">drop-shadow(0 0 0 2px …)</code> is invalid and shows nothing. Stack two shadows instead.
           </>,
           <>
             <strong className="font-semibold text-ink">A mode chip shares the line under the
@@ -556,8 +545,8 @@ export default function ScadaSymbolsPage() {
           </>,
           <>
             <strong className="font-semibold text-ink">The viewBox must never outgrow its
-            container.</strong> Mimic text is authored in viewBox units, so a 1600-unit sheet
-            dropped into a 790px card scales to 0.49 and renders its tags at under 5px. Bound the
+            container.</strong> Text shrinks with the drawing: a 1600-unit sheet in a 790px card
+            shows its tags at under 5px. Bound the
             width and wrap the rows; never fix it by shrinking the font. Measure what actually
             rendered:{' '}
             <code className="font-mono text-[11px]">
@@ -572,20 +561,17 @@ export default function ScadaSymbolsPage() {
           </>,
           <>
             <strong className="font-semibold text-ink">An alarm on a machine is drawn AROUND the
-            symbol, never into it.</strong> A ring on the symbol&rsquo;s own bounding box plus a
+            symbol, never into it.</strong>{' '}A ring on the symbol&rsquo;s own bounding box plus a
             corner badge. Do not recolour the body: fill already means run/stop, so a filled red
             pump reads as &ldquo;running red&rdquo; rather than &ldquo;in alarm&rdquo;.
           </>,
           <>
             <strong className="font-semibold text-ink">Shape carries priority, not just colour.</strong>{' '}
             A <strong>triangle</strong> badge is critical; a <strong>circle</strong> is high and
-            below. The triangle is the universal danger shape, so it belongs to the loudest state.
-            Unacknowledged reads louder than acknowledged, because nobody has looked yet.
+            below. Unacknowledged badges are stronger than acknowledged ones.
           </>,
           <>
-            Mark only <strong>standing</strong> alarms. A blocked or deactivated alarm is not an
-            abnormal condition the operator is being told about, and drawing it would re-create
-            the noise that blocking was used to remove.
+            Mark only <strong>standing</strong> alarms. Do not draw a blocked or deactivated alarm as an alarm.
           </>,
           <>
             <strong className="font-semibold text-ink">Manual mode is not an alarm.</strong> It
@@ -607,10 +593,8 @@ export default function ScadaSymbolsPage() {
           </>,
           <>
             <strong className="font-semibold text-ink">An alarm never recolours or outlines the
-            symbol.</strong> Its fill already means run/stop, so a red pump reads as
-            &ldquo;running red&rdquo;; an added stroke is a second treatment competing with the
-            badge, and on a dense P&amp;ID the ring collided with neighbours and asked the operator
-            to read a thin outline rather than the shape they already scan.
+            symbol.</strong>{' '}Its fill already means run/stop, so a red pump reads as
+            &ldquo;running red&rdquo;. An outline would compete with the badge.
           </>,
           <>
             Gases are dashed as well as coloured, so fluid coding survives a monochrome print or a

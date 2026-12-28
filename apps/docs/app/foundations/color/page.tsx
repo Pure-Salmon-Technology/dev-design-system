@@ -148,9 +148,8 @@ export default function ColorPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Foundations</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Color</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
-        A slate spine, one brand cyan, and a strictly-governed status ramp. Under ISA-101 colour is
-        a scarce resource: it is spent on abnormal conditions, and almost nothing else. Every value
-        on this page is on the page; 89 colour tokens, nothing held back.
+        All 89 colour tokens: slate greys, one brand cyan, and the status colours. Under ISA-101,
+        strong colour is kept for abnormal conditions.
       </p>
 
       {/* ── Naming ── */}
@@ -177,8 +176,7 @@ export default function ColorPage() {
           The six surface and text aliases are the exception; they carry no{' '}
           <span className="font-mono text-[11px]">color-</span> segment on the web (
           <span className="font-mono text-[11px]">var(--surface)</span>), because they are the layer
-          a skin re-points. Never paste a hex from this page into a component; the hex is here so
-          you can verify what you are looking at, not so you can type it.
+          a skin re-points. Never paste a hex from this page into a component; it is only there for checking.
         </p>
       </div>
 
@@ -343,8 +341,7 @@ export default function ColorPage() {
       {/* ── Aliases ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Surface &amp; text aliases</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Six names that point at the ramp rather than declaring their own colour. They are the
-        re-skin seam: chrome that reads <span className="font-mono text-xs">surface</span> and{' '}
+        Six names that point at the ramp rather than declaring their own colour. Anything that uses <span className="font-mono text-xs">surface</span> and{' '}
         <span className="font-mono text-xs">fg</span> instead of{' '}
         <span className="font-mono text-xs">white</span> and{' '}
         <span className="font-mono text-xs">ink</span> follows every skin for free.

@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { mobileItems } from '../../../components/scope'
 
 const Minus = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14" /></svg>
@@ -219,8 +220,7 @@ export default function ParamRowPage() {
       intro={
         <>
           A single editable process value: a setpoint, an alarm limit, a rationalization field.
-          Every param row shows the value, where it can go, and who last moved it, because changing
-          a limit without that context is how alarm floods start.
+          Every param row shows the value, where it can go, and who last moved it.
         </>
       }
       variants={variants}
@@ -233,17 +233,15 @@ export default function ParamRowPage() {
             committed, so the operator can see what they have touched before they save.
           </>,
           <>
-            Change history is one tap away on every editable row. It is not buried in an audit
-            screen.
+            Change history is one tap away on every editable row.
           </>,
           <>
             Crossing a governance threshold gates the commit and makes the reason field required.
             The warning explains the rule in a sentence; never just a red border.
           </>,
-          <>
-            Read-only rows on mobile drop both the chevron and the press state. A row that looks
-            tappable and does nothing is worse than one that looks inert.
-          </>,
+          ...mobileItems(<>
+            Read-only rows on mobile drop both the chevron and the press state.
+          </>),
         ],
       }}
     />

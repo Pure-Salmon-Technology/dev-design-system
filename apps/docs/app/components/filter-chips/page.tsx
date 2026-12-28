@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { mobileItems } from '../../../components/scope'
 
 const X = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -166,8 +167,7 @@ export default function FilterChipsPage() {
       intro={
         <>
           Shows what is currently filtering a list, and lets each facet be toggled or dismissed. A
-          chip always states its own value; &ldquo;3 filters applied&rdquo; is not a chip, it is a
-          hidden state.
+          chip always states its own value; &ldquo;3 filters applied&rdquo; is not enough.
         </>
       }
       variants={variants}
@@ -178,30 +178,27 @@ export default function FilterChipsPage() {
           <>
             <strong className="font-semibold text-ink">A chip is a legend or a control, never
             half of each.</strong> If one state carries a count, all of them do; if a chip looks
-            clickable it must filter. A status row where Nominal had no count while Critical did,
-            and none of them filtered, invited a click that did nothing.
+            clickable it must filter.
           </>,
           <>
             When filtering collapses a grouped view, <strong>force open any fold holding a
-            match</strong>. A match hidden inside a closed group is the same failure as no match
-            at all.
+            match</strong>.
           </>,
           <>
             Chips never shrink. Their label is nowrap, so a squeezed chip clips its own text: the{' '}
             <em>strip</em> wraps or scrolls instead.
           </>,
           <>
-            Every applied filter is visible as a chip. A filter the operator cannot see is a filter
-            they will forget, and an alarm list with an invisible filter is a safety problem.
+            Every applied filter is visible as a chip. A forgotten filter can hide an alarm.
           </>,
           <>
             The severity dot inside a chip is 7px and unringed; it sits on a flat slate-100 fill
             where it already has an edge.
           </>,
-          <>
+          ...mobileItems(<>
             On mobile the row scrolls horizontally rather than wrapping, so the list below keeps its
             vertical space.
-          </>,
+          </>),
         ],
       }}
     />

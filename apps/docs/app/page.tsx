@@ -1,10 +1,11 @@
 import Link from 'next/link'
+import { Mobile, ifMobile, mobileItems } from '../components/scope'
 
 const sections = [
   {
     title: 'Get started',
     href: '/get-started/handoff',
-    desc: 'Implementing this in Ignition: the order of work, the six rules that are not negotiable, and what is left to your judgement.',
+    desc: 'Implementing this in Ignition: the order of work, the six fixed rules, and what is up to you.',
     items: ['For developers', 'Design tokens'],
   },
   {
@@ -22,8 +23,8 @@ const sections = [
   {
     title: 'Components',
     href: '/components',
-    desc: '36 components, each documenting its desktop and mobile variants together.',
-    items: ['Button', 'Alarm row', 'Alarm ribbon', 'Data table', 'Bottom sheet', 'SCADA symbols'],
+    desc: 'Every component with its variants, rules and code to copy.',
+    items: ['Button', 'Alarm row', 'Alarm ribbon', 'Data table', ...mobileItems('Bottom sheet'), 'SCADA symbols'],
   },
   {
     title: 'Patterns',
@@ -34,28 +35,31 @@ const sections = [
   {
     title: 'Templates',
     href: '/templates/dashboard',
-    desc: 'Full-screen frames: the desktop shell and the mobile app build.',
-    items: ['Dashboard', 'Alarms', 'SCADA', 'Mobile app'],
+    desc: 'Complete example screens.',
+    items: ['Dashboard', 'Alarms', 'SCADA', ...mobileItems('Mobile app')],
   },
 ]
 
 const principles = [
   {
-    t: 'Colour is a scarce resource',
-    d: 'Under ISA-101, saturated colour is reserved for abnormal conditions. Normal equipment is neutral gray; the chrome is slate; brand cyan means link, focus and selection (never status.',
+    t: 'Colour means something is wrong',
+    d: 'Under ISA-101, saturated colour is reserved for abnormal conditions. Normal equipment is neutral gray; the chrome is slate; brand cyan means link, focus and selection, never status.',
   },
   {
-    t: 'Never one channel',
-    d: 'Every state is carried three ways at once) badge, glyph or rail, and words. The interface survives colour-blindness, a monochrome print and a sun-washed screen.',
+    t: 'Never colour alone',
+    d: 'Every state is shown in three ways: a badge, a symbol or side bar, and words. It is clear without colour.',
   },
   {
-    t: 'Language is sans, machines are mono',
+    t: 'Words are sans, data is mono',
     d: 'Inter carries prose and labels; JetBrains Mono carries every reading, tag, duration and setpoint, always tabular so a live value never shifts its neighbours.',
   },
-  {
+  ifMobile({
     t: 'Mobile is rebuilt, not reflowed',
     d: 'The phone build shares every token but rebuilds the layouts: tables become cards, dialogs become sheets, the mimic becomes a list of readings.',
-  },
+  }, {
+    t: 'One layout for every screen size',
+    d: 'The desktop version adapts from a control-room monitor to a phone. There is no separate mobile version.',
+  }),
 ]
 
 export default function Home() {
@@ -69,8 +73,8 @@ export default function Home() {
       </h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
         The design system behind the NJORD redesign: a fish-farming SCADA and alarm console built
-        to ISA-18.2 and ISA-101. Tokens, components, patterns and full-screen templates, with the
-        desktop and mobile builds documented side by side.
+        to ISA-18.2 and ISA-101. Tokens, components, patterns and full-screen templates.
+        <Mobile> Desktop and mobile are documented side by side.</Mobile>
       </p>
 
       {/* ── Principles ── */}

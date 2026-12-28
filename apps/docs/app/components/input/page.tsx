@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const variants: Variant[] = [
   {
@@ -167,8 +168,8 @@ export default function InputPage() {
       title="Input"
       intro={
         <>
-          Text entry across both builds. Desktop inputs are 13px with a 1px slate-300 border;
-          mobile inputs are 48px tall at 15px type so iOS will not zoom on focus. Focus is always
+          Text entry. Inputs are 13px with a 1px slate-300 border.{' '}
+          <Mobile>Mobile inputs are 48px tall at 15px type so iOS will not zoom on focus. </Mobile> Focus is always
           a cyan border <em>plus</em> a soft ring; colour alone is never the only signal.
         </>
       }

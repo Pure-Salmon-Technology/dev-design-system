@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile, mobileItems } from '../../../components/scope'
 
 const Switch = ({ on }: { on: boolean }) => (
   <span
@@ -120,8 +121,8 @@ export default function ToggleSwitchPage() {
       title="Toggle switch"
       intro={
         <>
-          Flips a setting that takes effect immediately: no save step. Mobile uses a sliding
-          switch; desktop uses a compact on/off pill inside the dark account menu. If a change
+          Flips a setting that takes effect immediately: no save step. A compact on/off pill inside the dark account menu.{' '}
+          <Mobile>Mobile uses a sliding switch. </Mobile> If a change
           needs confirming, it is a checkbox in a form, not a switch.
         </>
       }
@@ -134,14 +135,14 @@ export default function ToggleSwitchPage() {
             A switch applies instantly. Anything that needs a Save button is a checkbox, not a
             switch.
           </>,
-          <>
-            &ldquo;On&rdquo; is <strong>success green</strong>, not brand cyan: a switch reports a
+          ...mobileItems(<>
+            &ldquo;On&rdquo; is{' '}<strong>success green</strong>, not brand cyan: a switch reports a
             system condition, and cyan belongs to links, focus and selection.
-          </>,
-          <>
+          </>),
+          ...mobileItems(<>
             The switch keeps its compact 46×28 ink but the row carries the 44px target. Do not
             enlarge the control to satisfy WCAG 2.5.5.
-          </>,
+          </>),
           <>
             Anything inside the dark account menu uses fixed light values, never the slate ramp;
             that ramp inverts in dark mode and would turn the labels near-black on near-black.

@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile } from '../../../components/scope'
 
 const seg = 'rounded-md px-4 py-1.5 text-[13px] font-semibold whitespace-nowrap'
 
@@ -151,8 +152,8 @@ export default function PageHeaderPage() {
       intro={
         <>
           The block between the top bar and the content: a one-line summary, the screen&rsquo;s
-          controls, and its tab strip. On mobile it becomes the large title header, since there is
-          no persistent top bar to carry the page name.
+          controls, and its tab strip. 
+          <Mobile> On mobile it becomes the large title header, since there is no top bar with the page name.</Mobile>
         </>
       }
       variants={variants}

@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { mobileItems } from '../../../components/scope'
 
 const Minus = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -212,8 +213,7 @@ export default function StepperPage() {
       intro={
         <>
           Numeric entry for setpoints, alarm limits and rationalization values. Every stepper shows
-          the current value, the allowed range and the last change alongside the field; a setpoint
-          is never edited without the context that makes it safe.
+          the current value, the allowed range and the last change alongside the field.
         </>
       }
       variants={variants}
@@ -223,20 +223,19 @@ export default function StepperPage() {
         items: [
           <>
             The value is always mono and <code className="font-mono text-[12px]">tabular-nums</code>,
-            so nudging it does not shift the layout under your thumb.
+            so changing it does not shift the layout.
           </>,
           <>
             Range, current value and last change are part of the control, not a tooltip. An operator
             changing a limit must be able to see what they are changing it from.
           </>,
           <>
-            Out of range disables the commit and explains why in words. The field does not turn red
-            on its own: a red box without a sentence tells the operator nothing.
+            Out of range disables the commit and explains why in words. Never show only a red field.
           </>,
-          <>
+          ...mobileItems(<>
             Mobile buttons are 58px square. This is one of the few controls where the ink itself is
             enlarged, because it is used with wet or gloved hands on a walkway.
-          </>,
+          </>),
         ],
       }}
     />

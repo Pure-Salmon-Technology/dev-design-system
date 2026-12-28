@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Mobile, mobileItems } from '../../../components/scope'
 
 const bb =
   'inline-flex items-center gap-1.5 rounded-sm bg-white px-3 py-1.5 text-xs font-bold tracking-[0.3px] text-ink transition-colors hover:bg-slate-100'
@@ -126,9 +127,8 @@ export default function BulkBarPage() {
       title="Bulk bar"
       intro={
         <>
-          Appears when rows are selected and carries the actions that apply to all of them. Dark
-          ink on both builds; it is a temporary mode, and the dark surface says so. Desktop docks
-          it above the table; mobile floats it above the tab bar.
+          Appears when rows are selected and carries the actions that apply to all of them. It is dark and sits above the table.
+          <Mobile> On mobile it floats above the tab bar.</Mobile>
         </>
       }
       variants={variants}
@@ -141,19 +141,18 @@ export default function BulkBarPage() {
             number is not enough when the selection can span pages.
           </>,
           <>
-            There is always a visible way out: a ghost &ldquo;Clear selection&rdquo;. Selection
-            mode must never be a trap.
+            There is always a visible way out: a ghost &ldquo;Clear selection&rdquo;.
           </>,
           <>
             The bar wraps (<code className="font-mono text-[12px]">flex-wrap</code>, 10px row gap)
             so no action is ever pushed outside the card. Do not solve overflow by hiding buttons
             behind an overflow menu.
           </>,
-          <>
+          ...mobileItems(<>
             On mobile it sits above the tab bar using{' '}
             <code className="font-mono text-[12px]">env(safe-area-inset-bottom)</code>, so it clears
             the home indicator on every device.
-          </>,
+          </>),
         ],
       }}
     />

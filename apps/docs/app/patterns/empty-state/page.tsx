@@ -99,7 +99,7 @@ const loading = [
   {
     band: 'Under ~1s',
     show: 'Nothing',
-    why: 'A flash of skeleton is worse than a beat of stillness.',
+    why: 'Too short to need an indicator.',
   },
   {
     band: '1–2s',
@@ -148,9 +148,8 @@ export default function StatesPage() {
       <h1 className="text-2xl font-bold tracking-tight text-ink">Empty &amp; loading states</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
         Every surface that can hold data can also be empty, and there are six different reasons for
-        it. Collapsing them into one &ldquo;No data&rdquo; is how an operator loses the ability to
-        tell a quiet plant from a broken query. One anatomy, four sizes, six reasons; and one
-        component, so no screen invents a fifth shape of nothing-here.
+        it. One &ldquo;No data&rdquo; message for all of them would hide the difference between a
+        quiet plant and a broken query. Use one component, in four sizes.
       </p>
 
       <div className="mt-6 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
@@ -185,7 +184,7 @@ export default function StatesPage() {
       {/* ── Sizes ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Four sizes</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Picked by the container, not by how important the message feels. Note that{' '}
+        Picked by the container. Note that{' '}
         <C>row</C> is the odd one: no tile, and laid out <strong>horizontally</strong> so it sits
         inside a table body without breaking the grid.
       </p>
@@ -268,7 +267,7 @@ export default function StatesPage() {
       {/* ── Reasons ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Six reasons</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        The reason decides the icon, the tone and: the point of it; what action is offered. Tone
+        The reason decides the icon, the tone and the action offered. Tone
         paints <strong>only the icon tile</strong>; the title and body stay neutral, so an empty
         state can never be mistaken for an alarm.
       </p>
@@ -311,10 +310,8 @@ export default function StatesPage() {
         </p>
         <CodeBlock code={`reason = q ? "search" : filter ? "filtered" : "resolved"`} />
         <p className="mt-3 text-[13px] leading-relaxed text-critical-text">
-          Hard-coding it caused a real defect on the Active alarm list: a text search that matched
-          nothing rendered a green check and &ldquo;No standing alarms&rdquo; while 18 alarms were
-          standing and merely filtered out. That is the highest-consequence sentence in the product.
-          A view may only hard-code <code className="font-mono">resolved</code> if it has no filter
+          Otherwise a search with no matches can show &ldquo;No standing alarms&rdquo; while alarms
+          are active. A view may only hard-code{' '}<code className="font-mono">resolved</code> if it has no filter
           input at all.
         </p>
       </div>
@@ -365,9 +362,7 @@ export default function StatesPage() {
         <p className="text-sm font-semibold text-critical-text">Progress is never faked</p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-critical-text">
           A determinate bar must be driven by real work done in real chunks, so the percentage is the
-          true ratio of work completed and Cancel genuinely stops it. An animated bar that tracks
-          nothing teaches operators that progress is decorative; and then they cannot tell a slow
-          export from a hung one. <strong className="font-semibold">If the total is unknown, use a
+          true ratio of work completed and Cancel genuinely stops it. Never animate a bar that does not follow real progress. <strong className="font-semibold">If the total is unknown, use a
           skeleton, not a bar.</strong> Cancelling must leave nothing written, and say so.
         </p>
       </div>
@@ -407,20 +402,17 @@ export default function StatesPage() {
       <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
         <ul className="mt-3 space-y-2">
-            <>
-              <strong className="font-semibold text-ink">Instructions belong in the empty state,
-              not above the working screen.</strong> A permanent how-to on a screen someone opens
-              daily is a layout cost, not guidance: it is read once and then occupies chart height
-              forever. Put it where there is nothing to look at yet, and it disappears the moment
-              it stops being needed.
-            </>,
           {[
             <>
-              One shared implementation. Nothing else may define its own empty-state or loading
-              shape; a fifth shape is how the pattern dies.
+              <strong className="font-semibold text-ink">Instructions belong in the empty state,
+              not above the working screen.</strong> They then disappear when there is data to show.
             </>,
             <>
-              Never merge <C>empty</C> and <C>filtered</C> into one message. &ldquo;No trend
+              One shared implementation. Nothing else may define its own empty-state or loading
+              shape.
+            </>,
+            <>
+              Never merge <C>empty</C> and <C>filtered</C>{' '}into one message. &ldquo;No trend
               groups&rdquo; and &ldquo;No trend groups match&rdquo; need different copy and different
               actions, and merging them strands whoever filtered too hard.
             </>,
@@ -433,7 +425,7 @@ export default function StatesPage() {
               value, not a missing set. Leave it alone.
             </>,
             <>
-              A table&rsquo;s empty state is the <C>row</C> size, spanning all columns; never a
+              A table&rsquo;s empty state is the{' '}<C>row</C> size, spanning all columns; never a
               floating block that detaches from the header.
             </>,
           ].map((item, i) => (
