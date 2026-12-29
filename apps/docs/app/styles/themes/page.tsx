@@ -140,7 +140,7 @@ export default function ThemesPage() {
               without destroying its meaning: they mark it with a left rail instead.
             </>,
             <>
-              All three skins are AA-clean.
+              All three skins are built for WCAG AA. On tinted rows use slate-600 or darker: slate-500 is too light there.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

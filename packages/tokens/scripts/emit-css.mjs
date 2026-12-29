@@ -100,7 +100,7 @@ function keyframeBlock(target) {
   const subs =
     target === 'web'
       ? { PRIMARY: '--color-primary', PRIMARY_BG: '--color-primary-bg', SURFACE: '--surface' }
-      : { PRIMARY: '--njord-primary', PRIMARY_BG: '--njord-primary-bg', SURFACE: '--njord-white' }
+      : { PRIMARY: '--njord-primary', PRIMARY_BG: '--njord-primary-bg', SURFACE: '--njord-surface' }
   return Object.entries(keyframes)
     .map(([name, k]) => {
       const body = k.css.replace(/--([A-Z_]+)/g, (_, token) => subs[token] ?? `--${token}`)
@@ -199,6 +199,12 @@ const ignitionEntries = allTokens()
   .map((t) => [t.ignition, t.ignitionValue ?? t.value, t.comment])
 
 const nameMap = webToIgnition()
+
+// Surface and text names. A skin changes these; white and ink stay the same in
+// every skin, so a card must use surface and its text must use fg.
+for (const a of aliasNames) nameMap.set(a, `--njord-${a}`)
+const lightSkin = skinList.find((skin) => skin.selector === ':root')
+for (const a of aliasNames) ignitionEntries.push([`--njord-${a}`, lightSkin.tokens[a]])
 
 const ignitionSkins = skinList
   .filter((skin) => skin.ignitionSelector)

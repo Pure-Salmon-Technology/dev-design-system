@@ -560,15 +560,14 @@ export default function ScadaSymbolsPage() {
             it runs straight through that row&rsquo;s first glyphs.
           </>,
           <>
-            <strong className="font-semibold text-ink">An alarm on a machine is drawn AROUND the
-            symbol, never into it.</strong>{' '}A ring on the symbol&rsquo;s own bounding box plus a
-            corner badge. Do not recolour the body: fill already means run/stop, so a filled red
-            pump reads as &ldquo;running red&rdquo; rather than &ldquo;in alarm&rdquo;.
+            <strong className="font-semibold text-ink">An alarm on a machine is only a
+            badge.</strong>{' '}No ring and no new fill colour: the fill already means run/stop, so a
+            red pump reads as &ldquo;running red&rdquo; rather than &ldquo;in alarm&rdquo;.
           </>,
           <>
             <strong className="font-semibold text-ink">Shape carries priority, not just colour.</strong>{' '}
-            A <strong>triangle</strong> badge is critical; a <strong>circle</strong> is high and
-            below. Unacknowledged badges are stronger than acknowledged ones.
+            A <strong>triangle</strong> badge is critical; a <strong>circle</strong> is high;
+            a <strong>diamond</strong> is medium and low. Unacknowledged badges are stronger than acknowledged ones.
           </>,
           <>
             Mark only <strong>standing</strong> alarms. Do not draw a blocked or deactivated alarm as an alarm.

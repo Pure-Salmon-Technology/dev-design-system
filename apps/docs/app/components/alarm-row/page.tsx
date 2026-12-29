@@ -57,7 +57,7 @@ const variants: Variant[] = [
     name: 'Alarm table row',
     platform: 'Desktop',
     description:
-      'Severity is a 3px inset rail plus a faint priority tint: critical at 7%, high at 6%. The tint makes the most important rows easy to find in a long list (EEMUA 191).',
+      'Severity is a 3px inset rail plus a faint priority tint: critical at 7%, high at 6%. The tint makes the most important rows easy to find in a long list.',
     preview: (
       <div className="w-[820px] overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full border-collapse">

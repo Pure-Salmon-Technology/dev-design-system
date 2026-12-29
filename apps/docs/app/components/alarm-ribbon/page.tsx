@@ -6,7 +6,7 @@ const variants: Variant[] = [
     name: 'Annunciator ribbon',
     platform: 'Desktop',
     description:
-      'The persistent ISA-18.2 annunciator under the top bar. Two rows: severity + alarm name + actions on line one, tag / area / age on line two.',
+      'The persistent alarm line under the top bar. Two rows: severity + alarm name + actions on line one, tag / area / age on line two.',
     preview: (
       <div className="w-[760px] overflow-hidden rounded-lg border border-slate-200">
         <div className="grid min-h-[56px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 border-b border-slate-200 border-l-4 border-l-critical bg-critical-bg py-2 pl-6 pr-5">
@@ -158,7 +158,7 @@ export default function AlarmRibbonPage() {
       title="Alarm ribbon"
       intro={
         <>
-          The persistent annunciator required by ISA-18.2. It shows the single highest-priority
+          The persistent alarm line. It shows the single highest-priority
           unacknowledged alarm plus a count of the rest, on every screen, even when there are no alarms.
         </>
       }

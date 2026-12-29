@@ -23,7 +23,7 @@ const variants: Variant[] = [
     name: 'Process + acknowledge state',
     platform: 'Desktop',
     description:
-      'The four ISA-18.2 lifecycle states. Each pairs a colour with a leading letter glyph, so the state is distinguishable without colour (ISA-18.2 §11).',
+      'The four ISA-18.2 lifecycle states. Each pairs a colour with a leading letter glyph, so the state is distinguishable without colour.',
     preview: (
       <div className="flex w-[460px] flex-col gap-3">
         {states.map(({ g, l, cls, d }) => (

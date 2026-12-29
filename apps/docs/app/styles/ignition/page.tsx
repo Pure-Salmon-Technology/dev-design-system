@@ -13,7 +13,7 @@ const styleClass = `{
       "fontFamily": "var(--njord-font-sans)",
       "fontSize": "var(--njord-text-body)",
       "fontWeight": 600,
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "backgroundColor": "var(--njord-ink)",
       "borderStyle": "solid",
       "borderWidth": "1px",
@@ -25,8 +25,10 @@ const styleClass = `{
       "transition": "background-color .12s, border-color .12s"
     }
   },
-  "hover":    { "style": { "backgroundColor": "var(--njord-slate-800)" } },
-  "disabled": { "style": { "opacity": 0.45, "cursor": "not-allowed", "boxShadow": "none" } }
+  "variants": [
+    { "pseudo": "hover", "style": { "backgroundColor": "var(--njord-slate-800)" } },
+    { "pseudo": "disabled", "style": { "opacity": 0.45, "cursor": "not-allowed", "boxShadow": "none" } }
+  ]
 }`
 
 const perspectiveComponent = `{
@@ -43,30 +45,31 @@ const perspectiveComponent = `{
       "onClick": {
         "type": "script",
         "config": {
-          "script": "system.alarm.acknowledge([event.source.custom.alarmId], 'Acked from HMI')"
-        }
+          "script": "\\tsystem.alarm.acknowledge([self.custom.alarmId], 'Acked from HMI', self.session.props.auth.user.userName)"
+        },
+        "scope": "G"
       }
     }
   }
 }`
 
-const structure = `<IgnitionInstall>/data/config/resources/core/
-└── com.inductiveautomation.perspective/
-    ├── themes/
-    │   ├── light/                      ← base theme, copy it in first
-    │   └── njord/                      ← a theme is a folder, not a file  
-    │       ├── index.css               ← all tokens (the file above)
-    │       ├── config.json             ← { entrypoint, isPrivate: false }
-    │       └── resource.json           ← copy from a shipped theme
-    ├── style-classes/
+const structure = `<IgnitionInstall>/data/
+├── config/resources/core/com.inductiveautomation.perspective/
+│   └── themes/                         ← gateway resource, shared by all projects
+│       └── njord/                      ← a theme is a folder, not a file
+│           ├── index.css               ← all tokens (the file above)
+│           ├── config.json             ← { entrypoint, isPrivate: false }
+│           └── resource.json           ← copy from a shipped theme
+└── projects/<project>/com.inductiveautomation.perspective/
+    ├── style-classes/                  ← project resource
     │   └── njord/
     │       ├── btn/{primary,secondary,ghost,danger}/style.json
-    │       ├── badge/{critical,high,medium,low,ok}/style.json
+    │       ├── badge/{critical,high,medium,low,diagnostic}/style.json
     │       ├── card/{base,head,body}/style.json
     │       ├── table/{header,cell,row-crit,row-warn}/style.json
     │       ├── tag/style.json          ← mono + tabular-nums
     │       └── state/{unack,ack,rtn,normal}/style.json
-    └── views/
+    └── views/                          ← project resource
         └── Njord/
             ├── Components/             ← one embedded view per component
             └── Templates/              ← Dashboard, Alarms, Scada`
@@ -85,14 +88,19 @@ case(
               "njord/badge/diagnostic"
 )`
 
-const alarmQuery = `# Perspective alarm binding — the feed behind Alarm row / Alarm ribbon.
-# Binding type: Property → system.alarm.queryStatus
+const alarmQuery = `# The feed behind Alarm row / Alarm ribbon. Perspective has no alarm binding,
+# so use a script transform on a value that changes, such as now(5000).
 
 results = system.alarm.queryStatus(
     state=["ActiveUnacked", "ActiveAcked", "ClearUnacked"],
     priority=["Critical", "High", "Medium", "Low"],
     path=["prov:default:/tag:Site/{}/*".format(deptPath)],
 )
+
+def state(a):
+    if a.isCleared():
+        return "normal" if a.isAcked() else "rtn"
+    return "ack" if a.isAcked() else "unack"
 
 rows = []
 for a in results:
@@ -101,7 +109,7 @@ for a in results:
         "alarm":    a.getLabel(),
         "tag":      a.getDisplayPath().toString(),
         "level":    str(a.getPriority()).lower(),
-        "state":    "unack" if not a.isAcked() else "ack",
+        "state":    state(a),
         "since":    a.getActiveData().getTimestamp(),
         "value":    a.getActiveData().get("eventValue"),
     })
@@ -262,24 +270,21 @@ export default function IgnitionPage() {
         setup; confirm yours before committing to a path. What matters for the design is only that{' '}
         <code className="font-mono text-xs">Inter</code> and{' '}
         <code className="font-mono text-xs">JetBrains Mono</code> resolve; the fallback chain in the
-        theme keeps everything legible if they do not, but the mono fallback will not be tabular and
-        numbers will jitter.
+        theme keeps everything legible if they do not, but the fonts will not match the design.
       </p>
 
       {/* ── 2. Structure ── */}
       <h2 className="mt-10 text-base font-bold text-ink">2 · Project structure</h2>
-      <CodeBlock label="Gateway resource layout" code={structure} />
+      <CodeBlock label="Gateway and project folders" code={structure} />
 
       {/* ── 3. Style class ── */}
       <h2 className="mt-10 text-base font-bold text-ink">3 · A style class</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Perspective style classes support <code className="font-mono text-xs">base</code>,{' '}
-        <code className="font-mono text-xs">hover</code>,{' '}
-        <code className="font-mono text-xs">active</code>,{' '}
-        <code className="font-mono text-xs">focus</code> and{' '}
-        <code className="font-mono text-xs">disabled</code> variants, which is exactly the set the
-        web build uses. Values are <code className="font-mono text-xs">var()</code> references, never
-        literals.
+        A style class has a <code className="font-mono text-xs">base</code> style and a list of{' '}
+        <code className="font-mono text-xs">variants</code>. Each variant names its state in{' '}
+        <code className="font-mono text-xs">pseudo</code>: hover, active, focus or disabled. There
+        is no &ldquo;selected&rdquo; state, so a selected look is its own class. Values are{' '}
+        <code className="font-mono text-xs">var()</code> references, never literals.
       </p>
       <CodeBlock label="style-classes/njord/btn/primary/style.json" code={styleClass} />
 
@@ -302,7 +307,7 @@ export default function IgnitionPage() {
         first, then age. Newest-first is wrong: a three-hour-old critical outranks a one-minute-old
         low.
       </p>
-      <CodeBlock label="Property binding → script transform" code={alarmQuery} />
+      <CodeBlock label="Expression binding now(5000) → script transform" code={alarmQuery} />
 
       {/* ── 7. Style-class index ── */}
       <h2 className="mt-10 text-base font-bold text-ink">7 · Every style class</h2>
@@ -325,7 +330,7 @@ export default function IgnitionPage() {
               {slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}
             </span>
             <span className="font-mono text-[11px] text-primary-text">
-              {spec.styles?.path ?? '—'}
+              {spec.styles?.path ?? 'No style class: set in the component’s own props'}
             </span>
           </Link>
         ))}
@@ -342,7 +347,7 @@ export default function IgnitionPage() {
             </>,
             <>
               Prefer Ignition&rsquo;s built-in{' '}
-              <code className="font-mono text-[12px]">ia.display.alarm-status-table</code> for the
+              <code className="font-mono text-[12px]">ia.display.alarmstatustable</code> for the
               full alarm register; then style it with the{' '}
               <code className="font-mono text-[12px]">njord/table/*</code> classes rather than
               rebuilding the table from flex containers.

@@ -278,7 +278,7 @@ export default function DashboardTemplatePage() {
         <ul className="mt-3 space-y-2">
           {[
             <><strong>Sidebar · 240px</strong>: the NJORD wordmark at 26px in a 72px band, then the nine facility-wide routes (Dashboard, Site Plan, Alarms, Maneuver History, Reports, Fish Feeding, Fish Biology, Analytics, Settings). The unacknowledged count rides on Alarms. Account footer pinned to the bottom.</>,
-            <><strong>Top bar · 64px</strong>: left: system-status dot, then <em>Building ▾ › Department ▾</em> as interactive scope dropdowns, then the page title. Right, in order: facility clock, search trigger, critical count pill, high count pill, bell with unacknowledged badge, then Notes, Maneuver history and Help.</>,
+            <><strong>Top bar · 64px</strong>: left: system-status dot, then <em>Building ▾ › Department ▾</em> as interactive scope dropdowns, then the page title. Right, in order: facility clock, search trigger, critical count pill, high count pill, bell with a dot, then Notes, Maneuver history and Help.</>,
             <><strong>Annunciator</strong>: always present. Severity chip, alarm name over tag / area / age, Acknowledge, and the overflow count.</>,
             <><strong>Content</strong>: fluid gutters, a 4-up KPI row, then a main pane beside a clamped 352px rail.</>,
           ].map((item, i) => (

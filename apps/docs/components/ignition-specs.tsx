@@ -30,8 +30,8 @@ export const ignitionSpecs: Record<string, Ignition> = {
     "style": {
       "fontFamily": "var(--njord-font-sans)",
       "fontSize": "var(--njord-text-body)", "fontWeight": 600,
-      "color": "var(--njord-ink)",
-      "backgroundColor": "#FFFFFF",
+      "color": "var(--njord-fg)",
+      "backgroundColor": "var(--njord-surface)",
       "borderStyle": "solid", "borderWidth": "1px",
       "borderColor": "var(--njord-slate-300)",
       "borderRadius": "var(--njord-r-md)",
@@ -40,8 +40,10 @@ export const ignitionSpecs: Record<string, Ignition> = {
       "cursor": "pointer"
     }
   },
-  "hover":    { "style": { "backgroundColor": "var(--njord-slate-50)" } },
-  "disabled": { "style": { "opacity": 0.45, "cursor": "not-allowed", "boxShadow": "none" } }
+  "variants": [
+    { "pseudo": "hover", "style": { "backgroundColor": "var(--njord-slate-50)" } },
+    { "pseudo": "disabled", "style": { "opacity": 0.45, "cursor": "not-allowed", "boxShadow": "none" } }
+  ]
 }`,
     },
     view: {
@@ -52,19 +54,20 @@ export const ignitionSpecs: Record<string, Ignition> = {
       "height": "50px", "flexGrow": 1,
       "borderRadius": "14px",
       "fontSize": "var(--njord-text-body)", "fontWeight": 700,
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "backgroundColor": "var(--njord-primary)",
       "borderStyle": "none"
     }
   },
-  "disabled": {
-    "style": {
-      "backgroundColor": "var(--njord-slate-100)",
-      "color": "var(--njord-slate-400)",
-      "borderStyle": "solid", "borderWidth": "1px",
-      "borderColor": "var(--njord-slate-200)"
-    }
-  }
+  "variants": [
+    { "pseudo": "disabled",
+      "style": {
+        "backgroundColor": "var(--njord-slate-100)",
+        "color": "var(--njord-slate-400)",
+        "borderStyle": "solid", "borderWidth": "1px",
+        "borderColor": "var(--njord-slate-200)"
+      } }
+  ]
 }`,
     },
     notes: [
@@ -95,22 +98,22 @@ export const ignitionSpecs: Record<string, Ignition> = {
     "style": {
       "fontFamily": "var(--njord-font-sans)",
       "fontSize": "var(--njord-text-body)",
-      "color": "var(--njord-ink)",
-      "backgroundColor": "#FFFFFF",
+      "color": "var(--njord-fg)",
+      "backgroundColor": "var(--njord-surface)",
       "borderStyle": "solid", "borderWidth": "1px",
       "borderColor": "var(--njord-slate-300)",
       "borderRadius": "var(--njord-r-md)",
       "padding": "var(--njord-sp-8) var(--njord-sp-12)"
     }
   },
-  "focus": {
-    "style": {
-      "borderColor": "var(--njord-primary)",
-      "boxShadow": "0 0 0 3px var(--njord-primary-bg)",
-      "outline": "none"
-    }
-  },
-  "placeholder": { "style": { "color": "var(--njord-slate-400)" } }
+  "variants": [
+    { "pseudo": "focus",
+      "style": {
+        "borderColor": "var(--njord-primary)",
+        "boxShadow": "0 0 0 3px var(--njord-primary-bg)",
+        "outline": "none"
+      } }
+  ]
 }`,
     },
     view: {
@@ -136,6 +139,10 @@ export const ignitionSpecs: Record<string, Ignition> = {
         Put <C>props.style.classes</C> on the field itself, not a wrapper;
         Perspective applies the focus variant to the input element.
       </>,
+      <>
+        A style class cannot style the placeholder. Set its colour in the project
+        stylesheet: <C>--njord-slate-400</C>, <C>opacity: 1</C>.
+      </>,
     ],
   },
 
@@ -147,21 +154,23 @@ export const ignitionSpecs: Record<string, Ignition> = {
       </>
     ),
     styles: {
-      path: 'style-classes/njord/select/style.json',
+      path: 'style-classes/njord/select/base/style.json',
       json: `{
   "base": {
     "style": {
       "fontFamily": "var(--njord-font-sans)",
       "fontSize": "var(--njord-text-body)",
-      "color": "var(--njord-ink)",
-      "backgroundColor": "#FFFFFF",
+      "color": "var(--njord-fg)",
+      "backgroundColor": "var(--njord-surface)",
       "borderStyle": "solid", "borderWidth": "1px",
       "borderColor": "var(--njord-slate-300)",
       "borderRadius": "var(--njord-r-md)",
       "padding": "var(--njord-sp-6) var(--njord-sp-8) var(--njord-sp-6) var(--njord-sp-12)"
     }
   },
-  "hover": { "style": { "borderColor": "var(--njord-slate-400)" } }
+  "variants": [
+    { "pseudo": "hover", "style": { "borderColor": "var(--njord-slate-400)" } }
+  ]
 }`,
     },
     view: {
@@ -198,8 +207,8 @@ export const ignitionSpecs: Record<string, Ignition> = {
     maps: (
       <>
         <C>ia.input.checkbox</C> and <C>ia.input.radio-group</C>. The table
-        selection column uses the checkbox column type on{' '}
-        <C>ia.display.table</C>.
+        selection column is a boolean column on <C>ia.display.table</C> with{' '}
+        <C>boolean: checkbox</C>.
       </>
     ),
     styles: {
@@ -211,20 +220,34 @@ export const ignitionSpecs: Record<string, Ignition> = {
       "borderStyle": "solid", "borderWidth": "1.5px",
       "borderColor": "var(--njord-slate-300)",
       "borderRadius": "4px",
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "cursor": "pointer"
     }
   },
-  "selected":      { "style": { "backgroundColor": "var(--njord-primary)", "borderColor": "var(--njord-primary)", "color": "#FFFFFF" } },
-  "indeterminate": { "style": { "backgroundColor": "var(--njord-primary)", "borderColor": "var(--njord-primary)", "color": "#FFFFFF" } },
-  "hover":         { "style": { "borderColor": "var(--njord-primary)" } }
+  "variants": [
+    { "pseudo": "hover", "style": { "borderColor": "var(--njord-primary)" } }
+  ]
+}`,
+    },
+    view: {
+      path: 'Table header checkbox · the ticked and mixed colours are icon props',
+      json: `{
+  "type": "ia.input.checkbox",
+  "props": {
+    "text": "",
+    "triState": true,
+    "selected": null,
+    "checkedIcon":       { "path": "material/check_box", "color": { "enabled": "var(--njord-primary)" } },
+    "indeterminateIcon": { "path": "material/indeterminate_check_box", "color": { "enabled": "var(--njord-primary)" } },
+    "uncheckedIcon":     { "path": "material/check_box_outline_blank", "color": { "enabled": "var(--njord-slate-300)" } }
+  }
 }`,
     },
     notes: [
       <>
-        A header checkbox over a partial selection binds to{' '}
-        <C>props.indeterminate</C>, not <C>props.selected</C>. Perspective
-        supports the tri-state: use it rather than showing a full check.
+        For a header checkbox over a partial selection, set <C>props.triState</C> to
+        true and <C>props.selected</C> to null. That shows the mixed state instead of
+        a full check.
       </>,
       <>
         <Mobile>Mobile scales the box to 22px but the row stays the target. </Mobile>Put the click handler on the containing flex, not the checkbox.
@@ -235,37 +258,31 @@ export const ignitionSpecs: Record<string, Ignition> = {
   'toggle-switch': {
     maps: (
       <>
-        <Mobile>
-          <C>ia.input.toggle-switch</C> for the mobile settings rows.{' '}
-        </Mobile>
-        A styled{' '}
-        <C>ia.display.label</C> pill for the account menu.
+        <C>ia.input.toggle-switch</C>. In the account menu, a styled{' '}
+        <C>ia.display.label</C> pill.
       </>
     ),
-    styles: {
-      path: 'style-classes/njord/switch/style.json',
+    view: {
+      path: 'Colours are component props, not a style class',
       json: `{
-  "base": {
-    "style": {
-      "width": "46px", "height": "28px",
-      "borderRadius": "20px",
-      "backgroundColor": "var(--njord-slate-300)",
-      "transition": "background-color .2s"
+  "type": "ia.input.toggle-switch",
+  "props": {
+    "selected": false,
+    "color": {
+      "selected":   "var(--njord-primary-text)",
+      "unselected": "var(--njord-slate-500)"
     }
-  },
-  "selected": { "style": { "backgroundColor": "var(--njord-success)" } },
-  "handle":   { "style": { "width": "22px", "height": "22px", "backgroundColor": "#FFFFFF", "boxShadow": "var(--njord-shadow-sm)" } }
+  }
 }`,
     },
     notes: [
       <>
-        A switch writes immediately. If the change needs a Save step it is a
-        checkbox in a form; in Ignition that difference is whether the binding is
-        bidirectional.
+        A switch takes effect at once, so bind <C>props.selected</C> to the setting
+        itself. If the change needs a Save step, use a checkbox in a form.
       </>,
       <>
-        On is <C>--njord-success</C>, not brand cyan: the control reports a system
-        condition.
+        On is <C>--njord-primary-text</C>. Green would read as a running or healthy
+        state, and brand cyan is too light on white.
       </>,
     ],
   },
@@ -286,7 +303,7 @@ export const ignitionSpecs: Record<string, Ignition> = {
       "fontVariantNumeric": "tabular-nums",
       "fontSize": "var(--njord-text-metric)", "fontWeight": 700,
       "letterSpacing": "-0.5px",
-      "color": "var(--njord-ink)",
+      "color": "var(--njord-fg)",
       "textAlign": "center",
       "borderStyle": "none",
       "backgroundColor": "transparent"
@@ -312,6 +329,10 @@ self.getSibling("Reason").props.text = (
         is re-ranged.
       </>,
       <>
+        Also bind <C>props.inputBounds.minimum</C> and <C>maximum</C> to the same
+        range. The field then marks a value outside it.
+      </>,
+      <>
         Disable the commit and explain why in words.
       </>,
     ],
@@ -326,16 +347,15 @@ self.getSibling("Reason").props.text = (
       </>
     ),
     styles: {
-      path: 'style-classes/njord/card/style.json',
+      path: 'style-classes/njord/card/base/style.json',
       json: `{
   "base": {
     "style": {
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderStyle": "solid", "borderWidth": "1px",
       "borderColor": "var(--njord-slate-200)",
       "borderRadius": "var(--njord-r-lg)",
-      "boxShadow": "var(--njord-shadow)",
-      "overflow": "hidden"
+      "boxShadow": "var(--njord-shadow)"
     }
   }
 }`,
@@ -349,7 +369,7 @@ self.getSibling("Reason").props.text = (
       "borderBottomStyle": "solid", "borderBottomWidth": "1px",
       "borderBottomColor": "var(--njord-slate-200)",
       "fontSize": "var(--njord-text-card-title)", "fontWeight": 700,
-      "color": "var(--njord-ink)"
+      "color": "var(--njord-fg)"
     }
   }
 }`,
@@ -384,7 +404,7 @@ self.getSibling("Reason").props.text = (
       "fontSize": "var(--njord-text-metric)",
       "lineHeight": "32px",
       "letterSpacing": "-0.5px",
-      "color": "var(--njord-ink)"
+      "color": "var(--njord-fg)"
     }
   }
 }`,
@@ -473,7 +493,7 @@ if({../rowCount} > 0, "",
       "whiteSpace": "nowrap",
       "padding": "var(--njord-sp-4) var(--njord-sp-8)",
       "borderRadius": "var(--njord-r-sm)",
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "backgroundColor": "var(--njord-critical-solid)"
     }
   }
@@ -605,8 +625,8 @@ if({../rowCount} > 0, "",
     },
     script: {
       label: 'Expression: process state crossed with acknowledgement',
-      code: `// Perspective alarm objects expose isAcked() and isActive() separately.
-// The four lifecycle states are the PRODUCT of the two, not one field.
+      code: `// Alarm events have isAcked() and isCleared(); active is "not cleared".
+// The four lifecycle states come from the two together.
 if({../alarm.active} && !{../alarm.acked}, "unack",
 if({../alarm.active} &&  {../alarm.acked}, "ack",
 if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
@@ -627,7 +647,7 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
   'alarm-row': {
     maps: (
       <>
-        <C>ia.display.alarm-status-table</C> with row and column style bindings,
+        <C>ia.display.alarmstatustable</C> with row styles per state and priority,
         or an embedded view in <C>ia.display.flex-repeater</C> when the row needs
         custom actions.
       </>
@@ -637,7 +657,7 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
       json: `{
   "base": {
     "style": {
-      "backgroundColor": "color-mix(in srgb, var(--njord-critical) 7%, #FFFFFF)",
+      "backgroundColor": "color-mix(in srgb, var(--njord-critical) 7%, var(--njord-surface))",
       "boxShadow": "inset 3px 0 0 var(--njord-critical)"
     }
   }
@@ -646,29 +666,44 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
     view: {
       path: 'Alarm table · row style by priority',
       json: `{
-  "type": "ia.display.alarm-status-table",
+  "type": "ia.display.alarmstatustable",
   "props": {
-    "rows": { "count": 25 },
-    "sort": [ { "field": "priority",   "dir": "desc" },
-              { "field": "activeTime", "dir": "asc"  } ],
-    "rowStyles": {
-      "Critical": { "classes": "njord/table/row-crit" },
-      "High":     { "classes": "njord/table/row-warn" }
+    "activeSortOrder": ["priority", "activeTime"],
+    "columns": {
+      "active": {
+        "priority":    { "enabled": true, "sort": "descending", "order": 0 },
+        "state":       { "enabled": true, "sort": "none",       "order": 1 },
+        "label":       { "enabled": true, "sort": "none",       "order": 2 },
+        "displayPath": { "enabled": true, "sort": "none",       "order": 3 },
+        "activeTime":  { "enabled": true, "sort": "ascending",  "order": 4 }
+      }
     },
-    "columns": [
-      { "field": "priority",    "render": "view", "viewPath": "Njord/Components/Badge" },
-      { "field": "eventState",  "render": "view", "viewPath": "Njord/Components/StateTag" },
-      { "field": "label",       "style": { "classes": "njord/table/cell-strong" } },
-      { "field": "displayPath", "style": { "classes": "njord/tag" } },
-      { "field": "activeTime",  "style": { "classes": "njord/data" } }
-    ]
+    "rowStyles": {
+      "activeUnacked": {
+        "base": { "backgroundColor": "var(--njord-surface)", "color": "var(--njord-fg)" },
+        "priorities": {
+          "critical": { "classes": "njord/table/row-crit" },
+          "high":     { "classes": "njord/table/row-warn" }
+        }
+      }
+    },
+    "pager": { "initialOption": 25 }
   }
 }`,
     },
     notes: [
       <>
-        Sort priority first, then age. Ignition defaults to newest-first, which is
-        wrong here: a three-hour-old critical outranks a one-minute-old low.
+        Set the sort yourself: priority first, then oldest first. A three-hour-old
+        critical outranks a one-minute-old low.
+      </>,
+      <>
+        Set <C>rowStyles</C> for the other states too (<C>activeAcked</C>,{' '}
+        <C>clearUnacked</C>, <C>clearAcked</C>). Ignition&rsquo;s own defaults fill the
+        whole row with colour.
+      </>,
+      <>
+        This table cannot show an embedded view in a cell. For badges and state tags
+        in the row, use the flex-repeater version.
       </>,
       <>
         The tint is 6–7%, not a fill. Full saturated rows belong to the legacy
@@ -709,8 +744,8 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
       code: `# The ribbon shows ONE alarm plus a count. Same sort as the table.
 order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Diagnostic": 4}
 
-unacked = [a for a in system.alarm.queryStatus(state=["ActiveUnacked"])
-           if not a.isShelved()]
+# queryStatus leaves out shelved alarms unless you ask for them.
+unacked = list(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))
 unacked.sort(key=lambda a: (order.get(str(a.getPriority()), 9),
                             a.getActiveData().getTimestamp()))
 
@@ -730,12 +765,13 @@ return {
     notes: [
       <>
         The ribbon is never hidden. When nothing is unacknowledged it collapses to
-        a 30px all-clear line; binding <C>props.visible</C>{' '}to false makes
+        a 30px all-clear line; binding <C>meta.visible</C>{' '}to false makes
         &ldquo;no alarms&rdquo; look identical to a broken binding.
       </>,
       <>
-        Shelved and out-of-service alarms are excluded from the ribbon but still
-        counted in the register. Filter with <C>isShelved()</C> as above.
+        Shelved alarms stay out of the ribbon but still show in the register. An alarm
+        that is disabled for service never becomes active, so it is not in the query
+        either.
       </>,
     ],
   },
@@ -756,7 +792,7 @@ return {
       "flexWrap": "wrap", "rowGap": "var(--njord-sp-10)", "gap": "var(--njord-sp-12)",
       "padding": "var(--njord-sp-10) var(--njord-sp-16)",
       "backgroundColor": "var(--njord-ink)",
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "borderRadius": "var(--njord-r-md)"
     }
   }
@@ -764,16 +800,20 @@ return {
     },
     script: {
       label: 'Acknowledge the whole selection in one call',
-      code: `selected = self.getSibling("AlarmTable").props.selection.selectedRows
-ids = [row["id"] for row in selected]
+      code: `# ia.display.alarmstatustable keeps its selection in selection.active.data,
+# ia.display.table in selection.data. "id" is the alarm event id; check the
+# name of that field in your own data first.
+selected = self.getSibling("AlarmTable").props.selection.active.data
+ids = [str(row["id"]) for row in selected]
 
-system.alarm.acknowledge(ids, "Bulk ack from HMI", system.security.getUsername())
+system.alarm.acknowledge(ids, "Bulk ack from HMI",
+                         self.session.props.auth.user.userName)
 system.perspective.sendMessage("njord.toast",
-    {"text": "%d alarms acknowledged" % len(ids), "undo": True})`,
+    {"text": "%d alarms acknowledged" % len(ids)}, scope="session")`,
     },
     notes: [
       <>
-        Bind <C>props.visible</C> to <C>selectedRows.length &gt; 0</C> so the bar
+        Bind <C>meta.visible</C> to the number of selected rows so the bar
         appears only in selection mode.
       </>,
       <>
@@ -796,7 +836,7 @@ system.perspective.sendMessage("njord.toast",
   "base": {
     "style": {
       "backgroundColor": "var(--njord-success-solid)",
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "fontSize": "var(--njord-text-body)", "fontWeight": 700,
       "display": "flex", "alignItems": "center",
       "justifyContent": "flex-end",
@@ -838,7 +878,7 @@ system.perspective.sendMessage("njord.toast",
     "style": {
       "height": "64px",
       "padding": "0 var(--njord-sp-28)",
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderBottomStyle": "solid", "borderBottomWidth": "1px",
       "borderBottomColor": "var(--njord-slate-200)",
       "display": "flex", "alignItems": "center",
@@ -848,7 +888,7 @@ system.perspective.sendMessage("njord.toast",
 }`,
     },
     view: {
-      path: 'Shrink weights · the title survives the squeeze',
+      path: 'Shrink weights · the actions never shrink',
       json: `{
   "children": [
     { "meta": { "name": "Scope" },   "position": { "grow": 0, "shrink": 2, "basis": "auto" } },
@@ -871,8 +911,8 @@ system.perspective.sendMessage("njord.toast",
         notes, maneuver history, help.
       </>,
       <>
-        Every icon button is drawn at 19px but occupies 40×40 so it clears WCAG
-        2.5.5.
+        Every icon button is drawn at 19px but occupies 40×40, well over the 24px
+        that WCAG 2.2 AA asks for (2.5.8).
       </>,
     ],
   },
@@ -881,7 +921,7 @@ system.perspective.sendMessage("njord.toast",
     maps: (
       <>
         <C>ia.container.flex</C> (column) of <C>ia.input.button</C> components;
-        not <C>ia.display.menu-tree</C>, which cannot carry the alarm badge.
+        not <C>ia.navigation.menutree</C>, which cannot carry the alarm badge.
       </>
     ),
     styles: {
@@ -899,8 +939,17 @@ system.perspective.sendMessage("njord.toast",
       "transition": "background-color .12s, color .12s"
     }
   },
-  "hover":    { "style": { "backgroundColor": "var(--njord-slate-800)", "color": "#FFFFFF" } },
-  "selected": { "style": { "backgroundColor": "var(--njord-slate-800)", "color": "#FFFFFF" } }
+  "variants": [
+    { "pseudo": "hover", "style": { "backgroundColor": "var(--njord-slate-800)", "color": "var(--njord-white)" } }
+  ]
+}`,
+    },
+    view: {
+      path: 'style-classes/njord/sb/item-selected/style.json',
+      json: `{
+  "base": {
+    "style": { "backgroundColor": "var(--njord-slate-800)", "color": "var(--njord-white)" }
+  }
 }`,
     },
     script: {
@@ -913,7 +962,7 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
       <>
         The rail is dark chrome in every theme, so its muted tone is{' '}
         <C>--njord-slate-350</C>: the slate-400 used on white pages only reaches
-        3.8:1 here.
+        3.5:1 here.
       </>,
       <>
         Collapsed, the rail is 72px and the numeric badge becomes an 8px dot. The
@@ -938,7 +987,7 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
     "style": {
       "display": "flex", "alignItems": "stretch",
       "padding": "var(--njord-sp-6) var(--njord-sp-6) calc(26px + env(safe-area-inset-bottom))",
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderTopStyle": "solid", "borderTopWidth": "1px",
       "borderTopColor": "var(--njord-slate-200)"
     }
@@ -950,8 +999,8 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
       json: `{
   "base": {
     "style": {
-      "backgroundColor": "#FFFFFF",
-      "color": "var(--njord-ink)",
+      "backgroundColor": "var(--njord-surface)",
+      "color": "var(--njord-fg)",
       "borderRadius": "9px",
       "boxShadow": "var(--njord-shadow-sm)",
       "fontSize": "var(--njord-text-small)", "fontWeight": 600
@@ -1032,14 +1081,16 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
     "style": {
       "display": "flex", "alignItems": "center", "gap": "var(--njord-sp-14)",
       "padding": "var(--njord-sp-12) var(--njord-sp-14)",
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderStyle": "solid", "borderWidth": "1px",
       "borderColor": "var(--njord-slate-200)",
       "borderRadius": "var(--njord-r-md)",
       "cursor": "pointer"
     }
   },
-  "hover": { "style": { "backgroundColor": "var(--njord-slate-50)", "borderColor": "var(--njord-slate-300)" } }
+  "variants": [
+    { "pseudo": "hover", "style": { "backgroundColor": "var(--njord-slate-50)", "borderColor": "var(--njord-slate-300)" } }
+  ]
 }`,
     },
     notes: [
@@ -1075,13 +1126,12 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
 }`,
     },
     script: {
-      label: 'Bind the shortcut on the shell view',
-      code: `# Ignition has no global hotkey API, so bind it on the root/shell
-# view and let every page inherit it.
-if event.key == "k" and (event.metaKey or event.ctrlKey):
-    system.perspective.openPopup("cmdk", "Njord/CommandPalette",
-        modal=True, overlayDismiss=True,
-        position={"top": "14vh"})`,
+      label: 'Session events → Keystroke event for Ctrl+K',
+      code: `# Add the key in the Designer under Perspective > Session Events.
+# It then works on every page.
+system.perspective.openPopup("cmdk", "Njord/CommandPalette",
+    modal=True, overlayDismiss=True,
+    position={"top": 120})`,
     },
     notes: [
       <>
@@ -1099,8 +1149,8 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
   'filter-tabs': {
     maps: (
       <>
-        <C>ia.input.multi-state-button</C>; its built-in state model is exactly
-        this component.
+        <C>ia.input.multi-state-button</C>. Its values are numbers, and{' '}
+        <C>indicatorValue</C> decides which tab looks selected.
       </>
     ),
     styles: {
@@ -1124,13 +1174,17 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
       json: `{
   "type": "ia.input.multi-state-button",
   "props": {
-    "value": "active",
+    "orientation": "row",
+    "controlValue": 0,
+    "indicatorValue": 0,
+    "defaultSelectedStyle":   { "classes": "njord/seg/active" },
+    "defaultUnselectedStyle": { "classes": "njord/seg/idle" },
     "style": { "classes": "njord/seg/track" },
     "states": [
-      { "value": "active",  "text": "Active",         "enabled": true },
-      { "value": "shelved", "text": "Shelved",        "enabled": true },
-      { "value": "oos",     "text": "Out of service", "enabled": true },
-      { "value": "history", "text": "History",        "enabled": true }
+      { "text": "Active",         "value": 0, "selectedStyle": {}, "unselectedStyle": {} },
+      { "text": "Shelved",        "value": 1, "selectedStyle": {}, "unselectedStyle": {} },
+      { "text": "Out of service", "value": 2, "selectedStyle": {}, "unselectedStyle": {} },
+      { "text": "History",        "value": 3, "selectedStyle": {}, "unselectedStyle": {} }
     ]
   }
 }`,
@@ -1141,8 +1195,9 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
         button should undo it, it is navigation.
       </>,
       <>
-        An unavailable tab is <C>enabled: false</C> at 42% opacity, not removed. A
-        disappearing tab makes the strip jump.
+        This component can only be disabled as a whole. If one tab must be unavailable,
+        build the strip from <C>ia.input.button</C> components and disable that one. Do
+        not remove it, or the strip jumps.
       </>,
     ],
   },
@@ -1155,13 +1210,13 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
       </>
     ),
     styles: {
-      path: 'style-classes/njord/chip/style.json',
+      path: 'style-classes/njord/chip/base/style.json',
       json: `{
   "base": {
     "style": {
       "display": "inline-flex", "alignItems": "center", "gap": "var(--njord-sp-6)",
       "fontSize": "var(--njord-text-small)", "fontWeight": 600,
-      "color": "var(--njord-ink)",
+      "color": "var(--njord-fg)",
       "backgroundColor": "var(--njord-slate-100)",
       "borderStyle": "solid", "borderWidth": "1px",
       "borderColor": "var(--njord-slate-200)",
@@ -1170,8 +1225,19 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
       "flexShrink": 0,
       "whiteSpace": "nowrap"
     }
-  },
-  "selected": { "style": { "backgroundColor": "var(--njord-ink)", "borderColor": "var(--njord-ink)", "color": "#FFFFFF" } }
+  }
+}`,
+    },
+    view: {
+      path: 'style-classes/njord/chip/selected/style.json',
+      json: `{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--njord-ink)",
+      "borderColor": "var(--njord-ink)",
+      "color": "var(--njord-white)"
+    }
+  }
 }`,
     },
     notes: [
@@ -1200,13 +1266,15 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
       "display": "flex", "alignItems": "center", "gap": "var(--njord-sp-12)",
       "padding": "var(--njord-sp-14) var(--njord-sp-16)",
       "minHeight": "48px",
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderBottomStyle": "solid", "borderBottomWidth": "1px",
       "borderBottomColor": "var(--njord-slate-100)",
       "cursor": "pointer"
     }
   },
-  "active": { "style": { "backgroundColor": "var(--njord-slate-50)" } }
+  "variants": [
+    { "pseudo": "active", "style": { "backgroundColor": "var(--njord-slate-50)" } }
+  ]
 }`,
     },
     notes: [
@@ -1241,18 +1309,20 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
     },
     script: {
       label: 'Governed write · reason required above a threshold',
-      code: `def writeSetpoint(tagPath, newValue, reason):
+      code: `# Project library script. Pass self.session.props.auth.user.userName as user.
+def writeSetpoint(tagPath, newValue, reason, user):
     old = system.tag.readBlocking([tagPath])[0].value
     if newValue > 12.0 and not reason:
         system.perspective.sendMessage("njord.toast",
-            {"text": "A rationalization record is required above 12.0."})
+            {"text": "A rationalization record is required above 12.0."},
+            scope="session")
         return False
 
     system.tag.writeBlocking([tagPath], [newValue])
     system.db.runPrepUpdate(
         "INSERT INTO param_audit (tag, old_val, new_val, reason, usr, ts) "
         "VALUES (?,?,?,?,?,CURRENT_TIMESTAMP)",
-        [tagPath, old, newValue, reason, system.security.getUsername()])
+        [tagPath, old, newValue, reason, user])
     return True`,
     },
     notes: [
@@ -1294,24 +1364,29 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
     view: {
       path: 'Numeric columns are mono, tabular and right-aligned',
       json: `{
-  "columns": [
-    { "field": "tag",   "header": "Tag",
-      "style": { "classes": "njord/tag" } },
-    { "field": "value", "header": "Value", "justify": "right",
-      "style": { "classes": "njord/data" }, "numberFormat": "0.00" },
-    { "field": "state", "header": "State",
-      "render": "view", "viewPath": "Njord/Components/Badge" }
-  ],
+  "type": "ia.display.table",
   "props": {
-    "rows": { "count": 50 },
-    "emptyMessage": "No instruments match these filters."
+    "columns": [
+      { "field": "tag",   "header": { "title": "Tag" },
+        "style": { "classes": "njord/tag" } },
+      { "field": "value", "header": { "title": "Value", "justify": "right" },
+        "justify": "right", "render": "number", "numberFormat": "0.00",
+        "style": { "classes": "njord/data" } },
+      { "field": "state", "header": { "title": "State" },
+        "render": "view", "viewPath": "Njord/Components/Badge" }
+    ],
+    "pager": { "bottom": true, "activeOption": 50, "options": [25, 50, 100] },
+    "emptyMessage": {
+      "noData":          { "text": "No instruments here yet." },
+      "noFilterResults": { "text": "No instruments match these filters." }
+    }
   }
 }`,
     },
     notes: [
       <>
-        Set <C>emptyMessage</C> explicitly. The default is a bare blank area, which
-        is indistinguishable from a failed query.
+        Set both texts in <C>emptyMessage</C>: no data, and no match for the filter.
+        They are blank by default, which looks like a failed query.
       </>,
       <>Compact density changes padding only; never a font size or a hit target.</>,
       ...mobileItems(<>
@@ -1336,7 +1411,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
       "minWidth": "30px", "height": "30px",
       "borderRadius": "var(--njord-r-md)",
       "backgroundColor": "var(--njord-ink)",
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "fontSize": "var(--njord-text-body)", "fontWeight": 600
     }
   }
@@ -1345,15 +1420,13 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
     view: {
       path: 'Table pager configuration',
       json: `{
+  "type": "ia.display.table",
   "props": {
     "pager": {
+      "top": false,
       "bottom": true,
-      "hidePager": false,
-      "rowsPerPageOptions": [25, 50, 100, 200],
-      "initialRowsPerPage": 50,
-      "showJump": true,
-      "showFirstLast": true,
-      "showRowCount": true
+      "options": [25, 50, 100, 200],
+      "activeOption": 50
     }
   }
 }`,
@@ -1361,7 +1434,8 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
     notes: [
       <>
         Always show the range against the total. A page number with no total tells
-        the operator nothing about how much is left.
+        the operator nothing about how much is left. The table has no setting for
+        this, so add a label such as &ldquo;1 – 50 of 584&rdquo; beside it.
       </>,
       <>
         The rows-per-page control is a native select, so the theme must set{' '}
@@ -1373,22 +1447,20 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
   sparkline: {
     maps: (
       <>
-        <C>ia.chart.simple-timeseries</C> with axes, grid and tooltip disabled, or
-        the sparkline column renderer on <C>ia.display.table</C>.
+        <C>ia.display.sparkline</C>. Inside a table, embed it in a view column.
       </>
     ),
     view: {
-      path: 'Chart props · a shape, not a chart',
+      path: 'Sparkline props · only the last point is marked',
       json: `{
-  "type": "ia.chart.simple-timeseries",
+  "type": "ia.display.sparkline",
   "props": {
-    "series": [ { "name": "value", "color": "var(--njord-sev-crit)", "width": 1.6 } ],
-    "xAxis":   { "visible": false },
-    "yAxis":   { "visible": false },
-    "grid":    { "visible": false },
-    "legend":  { "visible": false },
-    "tooltip": { "enabled": false },
-    "style":   { "height": "26px", "width": "96px" }
+    "points": [7.9, 7.8, 7.6, 7.4, 7.1, 6.8],
+    "color": "var(--njord-sev-crit)",
+    "width": 1.6,
+    "marker": {
+      "last": { "shape": "circle", "size": 5 }
+    }
   }
 }`,
     },
@@ -1407,29 +1479,33 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
   'trend-chart': {
     maps: (
       <>
-        <C>ia.chart.power-chart</C> for the operator-facing trend, or{' '}
-        <C>ia.chart.xy-chart</C> for a fixed chart in a dialog.
+        <C>ia.chart.powerchart</C> for the operator-facing trend, or{' '}
+        <C>ia.chart.xy</C> for a fixed chart in a dialog.
       </>
     ),
     view: {
-      path: 'Thresholds as plot lines',
+      path: 'Alarm limit as a second, dashed series',
       json: `{
-  "type": "ia.chart.xy-chart",
+  "type": "ia.chart.xy",
   "props": {
-    "series": [ { "name": "DO", "color": "var(--njord-primary)", "width": 2 } ],
-    "xAxes": [ { "label": { "style": { "classes": "njord/data" } } } ],
-    "yAxes": [ {
-      "label": { "style": { "classes": "njord/data" } },
-      "plotLines": [
-        { "value": 7.5, "color": "var(--njord-warning)",  "dashArray": "5 4", "width": 1.4 },
-        { "value": 7.0, "color": "var(--njord-critical)", "dashArray": "5 4", "width": 1.4 }
-      ]
-    } ]
+    "dataSources": { "trend": [] },
+    "xAxes": [ { "name": "time", "render": "date" } ],
+    "yAxes": [ { "name": "mg", "render": "value" } ],
+    "series": [
+      { "name": "DO", "render": "line", "xAxis": "time", "yAxis": "mg",
+        "data": { "source": "trend", "x": "t", "y": "value" },
+        "line": { "appearance": {
+          "stroke": { "color": "var(--njord-primary)", "width": 2 } } } },
+      { "name": "Low limit", "render": "line", "xAxis": "time", "yAxis": "mg",
+        "data": { "source": "trend", "x": "t", "y": "lowLimit" },
+        "line": { "appearance": {
+          "stroke": { "color": "var(--njord-critical)", "width": 1.4, "dashArray": "5 4" } } } }
+    ]
   }
 }`,
     },
     script: {
-      label: 'props.accessibility.label · describe the trend, not the picture',
+      label: 'Text under the chart · describe the trend in words',
       code: `return "%s %s from %.1f to %.1f %s over %d hours%s" % (
     tagName,
     "rising" if last > first else "falling",
@@ -1438,6 +1514,10 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
 )`,
     },
     notes: [
+      <>
+        Perspective charts have no property for a screen-reader label. Put the text in
+        a visible label under the chart.
+      </>,
       <>
         Thresholds are dashed and use the status ramp; the series itself is brand
         cyan or a pen colour. A series painted in a severity colour reads as
@@ -1453,47 +1533,31 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
   'scada-symbols': {
     maps: (
       <>
-        Perspective ships P&amp;ID symbols:{' '}<C>ia.symbol.pump</C>,{' '}
-        <C>ia.symbol.valve</C>, <C>ia.symbol.motor</C>, <C>ia.symbol.vessel</C>.
-        Place them in <C>ia.container.coord</C>: the one place absolute geometry
-        is correct.
+        The process templates in your base project, or{' '}
+        <C>ia.shapes.svg</C> with the downloaded symbols. Place them in{' '}
+        <C>ia.container.coord</C>: the one place absolute geometry is correct.
+        Perspective&rsquo;s own <C>ia.symbol.pump</C>, <C>valve</C>, <C>motor</C> and{' '}
+        <C>vessel</C> do not match these symbols.
       </>
     ),
-    view: {
-      path: 'Symbol state · neutral is normal, colour is abnormal',
-      json: `{
-  "type": "ia.symbol.pump",
-  "props": {
-    "value": 1,
-    "variant": "centrifugal",
-    "elements": {
-      "PUMP": {
-        "0": { "fill": "var(--njord-sc-stop)" },
-        "1": { "fill": "var(--njord-sc-run)"  },
-        "2": { "fill": "var(--njord-sc-abnormal)" }
-      }
-    },
-    "style": { "stroke": "var(--njord-sc-edge)", "strokeWidth": 1.6 }
-  }
-}`,
-    },
     script: {
       label: 'Pipes · fluid line coding, gases dashed',
       code: `{
   "type": "ia.shapes.path",
   "props": {
     "path": "M144 112 H212",
-    "style": {
-      "stroke": "var(--njord-fl-proc)",
-      "strokeWidth": 5,
-      "strokeLinecap": "round"
+    "fill": { "paint": "none" },
+    "stroke": {
+      "paint": "var(--njord-fl-proc)",
+      "width": 5,
+      "linecap": "round"
     }
   }
 }
 
-/* gas lines add strokeDasharray so the coding survives a
+/* gas lines add dashArray to "stroke" so the coding survives a
    monochrome print and a colour-blind reader */
-"strokeDasharray": "7 5"     /* --njord-fl-o2, --njord-fl-gas */`,
+"dashArray": "7 5"     /* --njord-fl-o2, --njord-fl-gas */`,
     },
     notes: [
       <>
@@ -1505,8 +1569,9 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
         that must float needs the halo outline.
       </>,
       <>
-        Give clickable groups a keyboard path. A <C>role=&quot;button&quot;</C>{' '}
-        that only responds to a mouse fails WCAG 2.1.1.
+        Give clickable equipment a keyboard path. Perspective cannot set{' '}
+        <C>role</C> or <C>aria-label</C>, and shapes cannot take focus, so put a button
+        in each symbol&rsquo;s view. Mouse-only control fails WCAG 2.1.1.
       </>,
     ],
   },
@@ -1523,7 +1588,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
       json: `{
   "base": {
     "style": {
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderRadius": "var(--njord-r-lg)",
       "boxShadow": "var(--njord-shadow-lg)",
       "display": "flex", "flexDirection": "column",
@@ -1544,7 +1609,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
     draggable=False,
     # anchor near the top: a dialog whose content changes height then
     # grows downward, and its header never jumps
-    position={"top": "9vh"},
+    position={"top": 90},            # pixels
     overlayDismiss=True,
 )`,
     },
@@ -1578,7 +1643,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
     "style": {
       "width": "min(440px, 94vw)",
       "height": "100vh",
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderLeftStyle": "solid", "borderLeftWidth": "1px",
       "borderLeftColor": "var(--njord-slate-200)",
       "boxShadow": "-12px 0 40px rgba(0,0,0,.18)",
@@ -1591,7 +1656,7 @@ if event.key == "k" and (event.metaKey or event.ctrlKey):
       label: 'Selecting another row swaps the contents · it does not reopen',
       code: `# Table selection change script. Reuse the SAME popup id so the
 # drawer updates in place instead of stacking popups.
-sel = self.props.selection.selectedRows
+sel = self.props.selection.data
 if sel:
     system.perspective.openPopup(
         id="alarm-detail",                 # stable id = update, not stack
@@ -1624,7 +1689,7 @@ if sel:
       json: `{
   "base": {
     "style": {
-      "backgroundColor": "#FFFFFF",
+      "backgroundColor": "var(--njord-surface)",
       "borderTopLeftRadius": "22px",
       "borderTopRightRadius": "22px",
       "maxHeight": "82%",
@@ -1663,8 +1728,7 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
     maps: (
       <>
         <C>system.perspective.sendMessage</C> to a session-scoped listener,
-        rendered by a docked view. Not <C>system.perspective.notify</C>, which
-        cannot carry an Undo action.
+        rendered by a docked view. Perspective has no built-in toast.
       </>
     ),
     styles: {
@@ -1673,7 +1737,7 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
   "base": {
     "style": {
       "backgroundColor": "var(--njord-ink)",
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "borderRadius": "13px",
       "padding": "var(--njord-sp-14) var(--njord-sp-16)",
       "fontSize": "var(--njord-text-body)", "fontWeight": 600,
@@ -1688,9 +1752,9 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
       code: `system.perspective.sendMessage(
     messageType="njord.toast",
     payload={
-        "text": "%d alarms acknowledged" % len(ids),
+        "text": "%d alarms unshelved" % len(ids),
         "tone": "success",
-        "undo": {"action": "unack", "ids": ids},
+        "undo": {"action": "shelve", "ids": ids},
     },
     scope="session",
 )`,
@@ -1700,6 +1764,9 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
       <>
         Anything reversible carries Undo in the toast; that is the only place the
         operator will look for it.
+      </>,
+      <>
+        Ignition cannot undo an acknowledge. Do not offer Undo for it.
       </>,
       <>
         Connection loss is not a toast. It is a persistent banner with a

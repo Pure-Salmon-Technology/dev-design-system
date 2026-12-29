@@ -20,7 +20,7 @@ const variants: Variant[] = [
     name: 'Navigation rail',
     platform: 'Desktop',
     description:
-      '240px of ink chrome. Items are 38px with an 8px radius; active and hover both take slate-800, and the label turns white. Muted labels use slate-350: the ramp’s light end, because slate-400 only reaches 3.8:1 on this dark surface.',
+      '240px of ink chrome. Items are 38px with an 8px radius; active and hover both take slate-800, and the label turns white. Muted labels use slate-350: the ramp’s light end, because slate-400 only reaches 3.5:1 on this dark surface.',
     preview: (
       <div className="flex h-[420px] w-[240px] flex-col overflow-hidden rounded-lg bg-ink">
         <div className="flex h-[72px] items-center justify-between border-b border-white/[0.06] px-[22px]">
@@ -179,7 +179,7 @@ export default function SidebarPage() {
           <>
             The rail is dark in every theme, so its muted tone comes from the{' '}
             <em>light</em> end of the ramp (<code className="font-mono text-[12px]">slate-350</code>
-            ). The slate-400 used on white pages only reaches 3.8:1 here.
+            ). The slate-400 used on white pages only reaches 3.5:1 here.
           </>,
           <>
             Anything inside the account menu uses fixed light hexes, never ramp tokens; in dark
@@ -191,7 +191,7 @@ export default function SidebarPage() {
             width. It cannot inherit the 72px rail width or it renders as a sliver.
           </>,
           <>
-            In the legacy skin the rail flips to a light #E7EAED classic nav. Both are AA-clean;
+            In the legacy skin the rail flips to a light #E7EAED classic nav. Both have readable labels;
             do not hard-code the dark background.
           </>,
         ],

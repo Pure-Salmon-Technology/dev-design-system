@@ -100,8 +100,7 @@ export default function OnCallPage() {
           </>,
           <>
             <strong className="font-semibold text-ink">Two independent channels, and do not
-            offer a switch for one of them.</strong> SMS and UHF radio are separate paths on
-            purpose; that independence is what the NS 9416 conformance argument rests on. A
+            offer a switch for one of them.</strong> SMS and UHF radio are separate on purpose: if one fails, the other still works. A
             site-level radio toggle invites someone to turn off half the redundancy from a
             settings screen. If a radio genuinely fails on its own, surface it beside the dispatch
             status, where an equipment state belongs.

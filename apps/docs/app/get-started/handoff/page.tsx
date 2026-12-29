@@ -64,7 +64,7 @@ const scope = [
   { n: 7, label: 'Foundations', href: '/foundations/color', what: 'colour, type, spacing, elevation, severity, writing, brand' },
   { n: 5, label: 'Styles', href: '/styles/icons', what: 'icons, motion, the three skins, density, this Ignition guide' },
   { n: componentCount, label: 'Components', href: '/components', what: 'each with its variants and its Perspective spec' },
-  { n: 8, label: 'Patterns', href: '/patterns/dashboard-overview', what: 'how components compose into real screens' },
+  { n: 9, label: 'Patterns', href: '/patterns/dashboard-overview', what: 'how components compose into real screens' },
   { n: ifMobile(4, 3), label: 'Templates', href: '/templates/dashboard', what: `complete screens · dashboard, alarms, SCADA${ifMobile(', mobile', '')}` },
 ]
 
@@ -76,9 +76,10 @@ export default function Handoff() {
       </p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">For developers</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
-        This site is the specification for the NJORD redesign, and it is complete: every token,
-        component, pattern and screen you need to rebuild the application in Ignition Perspective is
-        documented here, with the Perspective JSON ready to copy.
+        This site is the specification for the NJORD redesign in Ignition Perspective: tokens,
+        components, patterns and screens, with Perspective JSON to copy. The JSON is checked
+        against Ignition 8.3.4 but not yet tried on a gateway, so test each piece first. The newest
+        design decisions are still being added.
       </p>
 
       {/* ── Migrating an existing project ── */}
@@ -107,7 +108,7 @@ export default function Handoff() {
           rebuilt again. Each component page carries the style-class JSON to paste.
         </Step>
         <Step n={4} title="Restructure the screens last">
-          Only once the components are right do the templates matter. The four under{' '}
+          Only once the components are right do the templates matter. The ones under{' '}
           <Link href="/templates/dashboard" className="font-semibold text-ink hover:underline">
             Templates
           </Link>{' '}
@@ -148,8 +149,7 @@ export default function Handoff() {
         </Step>
         <Step n={4} title="Learn the patterns" href="/patterns/dashboard-overview">
           How the pieces compose: alarm feed, alarm register, SCADA loop, search and filter,
-          navigation, reflow. These carry the behavioural rules that make the system ISA-18.2
-          compliant, not just the visual ones.
+          navigation, reflow. These carry the behavioural rules that follow ISA-18.2, not just the visual ones.
         </Step>
         <Step n={5} title="Assemble the screens" href="/templates/dashboard">
           {ifMobile('Four', 'Three')} full-screen templates. Each carries a layout spec (regions, sizing, breakpoints and

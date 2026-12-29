@@ -114,10 +114,10 @@ export const severity = {
 
 export const severityChip = {
   critical:   { fill: '#D8302B', ink: '#FFFFFF', ratio: '4.80:1' },
-  high:       { fill: '#FBA100', ink: '#0F182B', ratio: '8.40:1' },
-  medium:     { fill: '#2563EB', ink: '#FFFFFF', ratio: '5.26:1' },
-  low:        { fill: '#5C646F', ink: '#FFFFFF', ratio: '6.00:1' },
-  diagnostic: { fill: '#62748E', ink: '#FFFFFF', ratio: '4.78:1' },
+  high:       { fill: '#FBA100', ink: '#0F182B', ratio: '8.60:1' },
+  medium:     { fill: '#2563EB', ink: '#FFFFFF', ratio: '5.17:1' },
+  low:        { fill: '#5C646F', ink: '#FFFFFF', ratio: '5.99:1' },
+  diagnostic: { fill: '#62748E', ink: '#FFFFFF', ratio: '4.76:1' },
   ok:         { fill: '#00734C', ink: '#FFFFFF', ratio: '5.90:1' },
 } as const
 

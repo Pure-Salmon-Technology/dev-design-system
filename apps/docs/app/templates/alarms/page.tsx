@@ -134,11 +134,11 @@ export default function AlarmsTemplatePage() {
     ├── FilterTabs     Active · Shelved · Out of service · History
     ├── FilterBar      search + toggle chips with counts
     ├── BulkBar        conditional · mounts above the table when rows are selected
-    ├── AlarmTable     ia.display.alarm-status-table, styled with njord/table/*
+    ├── AlarmTable     ia.display.alarmstatustable, styled with njord/table/*
     ├── Pagination
     └── DetailDrawer   overlay · min(440px, 94vw), does NOT navigate
 
-Prefer Ignition's built-in alarm-status-table over a flex-repeater rebuild —
+Prefer Ignition's built-in alarm status table over a flex-repeater rebuild —
 it already handles shelving, acknowledgement and paging.`}
         reflow={[
           ['1180', 'Filter-group dividers hide; chips wrap'],

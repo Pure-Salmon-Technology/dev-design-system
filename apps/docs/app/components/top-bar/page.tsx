@@ -117,7 +117,7 @@ const variants: Variant[] = [
     name: 'Narrow · shedding chrome',
     platform: 'Desktop',
     description:
-      'The bar sheds its least important pieces before anything can clip: search label and shortcut at 1240px, then the crumb trail and clock at 1080px. Title and scope go last.',
+      'The bar sheds its least important pieces before anything can clip: search label and shortcut at 1240px, then the page title at 1180px, then the crumb trail and clock at 1080px. Scope goes last.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-lg border border-slate-200">
         <div className="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4">
@@ -236,18 +236,13 @@ export default function TopBarPage() {
             <code className="font-mono text-[12px]">min-width: 32px</code> on each picker keeps it usable.
           </>,
           <>
-            Squeeze order is fixed: the <strong>scope</strong> gives way first, then the trailing
-            crumb, and the <strong>page title shrinks last</strong>: it is the identity of the
-            screen.
-          </>,
-          <>
             The bar must not clip its own dropdowns. Overflow is handled with flex-shrink weights,
             never <code className="font-mono text-[12px]">overflow: hidden</code>; that clipped the
             scope menus to a 24px sliver.
           </>,
           <>
             Icon buttons are drawn at 19px but occupy 40×40 minimum, so every target in the bar
-            clears WCAG 2.5.5.
+            is well over the 24px that WCAG 2.2 AA asks for (2.5.8).
           </>,
           <>
             The live-status dot pairs with a labelled pill on the right. The dot alone never

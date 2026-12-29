@@ -221,7 +221,7 @@ body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
               Both settings are saved (<code className="font-mono text-[12px]">nj_textsize_v1</code>), so a user sets them once.
             </>,
             <>
-              Every mode stays AA-clean. 
+              Text contrast is the same in every mode. 
               <Mobile> Outdoor mode raises contrast.</Mobile>
             </>,
           ].map((item, i) => (

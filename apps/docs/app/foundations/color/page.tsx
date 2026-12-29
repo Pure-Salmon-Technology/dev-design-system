@@ -75,7 +75,7 @@ const tintRows = Object.entries(status).map(([name, members]) => ({
 const scadaRows: [string, string, string][] = [
   ['sc-run', scada.run, 'Running / open · energised'],
   ['sc-stop', scada.stop, 'Stopped / closed · de-energised'],
-  ['sc-abnormal', scada.abnormal, 'In alarm · the only saturated one'],
+  ['sc-abnormal', scada.abnormal, 'In alarm'],
   ['sc-manual', scada.manual, 'Manual mode · an amber family, not --warning'],
   ['sc-pipe', scada.pipe, 'Connector pipes'],
   ['sc-line', scada.line, 'Thin rules and leaders'],
@@ -148,7 +148,7 @@ export default function ColorPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Foundations</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Color</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
-        All 89 colour tokens: slate greys, one brand cyan, and the status colours. Under ISA-101,
+        All the colour tokens: slate greys, one brand cyan, and the status colours. Under ISA-101,
         strong colour is kept for abnormal conditions.
       </p>
 
@@ -185,7 +185,7 @@ export default function ColorPage() {
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
         Blue-tinted, not pure gray. Two steps are special:{' '}
         <span className="font-mono text-xs">slate-400</span> was darkened from #90A1B9 so muted text
-        clears AA on white <em>and</em> on the status tints it often sits on, and the old value
+        clears AA on white <em>and</em> on most status tints (not on critical-bg, where it reaches 4.4:1), and the old value
         survives as <span className="font-mono text-xs">slate-350</span> for decoration only.
       </p>
       <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
@@ -352,9 +352,11 @@ export default function ColorPage() {
         ))}
       </div>
       <p className="mt-3 max-w-[68ch] text-[12px] leading-relaxed text-slate-500">
-        These are a web-build convenience. The Ignition theme has no alias layer: there, a skin
-        re-points the ramp steps themselves, which reaches the same result through the style
-        classes. Either way you never reference a skin&rsquo;s value directly.
+        The Ignition theme has the same names with its own prefix, for example{' '}
+        <span className="font-mono text-xs">--njord-surface</span> and{' '}
+        <span className="font-mono text-xs">--njord-fg</span>. Use them for cards and text:{' '}
+        <span className="font-mono text-xs">white</span> and{' '}
+        <span className="font-mono text-xs">ink</span> do not turn into dark-theme colours.
       </p>
 
       {/* ── Fluids ── */}
@@ -395,7 +397,7 @@ export default function ColorPage() {
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
         High-performance HMI: normal is neutral, and{' '}
         <span className="font-mono text-xs">sc-abnormal</span> is the only saturated symbol colour
-        on a mimic. All thirteen, including the ones that only appear inside a symbol.
+        on a mimic, apart from the manual and low-alarm yellows. Includes the ones that only appear inside a symbol.
       </p>
       <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
         {scadaRows.map(([token, hex, note]) => (

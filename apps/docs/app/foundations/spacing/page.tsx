@@ -188,7 +188,7 @@ export default function SpacingPage() {
         ))}
       </div>
       <div className="mt-5 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        <strong className="text-ink">WCAG 2.5.5 is about the target, not the ink.</strong>{' '}A
+        <strong className="text-ink">Target size is about the clickable area, not what is drawn.</strong>{' '}WCAG 2.2 AA asks for 24px (2.5.8). The 44px touch size is the stricter AAA level (2.5.5).{' '}A
         compact control keeps its visual size and gains an invisible hit area around it; do not
         inflate a control&rsquo;s height to satisfy this, or every dense toolbar in the product
         grows. Implement it as a transparent pseudo-element that extends past the control&rsquo;s

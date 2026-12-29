@@ -32,9 +32,9 @@ export const elevation = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const shell = {
-  'sidebar-w':           { value: '256px', use: 'Expanded sidebar rail' },
+  'sidebar-w':           { value: '240px', use: 'Expanded sidebar rail' },
   'sidebar-collapsed-w': { value: '72px',  use: 'Collapsed icon-only rail' },
-  'topbar-h':            { value: '72px',  use: 'Top bar height' },
+  'topbar-h':            { value: '64px',  use: 'Top bar height' },
 } as const
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -47,6 +47,6 @@ export const shell = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const target = {
-  'target-min':         { value: '44px', use: 'Touch · the WCAG 2.5.5 floor' },
-  'target-min-desktop': { value: '40px', use: 'Pointer-driven chrome · top-bar icon buttons' },
+  'target-min':         { value: '44px', use: 'Touch · WCAG 2.5.5 (AAA)' },
+  'target-min-desktop': { value: '40px', use: 'Mouse · top-bar icon buttons. WCAG 2.5.8 (AA) asks for 24px' },
 } as const

@@ -29,8 +29,7 @@ export default function NavigationAndBreadcrumbsPage() {
       {/* Top bar squeeze */}
       <h2 className="mt-10 text-base font-bold text-ink">Squeeze order</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        The bar sheds its least important pieces first, so nothing ever clips. The page title is the
-        identity of the screen and shrinks last.
+        The bar sheds its least important pieces first, so nothing ever clips. The page title goes before the scope, because the sidebar already shows which screen is open.
       </p>
       <div className="mt-5 space-y-3">
         {[
@@ -102,8 +101,7 @@ export default function NavigationAndBreadcrumbsPage() {
               the top bar owns the title, so switching tabs never moves the content below it.
             </>,
             <>
-              The crumb trail is dropped below 1080px because it repeats what the title already
-              says. Scope is kept, because it cannot be inferred.
+              The crumb trail is dropped below 1080px because the sidebar already shows it. Scope is kept, because it cannot be inferred.
             </>,
             <>
               The scope label ellipsises; its caret never does.

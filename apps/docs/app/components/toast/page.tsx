@@ -20,7 +20,7 @@ const variants: Variant[] = [
           <span className="text-success">
             <Check />
           </span>
-          4 alarms acknowledged
+          4 alarms shelved
           <button className="ml-auto shrink-0 rounded-lg border border-white/28 bg-white/[0.14] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-white/[0.26]">
             Undo
           </button>
@@ -41,7 +41,7 @@ const variants: Variant[] = [
     code: `<div className="flex items-center gap-2.5 rounded-[13px] bg-ink px-4 py-3
   text-[13px] font-semibold text-white shadow-lg">
   <CheckIcon className="text-success" />
-  4 alarms acknowledged
+  4 alarms shelved
   <button className="ml-auto rounded-lg border border-white/28 bg-white/[0.14]
     px-2.5 py-1.5 text-xs font-bold text-white hover:bg-white/[0.26]">Undo</button>
 </div>`,
@@ -144,7 +144,7 @@ export default function ToastPage() {
         heading: 'Rules',
         items: [
           <>
-            Name the object and the count. &ldquo;4 alarms acknowledged&rdquo; is useful;
+            Name the object and the count. &ldquo;4 alarms shelved&rdquo; is useful;
             &ldquo;Saved&rdquo; is not, especially after a bulk action.
           </>,
           <>

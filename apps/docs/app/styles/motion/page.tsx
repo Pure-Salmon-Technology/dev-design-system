@@ -126,7 +126,7 @@ export default function MotionPage() {
               at full opacity the instant it exists.
             </>,
             <>
-              Nothing exceeds 300ms except the deliberate one-second row highlight.
+              Nothing exceeds 300ms except the one-second row highlight and the loading loops.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
