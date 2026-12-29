@@ -2,6 +2,8 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'List row' }
+
 const Chevron = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#666F7D" strokeWidth="2" strokeLinecap="round" className="shrink-0">
     <path d="m9 18 6-6-6-6" />
@@ -17,7 +19,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame>
         {[
-          { t: 'RAS 2', s: '7 active alarms · 4 unacked', v: '', b: 'crit' },
+          { t: 'DPT1', s: '7 active alarms · 4 unacked', v: '', b: 'crit' },
           { t: 'Water treatment', s: 'All systems normal', v: '', b: 'ok' },
           { t: 'Pump sump', s: '1 high alarm', v: '', b: 'high' },
         ].map(({ t, s, b }, i, a) => (
@@ -144,8 +146,8 @@ const variants: Variant[] = [
     preview: (
       <div className="flex w-[520px] flex-col gap-2">
         {[
-          { h: 'Lye dosing pump replaced', t: 'Swapped the dosing head on PU-31; old head is in the workshop for inspection. Flow verified at 4.2 L/h afterwards.', tag: 'PU-31', by: 'K. Berg', isNew: true },
-          { h: 'Handover · night shift', t: 'DO in TK-04 has been drifting low all evening. Trend attached; keep an eye on it after the 02:00 feed.', tag: 'TK-04', by: 'M. Solheim', isNew: false },
+          { h: 'Lye dosing pump replaced', t: 'Swapped the dosing head on pump 1; old head is in the workshop for inspection. Flow verified at 4.2 L/h afterwards.', tag: 'DPT1-DNA0-PU1', by: 'K. Berg', isNew: true },
+          { h: 'Handover · night shift', t: 'Oxygen in tank 4 has been drifting low all evening. Trend attached; keep an eye on it after the 02:00 feed.', tag: 'DPT1-FTA4', by: 'M. Haugen', isNew: false },
         ].map(({ h, t, tag, by, isNew }) => (
           <button
             key={h}
@@ -191,7 +193,7 @@ export default function ListRowPage() {
       intro={
         <>
           For lists where a click opens more detail.
-          <Mobile> On mobile it replaces the table row.</Mobile> The whole row can be clicked. The title is always shown in full.
+          <Mobile> On mobile it replaces the table row.</Mobile> The whole row can be clicked.
         </>
       }
       variants={variants}

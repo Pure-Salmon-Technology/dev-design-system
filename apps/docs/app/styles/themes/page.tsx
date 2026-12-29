@@ -1,5 +1,7 @@
 import { skinList, allTokens } from '@njord/tokens'
 
+export const metadata = { title: 'Themes' }
+
 // The three skins, the selectors they answer to and every token they remap all
 // come from @njord/tokens: the same source that generates the CSS. This page
 // cannot fall out of date with the stylesheet it documents.
@@ -25,9 +27,7 @@ export default function ThemesPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Styles</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Themes</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Three skins over one token set. Every component reads from semantic variables, so a theme is
-        a list of remapped tokens rather than a second stylesheet; re-pointing them re-skins every
-        screen at once.
+        There are three themes: Modern, Dark and Legacy. They use the same tokens with other values, so a component that uses tokens works in all three.
       </p>
 
       {/* ── Cards ── */}
@@ -58,7 +58,7 @@ export default function ThemesPage() {
       </div>
 
       {/* ── Remap table ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">What a theme remaps</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">What changes</h2>
       <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full min-w-[520px] border-collapse">
           <thead>
@@ -91,10 +91,9 @@ export default function ThemesPage() {
       </div>
 
       {/* ── Legacy alarm matrix ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">The legacy alarm matrix</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Alarm rows in the Legacy theme</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        The legacy skin&rsquo;s signature is the fully-coded alarm row. Hue encodes state (unacknowledged red, acknowledged purple, returned-to-normal blue), and lightness encodes
-        priority. Normal, shelved and out-of-service rows carry no fill at all.
+        The whole row is coloured, as in the old system. The colour shows the state: red is unacknowledged, purple is acknowledged and blue is returned to normal. A darker shade is a higher priority. Blocked and out of service rows have no colour.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200">
         {[
@@ -122,25 +121,16 @@ export default function ThemesPage() {
         <ul className="mt-3 space-y-2">
           {[
             <>
-              Never hard-code a colour, radius or shadow in a component. If it is not a token, it
-              will be wrong in at least one of the three skins.
+              Always use tokens for colours, corners and shadows. A typed-in value will be wrong in at least one theme.
             </>,
             <>
-              Every theme sets <code className="font-mono text-[12px]">color-scheme</code>, so
-              native controls (select popups, scrollbars, date pickers) follow the skin instead of
-              painting a light backdrop under light text.
+              Each theme sets <code className="font-mono text-[12px]">color-scheme</code>, so scrollbars and date pickers match it.
             </>,
             <>
-              The dark skin lifts the severity ramp so dots and chart fills stay legible, and flips
-              every <code className="font-mono text-[12px]">*-ink</code> value to dark, because all
-              six dark fills are lifted tints.
+              In the Legacy theme, a selected alarm row gets a line on the left. Its colour must stay, because it shows the state.
             </>,
             <>
-              In the legacy skin, selection and trend-arrival cannot repaint a coded alarm row
-              without destroying its meaning: they mark it with a left rail instead.
-            </>,
-            <>
-              All three skins are built for WCAG AA. On tinted rows use slate-600 or darker: slate-500 is too light there.
+              On coloured rows, use slate-600 or darker for text.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

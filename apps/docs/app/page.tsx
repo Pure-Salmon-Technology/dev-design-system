@@ -5,19 +5,19 @@ const sections = [
   {
     title: 'Get started',
     href: '/get-started/handoff',
-    desc: 'Implementing this in Ignition: the order of work, the six fixed rules, and what is up to you.',
+    desc: 'How to build this in Ignition: the order of work and the six fixed rules.',
     items: ['For developers', 'Design tokens'],
   },
   {
     title: 'Foundations',
     href: '/foundations/color',
-    desc: 'The slate ramp, status tints, the severity ramp, type, spacing and elevation.',
+    desc: 'Colours, text, spacing, alarm priorities, writing and the logo.',
     items: ['Color', 'Typography', 'Spacing', 'Elevation & radii', 'Severity & status'],
   },
   {
     title: 'Styles',
     href: '/styles/icons',
-    desc: 'Icons, motion, the three skins, and the density and text-size preferences.',
+    desc: 'Icons, motion, themes, density and the Ignition guide.',
     items: ['Icons', 'Motion', 'Themes', 'Density & text size'],
   },
   {
@@ -29,7 +29,7 @@ const sections = [
   {
     title: 'Patterns',
     href: '/patterns/dashboard-overview',
-    desc: 'How components compose into the screens operators actually use.',
+    desc: 'How components work together on the screens.',
     items: ['Dashboard overview', 'Alarm feed', 'Alarm register', 'SCADA loop', 'Responsive & reflow'],
   },
   {
@@ -43,15 +43,15 @@ const sections = [
 const principles = [
   {
     t: 'Colour means something is wrong',
-    d: 'Under ISA-101, saturated colour is reserved for abnormal conditions. Normal equipment is neutral gray; the chrome is slate; brand cyan means link, focus and selection, never status.',
+    d: 'Strong colour is only for alarms and other abnormal states. Normal equipment is dark or grey.',
   },
   {
     t: 'Never colour alone',
-    d: 'Every state is shown in three ways: a badge, a symbol or side bar, and words. It is clear without colour.',
+    d: 'Every state also has a word or a symbol, so it is clear without colour.',
   },
   {
-    t: 'Words are sans, data is mono',
-    d: 'Inter carries prose and labels; JetBrains Mono carries every reading, tag, duration and setpoint, always tabular so a live value never shifts its neighbours.',
+    t: 'Two fonts',
+    d: 'Inter for words. JetBrains Mono for readings, tags and times, so the digits stay in place when a value updates.',
   },
   ifMobile({
     t: 'Mobile is rebuilt, not reflowed',
@@ -65,15 +65,11 @@ const principles = [
 export default function Home() {
   return (
     <div className="max-w-[900px]">
-      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">
-        NJORD Design System
-      </p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">
-        An operations console, documented
+        NJORD Design System
       </h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
-        The design system behind the NJORD redesign: a fish-farming SCADA and alarm console built
-        to ISA-18.2 and ISA-101. Tokens, components, patterns and full-screen templates.
+        How NJORD looks and behaves, and how to build it in Ignition Perspective. NJORD is the control system for fish farms. It follows ISA-18.2 and ISA-101.
         <Mobile> Desktop and mobile are documented side by side.</Mobile>
       </p>
 
@@ -128,9 +124,7 @@ export default function Home() {
       </div>
 
       <div className="mt-8 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        Building this in Ignition Perspective? Everything you need is on this site: the complete
-        theme file, a style class for every component variant, and the view JSON to go with it, all
-        copyable from the page. Start at{' '}
+        Building this in Ignition Perspective? Start at{' '}
         <Link href="/get-started/handoff" className="font-semibold text-primary-text hover:underline">
           For developers
         </Link>

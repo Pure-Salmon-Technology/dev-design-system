@@ -2,14 +2,16 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Data table' }
+
 const th =
   'whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500'
 const td = 'border-b border-slate-100 px-3.5 py-3 text-sm text-slate-600'
 
 const rows = [
-  ['PT-1201', 'Pump sump', '2.41', 'bar', 'Normal'],
-  ['DO-0403', 'RAS 2 · TK-04', '6.20', 'mg/L', 'Low'],
-  ['FT-0220', 'Water treatment', '284.0', 'm³/h', 'Normal'],
+  ['DPT1-FIL0-PT1', 'Pump sump', '2.41', 'bar', 'Normal'],
+  ['DPT1-FTA4-OT1', 'DPT1 Fish Tank 4', '6.20', 'mg/L', 'Low'],
+  ['DPT2-UVA0-FT1', 'Water treatment', '284.0', 'm³/h', 'Normal'],
 ]
 
 const variants: Variant[] = [
@@ -149,7 +151,7 @@ const variants: Variant[] = [
               </thead>
               <tbody>
                 <tr>
-                  {['DO-0403', 'RAS 2 · TK-04', '6.20', 'mg/L', 'Low', '04.03.2026 09:12', 'K. Berg'].map((c, i) => (
+                  {['DPT1-FTA4-OT1', 'DPT1 Fish Tank 4', '6.20', 'mg/L', 'Low', '04.03.2026 09:12', 'K. Berg'].map((c, i) => (
                     <td key={i} className={`${td} whitespace-nowrap ${[0, 2, 3, 5].includes(i) ? 'font-mono text-[13px]' : ''} ${i === 2 ? 'text-right' : ''}`}>{c}</td>
                   ))}
                 </tr>

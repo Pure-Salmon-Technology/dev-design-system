@@ -322,7 +322,7 @@ export const ignitionSpecs: Record<string, Ignition> = {
 }`,
     },
     script: {
-      label: "Change script: gate the commit on the tag's engineering range",
+      label: "Change script: turn Save off when the value is outside the range",
       code: `lo = system.tag.readBlocking([tagPath + ".EngLow"])[0].value
 hi = system.tag.readBlocking([tagPath + ".EngHigh"])[0].value
 
@@ -334,16 +334,14 @@ self.getSibling("Reason").props.text = (
     },
     notes: [
       <>
-        Read the range from the tag&rsquo;s own EngLow / EngHigh rather than
-        hard-coding it in the view; the stepper then stays correct when the tag
-        is re-ranged.
+        Read the range from EngLow and EngHigh on the tag. Do not type it into the view.
       </>,
       <>
         Also bind <C>props.inputBounds.minimum</C> and <C>maximum</C> to the same
         range. The field then marks a value outside it.
       </>,
       <>
-        Disable the commit and explain why in words.
+        When Save is off, say why in words.
       </>,
     ],
   },
@@ -386,13 +384,10 @@ self.getSibling("Reason").props.text = (
     },
     notes: [
       <>
-        When the card holds a full-bleed child (a table, filter bar or bulk bar)
-        give the card no padding and let the child own the edges. Doing both
-        double-pads it.
+        When the card holds a table or a filter bar, give the card no padding.
       </>,
       <>
-        Do not hard-code the shadow. The legacy skin sets it to <C>none</C> and
-        leans on a heavier border instead.
+        Use the shadow token. The Legacy theme has no shadows.
       </>,
     ],
   },
@@ -401,7 +396,7 @@ self.getSibling("Reason").props.text = (
     maps: (
       <>
         <C>ia.container.flex</C> (column) holding three <C>ia.display.label</C>{' '}
-        components: eyebrow, metric, delta.
+        components: name, number and detail.
       </>
     ),
     styles: {
@@ -420,7 +415,7 @@ self.getSibling("Reason").props.text = (
 }`,
     },
     view: {
-      path: 'The row · reflows by column, never by squeeze',
+      path: 'The row · fewer cards per line on a narrow screen',
       json: `{
   "type": "ia.container.flex",
   "props": { "direction": "row", "wrap": "wrap", "style": { "gap": "var(--njord-sp-16)" } },
@@ -433,12 +428,10 @@ self.getSibling("Reason").props.text = (
     },
     notes: [
       <>
-        Set basis to 208px with grow and shrink on; that is what makes the row
-        drop from four columns to two instead of squeezing four cramped cards.
+        With a basis of 208px and wrap on, the cards move to a new line when there is no room.
       </>,
       <>
-        <C>tabular-nums</C> is not optional. A polling KPI with proportional digits
-        visibly jitters.
+        Keep <C>tabular-nums</C>, so the digits do not move when the value updates.
       </>,
     ],
   },
@@ -446,8 +439,7 @@ self.getSibling("Reason").props.text = (
   'empty-state': {
     maps: (
       <>
-        <C>ia.container.flex</C> bound to the row count, sharing the container
-        with the list it replaces.
+        <C>ia.container.flex</C> in the same place as the list, shown when the list has no rows.
       </>
     ),
     styles: {
@@ -458,15 +450,14 @@ self.getSibling("Reason").props.text = (
       "padding": "var(--njord-sp-32) var(--njord-sp-20)",
       "textAlign": "center",
       "fontSize": "var(--njord-text-body)",
-      "color": "var(--njord-slate-400)"
+      "color": "var(--njord-slate-600)"
     }
   }
 }`,
     },
     script: {
-      label: 'Expression binding → props.text · say WHICH kind of empty',
-      code: `// "no results" and "nothing is wrong" are opposite meanings
-// and must never share wording.
+      label: 'Expression binding → props.text · say why it is empty',
+      code: `// No match for the filter and no alarms at all are different messages.
 if({../rowCount} > 0, "",
   if({../filterCount} > 0,
      "No alarms match these filters.",
@@ -474,11 +465,10 @@ if({../rowCount} > 0, "",
     },
     notes: [
       <>
-        Never render a blank area. An empty table keeps its header; a blank region
-        is indistinguishable from a failed query.
+        Never leave the area blank. It looks like an error. An empty table keeps its header.
       </>,
       <>
-        All-clear uses the success well, nothing-yet uses the neutral slate well.
+        Use a green icon when all is well, and a grey icon when there is nothing yet.
       </>,
     ],
   },
@@ -488,7 +478,7 @@ if({../rowCount} > 0, "",
     maps: (
       <>
         <C>ia.display.label</C> with a <C>njord/badge/*</C> class, bound through
-        the shared severity expression.
+        the shared priority expression.
       </>
     ),
     styles: {
@@ -522,13 +512,11 @@ if({../rowCount} > 0, "",
     },
     notes: [
       <>
-        Only critical takes a solid fill, and it uses{' '}
-        <C>--njord-critical-solid</C>; the bare mark is 3.73:1 on white and
-        cannot hold white text.
+        Only critical is solid. Use <C>--njord-critical-solid</C>, because white text is hard to read on{' '}
+        <C>--njord-critical</C>.
       </>,
       <>
-        Medium uses its own royal blue. Never point it at <C>--njord-primary</C>:
-        under ISA-101 alarm colour is reserved for alarm state.
+        Medium uses its own royal blue. Do not use <C>--njord-primary</C> for it.
       </>,
     ],
   },
@@ -536,8 +524,8 @@ if({../rowCount} > 0, "",
   'status-dot': {
     maps: (
       <>
-        A zero-text <C>ia.display.label</C> sized to 9px, or{' '}
-        <C>ia.shapes.ellipse</C> inside a mimic.
+        An empty <C>ia.display.label</C>, 9px wide and high, or{' '}
+        <C>ia.shapes.ellipse</C> on a process screen.
       </>
     ),
     styles: {
@@ -567,12 +555,10 @@ if({../rowCount} > 0, "",
     },
     notes: [
       <>
-        The 1px ring is not decoration. Without it a bright dot dissolves into a
-        status tint of the same hue.
+        Keep the 1px ring. Without it the dot is hard to see on a coloured row.
       </>,
       <>
-        Never ship a dot without an adjacent label. In the dark skin the ring flips
-        to white at 20%.
+        Always put a word beside the dot. In the Dark theme the ring is white at 20%.
       </>,
     ],
   },
@@ -601,17 +587,16 @@ if({../rowCount} > 0, "",
     },
     notes: [
       <>
-        Bind the text to the tag&rsquo;s display path, not a hand-typed string, so
-        a re-pathed tag cannot leave a stale label behind.
+        Bind the text to the display path of the tag. Do not type it.
       </>,
-      <>Everything mono is tabular. A column of durations must align on the digit.</>,
+      <>Set <C>tabular-nums</C>, so the digits line up in a column.</>,
     ],
   },
 
   'state-tag': {
     maps: (
       <>
-        <C>ia.container.flex</C> (row) holding a glyph and a text{' '}
+        <C>ia.container.flex</C> (row) with a letter and a text{' '}
         <C>ia.display.label</C>, classed by <C>njord/state/*</C>.
       </>
     ),
@@ -643,8 +628,8 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
     },
     notes: [
       <>
-        Blocked and out of service are separate from this state. Show their tag beside it. In Ignition, a blocked alarm
-        is a shelved or disabled alarm.
+        Blocked and out of service are separate from this state. Show their tag beside it. In Ignition, blocked is a shelved alarm and
+        out of service is a disabled alarm.
       </>,
       <>
         Always keep the letter, for people who cannot tell the colours apart.
@@ -716,12 +701,10 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
         in the row, use the flex-repeater version.
       </>,
       <>
-        The tint is 6–7%, not a fill. Full saturated rows belong to the legacy
-        skin, where hue codes state and lightness codes priority.
+        Colour only unacknowledged critical and high rows, and only 6–7%. The Legacy theme colours the whole row.
       </>,
       <>
-        Acknowledging must not drop the row. Filter on state, not on{' '}
-        <C>acked</C>, or the alarm vanishes while still active.
+        An acknowledged alarm stays in the list while it is active.
       </>,
     ],
   },
@@ -729,8 +712,8 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
   'alarm-ribbon': {
     maps: (
       <>
-        <C>ia.container.flex</C> docked above the page content, bound to the
-        highest-priority unacknowledged alarm.
+        <C>ia.container.flex</C> docked above the page. It shows the most important
+        unacknowledged alarm.
       </>
     ),
     styles: {
@@ -750,8 +733,8 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
 }`,
     },
     script: {
-      label: 'Property binding → the one alarm to annunciate',
-      code: `# The ribbon shows ONE alarm plus a count: priority first, then newest.
+      label: 'Property binding → the alarm to show',
+      code: `# The banner shows ONE alarm and a count: priority first, then newest.
 order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Diagnostic": 4}
 
 # queryStatus leaves out shelved alarms unless you ask for them.
@@ -774,14 +757,12 @@ return {
     },
     notes: [
       <>
-        The ribbon is never hidden. When nothing is unacknowledged it collapses to
-        a 30px all-clear line; binding <C>meta.visible</C>{' '}to false makes
-        &ldquo;no alarms&rdquo; look identical to a broken binding.
+        Never hide the banner. With nothing to acknowledge, it says &ldquo;No active alarms&rdquo; or &ldquo;All active
+        alarms acknowledged&rdquo;. If it were hidden, nobody could tell that from an error.
       </>,
       <>
-        Blocked (shelved) alarms stay out of the ribbon but still show under Deactivated. An alarm
-        that is disabled for service never becomes active, so it is not in the query
-        either.
+        Blocked (shelved) and out of service (disabled) alarms are not in the banner. The query already leaves them
+        out.
       </>,
     ],
   },
@@ -928,7 +909,7 @@ system.perspective.sendMessage("njord.toast",
     maps: (
       <>
         <C>ia.container.flex</C> (column) of <C>ia.input.button</C> components;
-        not <C>ia.navigation.menutree</C>, which cannot carry the alarm badge.
+        not <C>ia.navigation.menutree</C>, which cannot show the alarm count.
       </>
     ),
     styles: {
@@ -967,14 +948,10 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
     },
     notes: [
       <>
-        The rail is dark chrome in every theme, so its muted tone is{' '}
-        <C>--njord-slate-350</C>: the slate-400 used on white pages only reaches
-        3.5:1 here.
+        Use <C>--njord-slate-350</C> for the labels. Slate-400 is hard to read on the dark background.
       </>,
       <>
-        Collapsed, the rail is 72px and the numeric badge becomes an 8px dot. The
-        account flyout must open to the right of the rail at its own width, not
-        inside it.
+        When collapsed, it is 72px wide and the count becomes an 8px dot. The account menu opens to the right of it.
       </>,
     ],
   },
@@ -1030,21 +1007,19 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
   'page-header': {
     maps: (
       <>
-        <C>ia.container.flex</C> (column): a summary row above an{' '}
-        <C>ia.container.tab</C>.
+        <C>ia.container.flex</C> (row) with an <C>ia.container.tab</C>{' '}
+        on the left and the page buttons on the right.
       </>
     ),
     styles: {
-      path: 'style-classes/njord/pagehead/summary/style.json',
+      path: 'style-classes/njord/pagehead/style.json',
       json: `{
   "base": {
     "style": {
-      "fontSize": "var(--njord-text-body)",
-      "lineHeight": "20px",
-      "color": "var(--njord-slate-600)",
-      "textWrap": "pretty",
-      "minHeight": "24px",
-      "display": "flex", "alignItems": "center"
+      "borderBottomStyle": "solid", "borderBottomWidth": "1px",
+      "borderBottomColor": "var(--njord-slate-200)",
+      "columnGap": "var(--njord-sp-16)",
+      "rowGap": "var(--njord-sp-8)"
     }
   }
 }`,
@@ -1054,9 +1029,8 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
       json: `{
   "props": { "direction": "row", "wrap": "wrap", "justify": "space-between" },
   "children": [
-    { "meta": { "name": "Summary" },
-      "position": { "grow": 1, "shrink": 1, "basis": "300px" },
-      "props": { "style": { "minWidth": "260px" } } },
+    { "meta": { "name": "Tabs" },
+      "position": { "grow": 1, "shrink": 1, "basis": "300px" } },
     { "meta": { "name": "Actions" },
       "position": { "grow": 0, "shrink": 0, "basis": "auto" } }
   ]
@@ -1064,7 +1038,7 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
     },
     notes: [
       <>
-        Give the summary a <C>basis</C> and a <C>minWidth</C>, or the text gets one word per line on a narrow screen.
+        Give the tabs a <C>basis</C>. Without it, the buttons do not move to their own line on a narrow screen.
       </>,
       <>
         Do not add a title here. It is in the top bar.
@@ -1075,8 +1049,7 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
   'quick-links': {
     maps: (
       <>
-        <C>ia.display.flex-repeater</C> of an embedded row view, or an{' '}
-        <C>ia.container.flex</C> grid of tiles.
+        <C>ia.display.flex-repeater</C> with one embedded view for each link.
       </>
     ),
     styles: {
@@ -1100,12 +1073,10 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
     },
     notes: [
       <>
-        Put the click handler on the outer flex, not the label; the whole row is
-        the target and the chevron is only a hint.
+        Put the click on the outer container, so the whole row works.
       </>,
       <>
-        The subtitle is required. Without it this is a plain nav item and the
-        operator has to guess what is on the other side.
+        Always fill in the line under the name.
       </>,
     ],
   },
@@ -1252,8 +1223,7 @@ system.perspective.openPopup("search", "Njord/Search",
     },
     notes: [
       <>
-        Set <C>flexShrink: 0</C> on the chip and wrap on the strip. A chip that
-        shrinks clips its own nowrap label.
+        Set <C>flexShrink: 0</C> on the chip and let the row wrap. Otherwise the text is cut off.
       </>,
       <>
         Keep the picked priorities as a list in a view custom property. An empty list means all priorities.
@@ -1339,7 +1309,7 @@ def writeChanges(changes, comment, user):
         Show a changed value in <C>--njord-primary-text</C> until it is sent.
       </>,
       <>
-        Never write directly from the row. &ldquo;Apply…&rdquo; opens Confirm changes, and only that dialog writes.
+        Do not write directly from the row. &ldquo;Apply…&rdquo; opens Confirm changes, and only that dialog writes.
       </>,
     ],
   },
@@ -1348,7 +1318,7 @@ def writeChanges(changes, comment, user):
     maps: (
       <>
         <C>ia.display.table</C>. Do not rebuild it from flex containers: the
-        built-in table brings sorting, virtualisation and column resizing.
+        built-in table already has sorting and column resizing.
       </>
     ),
     styles: {
@@ -1443,17 +1413,15 @@ def writeChanges(changes, comment, user):
     },
     notes: [
       <>
-        Always show the range against the total. A page number with no total tells
-        the operator nothing about how much is left. The table has no setting for
-        this, so add a label such as &ldquo;51–100 of 584&rdquo; beside it.
+        Show the rows and the total, such as &ldquo;51–100 of 584&rdquo;. The table has no setting for this, so add a
+        label beside it.
       </>,
       <>
         The table has no &ldquo;Fit to screen&rdquo;. Work out the number of rows from the height of the view, and bind{' '}
         <C>activeOption</C> to it.
       </>,
       <>
-        The rows-per-page control is a native select, so the theme must set{' '}
-        <C>color-scheme</C> or the dark skin paints a light popup under light text.
+        Keep <C>color-scheme</C> in the theme. Without it, the rows-per-page menu cannot be read in the Dark theme.
       </>,
     ],
   },
@@ -1491,7 +1459,7 @@ def writeChanges(changes, comment, user):
   'trend-chart': {
     maps: (
       <>
-        <C>ia.chart.powerchart</C> for the operator-facing trend, or{' '}
+        <C>ia.chart.powerchart</C> for the trend page, or{' '}
         <C>ia.chart.xy</C> for a fixed chart in a dialog.
       </>
     ),
@@ -1507,7 +1475,7 @@ def writeChanges(changes, comment, user):
       { "name": "DO", "render": "line", "xAxis": "time", "yAxis": "mg",
         "data": { "source": "trend", "x": "t", "y": "value" },
         "line": { "appearance": {
-          "stroke": { "color": "var(--njord-primary)", "width": 2 } } } },
+          "stroke": { "color": "var(--njord-chart-1)", "width": 2 } } } },
       { "name": "Low limit", "render": "line", "xAxis": "time", "yAxis": "mg",
         "data": { "source": "trend", "x": "t", "y": "lowLimit" },
         "line": { "appearance": {
@@ -1531,13 +1499,11 @@ def writeChanges(changes, comment, user):
         a visible label under the chart.
       </>,
       <>
-        Thresholds are dashed and use the status ramp; the series itself is brand
-        cyan or a pen colour. A series painted in a severity colour reads as
-        permanently alarming.
+        Alarm limits are dashed and use the alarm colours. The lines use the chart colours, <C>--njord-chart-1</C> to{' '}
+        <C>--njord-chart-8</C>, so they do not look like alarms.
       </>,
       <>
-        Charts scale with their pane. Never set a minimum width; it breaks every
-        two-pane workspace.
+        Do not set a minimum width. The chart must fit beside a list.
       </>,
     ],
   },
@@ -1547,7 +1513,7 @@ def writeChanges(changes, comment, user):
       <>
         The process templates in your base project, or{' '}
         <C>ia.shapes.svg</C> with the downloaded symbols. Place them in{' '}
-        <C>ia.container.coord</C>: the one place absolute geometry is correct.
+        <C>ia.container.coord</C>: the only place for fixed positions.
         Perspective&rsquo;s own{' '}<C>ia.symbol.pump</C>, <C>valve</C>, <C>motor</C> and{' '}
         <C>vessel</C> do not match these symbols.
       </>
@@ -1665,7 +1631,7 @@ else:
     maps: (
       <>
         <C>system.perspective.openPopup</C> positioned to the right edge, or a
-        docked <C>ia.container.flex</C> for a persistent detail pane.
+        docked <C>ia.container.flex</C> for details that stay open.
       </>
     ),
     styles: {
@@ -1794,7 +1760,7 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
 )`,
     },
     notes: [
-      <>Name the object and the count. &ldquo;Saved&rdquo; is useless after a bulk action.</>,
+      <>Say what changed and how many, not only &ldquo;Saved&rdquo;.</>,
       <>
         Offer Undo when the action has a reverse in Ignition: shelve and unshelve, enable and
         disable. Shelving needs the alarm paths, not the event ids.
@@ -1803,8 +1769,7 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
         Ignition cannot undo an acknowledge. Do not offer Undo for it.
       </>,
       <>
-        Connection loss is not a toast. It is a persistent banner with a
-        queued-write count, because it does not resolve on its own.
+        Lost connection is not a toast. Show a message that stays until the connection is back.
       </>,
     ],
   },

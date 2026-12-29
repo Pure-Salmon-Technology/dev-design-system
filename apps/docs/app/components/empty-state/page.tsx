@@ -1,87 +1,53 @@
+import Link from 'next/link'
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { btn } from '../../../components/demo'
+import NjIcon from '../../../components/NjIcon'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+
+export const metadata = { title: 'Empty state component' }
+
+const head = (
+  <div className="grid grid-cols-4 border-b border-slate-200 bg-slate-50 px-3.5 py-[11px] text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500">
+    {['Tag', 'Area', 'Value', 'State'].map((h) => <span key={h}>{h}</span>)}
+  </div>
+)
 
 const variants: Variant[] = [
   {
-    name: 'Empty table',
+    name: 'In a table',
     platform: 'Desktop',
-    description:
-      'The header stays; the body carries a single 13px slate-400 line at 34px vertical padding. It names the reason (filters, not data).',
+    description: 'The table header stays. One line says why the table is empty.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr>
-              {['Tag', 'Location', 'Value', 'State'].map((h, i, a) => (
-                <th
-                  key={h}
-                  className={`whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3.5 py-[11px] text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500 ${
-                    i === 0 ? 'rounded-tl-xl' : ''
-                  } ${i === a.length - 1 ? 'rounded-tr-xl' : ''}`}
-                >
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-        </table>
-        <p className="px-5 py-[34px] text-center text-[13px] text-slate-400">
-          No alarms match these filters.
+        {head}
+        <p className="flex items-center justify-center gap-2.5 px-5 py-8 text-sm text-slate-600">
+          <NjIcon name="check-circle-2" size={16} color="var(--color-success-text)" /> No active alarms
         </p>
       </div>
     ),
-    code: `<p className="px-5 py-[34px] text-center text-[13px] text-slate-400">
-  No alarms match these filters.
-</p>
-
-{/* the table header stays — a bare blank area reads as a failed load */}`,
+    code: `<p className="flex items-center justify-center gap-2.5 px-5 py-8 text-sm text-slate-600">
+  <CheckCircleIcon size={16} /> No active alarms
+</p>`,
   },
   {
-    name: 'Empty with a way out',
+    name: 'With an action',
     platform: 'Desktop',
     description:
-      'When the emptiness is caused by something the operator set, offer the reversal directly.',
+      'When a filter or search is the reason, say so and add a button that clears it.',
     preview: (
-      <div className="w-[560px] overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3 border-b border-slate-200 px-5 py-4">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {['Critical', 'Stale'].map((l) => (
-              <span
-                key={l}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 py-1 pl-[11px] pr-1.5 text-xs font-semibold text-ink"
-              >
-                {l}
-                <button aria-label={`Remove ${l}`} className="inline-flex text-slate-400 hover:text-slate-600">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-                </button>
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-col items-center gap-2.5 px-5 py-10 text-center">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-400">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 5h18l-7 8v6l-4 2v-8Z" />
-            </svg>
-          </span>
-          <p className="text-sm font-semibold text-slate-600">No alarms match these filters</p>
-          <p className="max-w-[320px] text-[13px] leading-relaxed text-slate-500">
-            Two filters are narrowing this list. There are 21 alarms in RAS 2 in total.
-          </p>
-          <button className={`mt-1 ${btn.secondary}`}>
-            Clear all filters
-          </button>
-        </div>
+      <div className="flex w-[560px] flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white px-6 py-12 text-center">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+          <NjIcon name="filter-x" size={24} />
+        </span>
+        <p className="text-sm font-semibold text-ink">No alarms match these filters</p>
+        <button className={btn.secondary}>Clear filters</button>
       </div>
     ),
-    code: `<div className="flex flex-col items-center gap-2.5 px-5 py-10 text-center">
-  <IconWell />
-  <p className="text-sm font-semibold text-slate-600">No alarms match these filters</p>
-  <p className="max-w-[320px] text-[13px] leading-relaxed text-slate-500">
-    Two filters are narrowing this list. There are 21 alarms in RAS 2 in total.
-  </p>
-  <button className="mt-1 …">Clear all filters</button>
+    code: `<div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
+  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100
+    text-slate-500"><FilterXIcon size={24} /></span>
+  <p className="text-sm font-semibold text-ink">No alarms match these filters</p>
+  <button>Clear filters</button>
 </div>`,
   },
   {
@@ -98,7 +64,7 @@ const variants: Variant[] = [
             </svg>
           </span>
           <p className="text-[15px] font-bold text-slate-600">No active alarms</p>
-          <p className="mt-[5px] text-[12px]">Everything in RAS 2 is within band.</p>
+          <p className="mt-[5px] text-[12px]">Everything in DPT1 is within band.</p>
         </div>
       </PhoneFrame>
     ),
@@ -106,7 +72,7 @@ const variants: Variant[] = [
   <span className="mb-3.5 inline-flex h-[60px] w-[60px] items-center justify-center
     rounded-[18px] bg-success-bg text-success-text"><CheckIcon /></span>
   <p className="text-[15px] font-bold text-slate-600">No active alarms</p>
-  <p className="mt-[5px] text-[12px]">Everything in RAS 2 is within band.</p>
+  <p className="mt-[5px] text-[12px]">Everything in DPT1 is within band.</p>
 </div>`,
   },
   {
@@ -144,31 +110,27 @@ export default function EmptyStatePage() {
   return (
     <ComponentDoc
       title="Empty state"
-      intro={
-        <>
-          What a list shows when it has nothing to show. Every empty state answers two questions:
-          why is it empty, and what can I do about it. In an alarm console the difference between
-          &ldquo;nothing is wrong&rdquo; and &ldquo;nothing loaded&rdquo; is a safety issue.
-        </>
-      }
+      intro="What a list, table or card shows when it has nothing in it: what is missing, and what to do next."
       variants={variants}
       ignition={ignitionSpecs['empty-state']}
       notes={{
         heading: 'Rules',
         items: [
+          <>Never leave the area blank. It looks as if the data did not load.</>,
           <>
-            Never render a blank area. An empty table keeps its header; an empty screen keeps its
-            chrome. A blank area looks like a failed load.
+            &ldquo;No active alarms&rdquo; means nothing is wrong. &ldquo;No alarms match these filters&rdquo; means
+            something is hidden. Never use the same text for both.
           </>,
           <>
-            State the <em>cause</em>. &ldquo;No alarms match these filters&rdquo; and &ldquo;No
-            active alarms&rdquo; mean opposite things and must never share wording.
+            Only the icon has a colour: green when nothing is wrong, blue when nothing has been added yet, grey for a
+            filter or search, and amber when access is missing or data did not load.
           </>,
           <>
-            All-clear uses the success well; nothing-yet uses the neutral slate well.
-          </>,
-          <>
-            If the operator caused the emptiness, offer the reversal in the empty state itself.
+            Sizes, more examples and loading states are on{' '}
+            <Link href="/patterns/empty-state" className="font-semibold text-primary-text hover:underline">
+              Empty &amp; loading states
+            </Link>
+            .
           </>,
         ],
       }}

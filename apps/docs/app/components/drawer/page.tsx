@@ -2,6 +2,8 @@ import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
 import { Svg, Tabs, btn, icons } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Drawer' }
+
 const variants: Variant[] = [
   {
     name: 'Alarm detail drawer',
@@ -12,11 +14,11 @@ const variants: Variant[] = [
       <div className="relative w-[700px] overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
         <div className="flex h-11 items-center gap-3 border-b border-l-4 border-slate-200 border-l-critical bg-critical-bg pr-3 pl-4 text-[13px] font-semibold text-ink">
           Oxygen generator fault
-          <span className="font-mono text-xs font-normal text-slate-500">OX-0101</span>
+          <span className="font-mono text-xs font-normal text-slate-600">DPT2-DOX2-PT1</span>
           <button className="ml-auto rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-ink">Acknowledge</button>
         </div>
         <div className="min-h-[600px] p-5">
-          {['DO-0403 · Dissolved oxygen low-low', 'PU-11A · Vibration high', 'FT-0220 · Flow deviation'].map((t) => (
+          {['DPT1-FTA4-OT1 · Dissolved oxygen low-low', 'DPT1-SMP0-PU1 · Vibration high', 'DPT2-UVA0-FT1 · Flow deviation'].map((t) => (
             <div key={t} className="mb-2 rounded-md border border-slate-200 bg-white px-3.5 py-3 text-[13px] text-slate-600">
               {t}
             </div>
@@ -39,7 +41,7 @@ const variants: Variant[] = [
                 </span>
               </div>
               <p className="text-[17px] font-bold leading-snug text-ink">Dissolved oxygen low-low</p>
-              <p className="mt-1.5 text-[13px] text-slate-500">RAS 2 · Tank 4 · DO-0403</p>
+              <p className="mt-1.5 text-[13px] text-slate-500">DPT1 · Tank 4 · DPT1-FTA4-OT1</p>
             </div>
             <button aria-label="Close" className="rounded-md p-0.5 text-slate-500 hover:bg-slate-100 hover:text-ink">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
@@ -138,7 +140,7 @@ const variants: Variant[] = [
     name: 'Rationale block',
     platform: 'Desktop',
     description:
-      'The rationalization record inside the drawer: a slate-50 well with a 3px warning rail, split into cause, consequence and operator action. A review-due date sits in the section header.',
+      'The cause, the consequence and what to do, from Rationalization. The header shows when it must be reviewed.',
     preview: (
       <div className="w-[420px]">
         <p className="mb-3 flex items-center gap-[7px] text-[10px] font-bold uppercase tracking-[0.6px] text-slate-400">

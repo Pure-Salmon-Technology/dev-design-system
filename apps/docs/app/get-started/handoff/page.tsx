@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { ifMobile, inScope } from '../../../components/scope'
 
+export const metadata = { title: 'For developers' }
+
 function C({ children }: { children: ReactNode }) {
   return (
     <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[12px] text-ink">
@@ -62,9 +64,9 @@ const componentCount = Object.keys(ignitionSpecs).filter((slug) => inScope(`/com
 
 const scope = [
   { n: 7, label: 'Foundations', href: '/foundations/color', what: 'colour, type, spacing, elevation, severity, writing, brand' },
-  { n: 5, label: 'Styles', href: '/styles/icons', what: 'icons, motion, the three skins, density, this Ignition guide' },
-  { n: componentCount, label: 'Components', href: '/components', what: 'each with its variants and its Perspective spec' },
-  { n: 9, label: 'Patterns', href: '/patterns/dashboard-overview', what: 'how components compose into real screens' },
+  { n: 5, label: 'Styles', href: '/styles/icons', what: 'icons, motion, themes, density, the Ignition guide' },
+  { n: componentCount, label: 'Components', href: '/components', what: 'each with its variants and Ignition notes' },
+  { n: 9, label: 'Patterns', href: '/patterns/dashboard-overview', what: 'how components work together on a screen' },
   { n: ifMobile(4, 3), label: 'Templates', href: '/templates/dashboard', what: `complete screens · dashboard, alarms, SCADA${ifMobile(', mobile', '')}` },
 ]
 
@@ -78,82 +80,67 @@ export default function Handoff() {
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
         This site is the specification for the NJORD redesign in Ignition Perspective: tokens,
         components, patterns and screens, with Perspective JSON to copy. The JSON is checked
-        against Ignition 8.3.4 but not yet tried on a gateway, so test each piece first. The newest
-        design decisions are still being added.
+        against Ignition 8.3.4 but not yet tried on a gateway, so test each piece first.
       </p>
 
       {/* ── Migrating an existing project ── */}
       <h2 className="mt-9 text-base font-bold text-ink">
-        You are starting from an existing project
+        Starting from an existing project
       </h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
-        This is a retheme and a replacement, not a greenfield build. There is already a working
-        Perspective project with live tag bindings, alarm journal queries and named queries behind
-        it. None of that changes: <strong className="font-semibold text-ink">this system
-        specifies presentation only</strong>. Keep every binding you have.
+        This system only describes how things look and behave. Keep your tag bindings, alarm queries and named queries.
       </p>
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <Step n={1} title="Add the theme alongside the one you use now">
-          A Perspective theme is a folder, not a file, and a project can carry several. Install{' '}
-          <C>njord</C> next to your current theme and switch a single test view to it. Nothing else
-          in the project is affected until you point a view at it, so this step is reversible.
+          A Perspective theme is a folder, and a gateway can have several. Install{' '}
+          <C>njord</C> next to your current theme and switch a single test view to it. Nothing else changes until you choose the new theme.
         </Step>
-        <Step n={2} title="Reskin before you restructure">
+        <Step n={2} title="Replace the colours, fonts and corners">
           Replace hardcoded colours, fonts and radii in your existing views with{' '}
-          <C>var(--njord-…)</C> references first, leaving the layout alone. Bindings are not affected, and missing tokens show up early.
+          <C>var(--njord-…)</C> references. Do not change the layout yet.
         </Step>
-        <Step n={3} title="Then replace components, leaf-first">
-          Swap the small pieces before their containers: badge, tag, status dot, state tag, then
-          rows, then cards, then whole views. A container rebuilt around old leaves has to be
-          rebuilt again. Each component page carries the style-class JSON to paste.
+        <Step n={3} title="Replace the components, small ones first">
+          Start with badge, tag, status dot and state tag. Then rows, cards and whole views. Each component page has JSON to copy.
         </Step>
-        <Step n={4} title="Restructure the screens last">
-          Only once the components are right do the templates matter. The ones under{' '}
+        <Step n={4} title="Change the screens last">
+          The{' '}
           <Link href="/templates/dashboard" className="font-semibold text-ink hover:underline">
-            Templates
+            templates
           </Link>{' '}
-          give regions, sizing, breakpoints and a component inventory per screen.
+          show the layout, sizes and components of each screen.
         </Step>
       </div>
       <div className="mt-4 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        <strong className="text-ink">Where the old project and this system disagree, this system
-        wins</strong>. The exceptions are the six{' '}
+        If the old project and this system differ, follow this system. The six{' '}
         <a href="#non-negotiables" className="font-semibold text-ink hover:underline">
           fixed rules
         </a>{' '}
-        below, which always apply.
+        below always apply.
       </div>
 
       {/* ── Start here ── */}
       <h2 className="mt-9 text-base font-bold text-ink">
-        The order of work, once the theme is in
+        Order of work
       </h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
-        Build it in this order and nothing later is ever blocked by something earlier.
+        Each step builds on the one before.
       </p>
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <Step n={1} title="Install the theme and the fonts" href="/styles/ignition">
-          One CSS file carries every token. It installs as a theme folder under{' '}
-          <C>data/config/resources/core/…/themes/</C> and must extend the base light theme. Then
-          make Inter and JetBrains Mono resolvable. Until this is done nothing else will look right,
-          because every style class below refers to it, and the failure modes here are all silent.
+          One CSS file has all the tokens. It installs as a theme folder under{' '}
+          <C>data/config/resources/core/…/themes/</C> and must extend the base light theme. Then add the fonts Inter and JetBrains Mono. If something is missing here, there is no error; things only look wrong.
         </Step>
-        <Step n={2} title="Build the style-class library" href="/styles/ignition">
-          One class per component variant, values as <C>var(--njord-…)</C>{' '}references only. The
-          complete index is at the foot of the Ignition page; the JSON for each class is on that
-          component&rsquo;s own page.
+        <Step n={2} title="Make the style classes" href="/styles/ignition">
+          One class for each variant of a component, with <C>var(--njord-…)</C> values only. The full list is at the end of the Ignition page. The JSON is on each component page.
         </Step>
         <Step n={3} title="Build the components" href="/components">
-          {componentCount} of them. Each page shows the live variants, the geometry, the states, and a Perspective block naming the component it maps
-          to plus its view JSON and gotchas.
+          {componentCount} of them. Each page shows the variants, the rules, and which Perspective component to use.
         </Step>
-        <Step n={4} title="Learn the patterns" href="/patterns/dashboard-overview">
-          How the pieces compose: alarm feed, alarm register, SCADA loop, search and filter,
-          navigation, reflow. These carry the behavioural rules that follow ISA-18.2, not just the visual ones.
+        <Step n={4} title="Read the patterns" href="/patterns/dashboard-overview">
+          How the components work together: alarm lists, process screens, search, navigation and narrow screens.
         </Step>
-        <Step n={5} title="Assemble the screens" href="/templates/dashboard">
-          {ifMobile('Four', 'Three')} full-screen templates. Each carries a layout spec (regions, sizing, breakpoints and
-          the component inventory) alongside the rendered reference.
+        <Step n={5} title="Build the screens" href="/templates/dashboard">
+          {ifMobile('Four', 'Three')} complete screens, each with its layout, sizes and components.
         </Step>
       </div>
 
@@ -162,39 +149,32 @@ export default function Handoff() {
         Six fixed rules
       </h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
-        These six are required by the way NJORD follows ISA-101 and ISA-18.2. Do not change them.
+        NJORD follows ISA-101 and ISA-18.2. Do not change these.
       </p>
       <div className="mt-4 rounded-xl border border-critical-mid bg-critical-bg p-5">
         <Bullets
           items={[
             <>
-              <strong className="font-semibold text-ink">No colour literals anywhere.</strong> Not in
-              a style class, not inline on a component. Every value is a{' '}
-              <C>var(--njord-…)</C> reference. Inline colour cannot be re-skinned, and both the dark
-              and legacy skins work purely by re-pointing tokens.
+              <strong className="font-semibold text-ink">Never type in a colour.</strong> Always use{' '}
+              <C>var(--njord-…)</C>, or the other themes will not work.
             </>,
             <>
-              <strong className="font-semibold text-ink">Colour is reserved for abnormal.</strong>{' '}
-              Normal equipment is neutral gray. If a normal screen is colourful, alarms do not stand out.
+              <strong className="font-semibold text-ink">Strong colour is only for something abnormal.</strong>{' '}
+              Normal equipment is grey or dark, so alarms stand out.
             </>,
             <>
-              <strong className="font-semibold text-ink">Never one channel.</strong> Every state is
-              carried three ways at once: fill, glyph or rail, and words. Colour alone fails
-              colour-blind operators, monochrome print and a sun-washed screen.
+              <strong className="font-semibold text-ink">Never use colour alone.</strong> Add a word or a symbol to every state.
             </>,
             <>
               <strong className="font-semibold text-ink">Alarm order: unacknowledged first, then priority, then newest first.</strong>{' '}
               Every alarm list and the banner use this order.
             </>,
             <>
-              <strong className="font-semibold text-ink">Every number is mono and tabular.</strong>{' '}
-              Set <C>fontVariantNumeric: tabular-nums</C> on all readouts, or a polling value shifts
-              its neighbours on each update.
+              <strong className="font-semibold text-ink">Readings use the mono font.</strong>{' '}
+              Set <C>fontVariantNumeric: tabular-nums</C>, so they do not move when they update.
             </>,
             <>
-              <strong className="font-semibold text-ink">MEDIUM is not brand cyan.</strong> Medium
-              priority has its own royal blue. Brand cyan means link, focus and selection; it never
-              carries status.
+              <strong className="font-semibold text-ink">Medium is royal blue, not cyan.</strong> The brand cyan is for links and selection, never for a status.
             </>,
           ]}
         />
@@ -203,50 +183,45 @@ export default function Handoff() {
       {/* ── Boundaries ── */}
       <h2 className="mt-9 text-base font-bold text-ink">What is and is not specified</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
-        This system is the front end and nothing else. Everything in the right-hand column already
-        exists in your base project and is not being asked to change; you are reskinning and
-        rebuilding what sits on top of it.
+        This system covers what people see and use. The rest stays as it is in your project.
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <p className="text-sm font-semibold text-ink">Specified here: follow it</p>
+          <p className="text-sm font-semibold text-ink">Described here</p>
           <Bullets
             items={[
-              'Every colour, type role, radius, spacing step and shadow.',
-              'Component geometry, states, and which Perspective component each maps to.',
-              'Screen layout, regions, breakpoints and reflow behaviour.',
-              'Interaction rules: sort order, acknowledge flows, empty and loading states.',
-              'Label and message wording, including tone and capitalisation.',
+              'Colours, text styles, corners, spacing and shadows.',
+              'Size and states of each component, and which Perspective component to use.',
+              'Screen layout, also on narrow screens.',
+              'Behaviour: sort order, acknowledging, empty and loading states.',
+              'How to write labels and messages.',
             ]}
           />
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-5">
           <p className="text-sm font-semibold text-ink">
-            Already yours; this system does not touch it
+            Not part of this system
           </p>
           <Bullets
             items={[
               'Tag paths, UDT structure and the alarm data model.',
               'Gateway architecture, redundancy and project organisation.',
-              'Security levels, roles and which actions they gate.',
+              'Security levels, roles and permissions.',
               'Historian configuration and query performance.',
               'Named queries, scripts and every binding behind a view.',
             ]}
           />
           <p className="mt-3 border-t border-slate-100 pt-3 text-[12px] leading-relaxed text-slate-500">
-            One genuine choice remains yours: whether a given view is an embedded view, a flex
-            repeater or a table. Pick per screen: this system specifies what it must look like and
-            how it must behave, never which Perspective container gets you there.
+            You choose how to build a view: as an embedded view, a flex repeater or a table.
           </p>
         </div>
       </div>
       <div className="mt-4 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        <span className="font-semibold text-ink">When something is not covered:</span> ask rather
-        than invent. A missing token or an unspecified state should be fixed here, not in a single view.
+        <span className="font-semibold text-ink">If something is missing here,</span> ask, so it can be added for everyone.
       </div>
 
       {/* ── Scope ── */}
-      <h2 className="mt-9 text-base font-bold text-ink">What you are being handed</h2>
+      <h2 className="mt-9 text-base font-bold text-ink">What is on this site</h2>
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {scope.map(({ n, label, href, what }, i) => (
           <Link
@@ -263,8 +238,7 @@ export default function Handoff() {
         ))}
       </div>
       <p className="mt-3 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
-        Plus three skins (modern, dark and legacy) that are the same token set re-pointed. Ship
-        modern first; the other two need little extra work once components use tokens.
+        There are three themes: Modern, Dark and Legacy. Build Modern first. The others need little extra work once the components use tokens.
       </p>
 
       <div className="mt-9 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
@@ -272,11 +246,11 @@ export default function Handoff() {
         <Link href="/styles/ignition" className="font-semibold text-primary-text hover:underline">
           Ignition Perspective
         </Link>{' '}
-        for the theme file and the style-class library, or{' '}
+        for the theme file and the style classes, or{' '}
         <Link href="/get-started/tokens" className="font-semibold text-primary-text hover:underline">
           Design tokens
         </Link>{' '}
-        for the naming and pairing rules behind every value.
+        for the names and how to combine them.
       </div>
     </div>
   )

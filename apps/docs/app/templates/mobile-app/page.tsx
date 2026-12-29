@@ -3,10 +3,12 @@ import TemplateSpec from '../../../components/TemplateSpec'
 import NjPhone, { MRibbon, MHead } from '../../../components/NjPhone'
 import NjIcon from '../../../components/NjIcon'
 
+export const metadata = { title: 'Mobile app template' }
+
 const ALARMS = [
-  { s: 'Crit', b: 'bg-critical-solid text-white', rail: 'bg-sev-crit', area: 'DPT1 Fish Tank', t: '04:12', a: 'Dissolved oxygen low-low', tag: 'DO-0403', v: '6.2 mg/L', stale: false },
-  { s: 'High', b: 'bg-warning-bg text-warning-text', rail: 'bg-sev-high', area: 'DPT3 Pump Sump', t: '38:04', a: 'Pump vibration high', tag: 'PU-11A', v: '7.8 mm/s', stale: true },
-  { s: 'Med', b: 'bg-medium-bg text-medium-text', rail: 'bg-sev-med', area: 'Water Treatment', t: '00:21', a: 'Flow deviation from setpoint', tag: 'FT-0220', v: '284 m³/h', stale: false },
+  { s: 'Crit', b: 'bg-critical-solid text-white', rail: 'bg-sev-crit', area: 'DPT1 Fish Tank', t: '04:12', a: 'Dissolved oxygen low-low', tag: 'DPT1-FTA4-OT1', v: '6.2 mg/L', stale: false },
+  { s: 'High', b: 'bg-warning-bg text-warning-text', rail: 'bg-sev-high', area: 'DPT3 Pump Sump', t: '38:04', a: 'Pump vibration high', tag: 'DPT1-SMP0-PU1', v: '7.8 mm/s', stale: true },
+  { s: 'Med', b: 'bg-medium-bg text-medium-text', rail: 'bg-sev-med', area: 'Water Treatment', t: '00:21', a: 'Flow deviation from setpoint', tag: 'DPT2-UVA0-FT1', v: '284 m³/h', stale: false },
   { s: 'High', b: 'bg-warning-bg text-warning-text', rail: 'bg-sev-high', area: 'Lye Dosing', t: '01:04', a: 'Lye tank level low', tag: 'LT-0881', v: '18 %', stale: false },
 ]
 

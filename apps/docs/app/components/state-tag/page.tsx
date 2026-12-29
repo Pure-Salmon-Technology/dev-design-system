@@ -1,6 +1,8 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'State tag' }
+
 const tag =
   'inline-flex items-center gap-[5px] whitespace-nowrap rounded-sm border py-0.5 pl-[5px] pr-[7px] font-mono text-[10px] font-bold tracking-[0.6px]'
 const glyph =

@@ -3,6 +3,8 @@ import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
 import { btn, field, fieldLabel, icons, Svg } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Dialog' }
+
 const Scrim = ({ children }: { children: ReactNode }) => (
   <div className="flex w-full justify-center rounded-lg bg-[rgba(15,24,43,0.46)] p-8">{children}</div>
 )
@@ -60,7 +62,7 @@ const variants: Variant[] = [
     preview: (
       <Scrim>
         <Panel w={420}>
-          <Confirm icon={icons.alert} danger title="Stop feeder 2?" text="Feeding stops at once in Tank 4. The feeder stays stopped until someone starts it." detail="HF-0412 · Tank 4" />
+          <Confirm icon={icons.alert} danger title="Stop feeder in Tank 4?" text="Feeding stops at once in Tank 4. The feeder stays stopped until someone starts it." detail="DPT1-FTA4-FD1 · Tank 4" />
           <Foot>
             <button className={btn.secondary}>Cancel</button>
             <button className={btn.danger}>Stop feeder</button>
@@ -72,9 +74,9 @@ const variants: Variant[] = [
   className="w-[420px] overflow-hidden rounded-xl bg-white shadow-lg">
   <div className="flex flex-col items-center gap-2.5 px-6 pb-5 pt-[26px] text-center">
     <span className="h-12 w-12 rounded-full bg-critical-bg text-critical-text"><AlertIcon /></span>
-    <h2 id="t" className="text-lg font-bold text-ink">Stop feeder 2?</h2>
+    <h2 id="t" className="text-lg font-bold text-ink">Stop feeder in Tank 4?</h2>
     <p id="m" className="text-sm leading-relaxed text-slate-600">{consequence}</p>
-    <span className="rounded-sm bg-slate-100 px-2.5 py-1 text-xs">HF-0412 · Tank 4</span>
+    <span className="rounded-sm bg-slate-100 px-2.5 py-1 text-xs">DPT1-FTA4-FD1 · Tank 4</span>
   </div>
   <footer className="flex justify-end gap-2.5 border-t border-slate-200 bg-slate-50 px-[18px] py-3.5">
     <button autoFocus>Cancel</button>
@@ -90,7 +92,7 @@ const variants: Variant[] = [
     preview: (
       <Scrim>
         <Panel w={420}>
-          <Confirm icon={icons.wrench} title="Take this alarm out of service?" text="It stays deactivated until someone returns it. It does not come back by itself." detail="Pump vibration high · PU-11A">
+          <Confirm icon={icons.wrench} title="Take this alarm out of service?" text="It stays deactivated until someone returns it. It does not come back by itself." detail="Pump vibration high · DPT1-SMP0-PU1">
             <div className="mt-2 w-full text-left">
               <span className={fieldLabel}>Reason or work order</span>
               <textarea rows={2} defaultValue="" aria-label="Reason or work order" placeholder="For example: sensor swap, work order WO-4471" className={`${field} w-full resize-y`} />
@@ -119,7 +121,7 @@ const variants: Variant[] = [
     preview: (
       <Scrim>
         <Panel w={560}>
-          <Head icon={icons.shield} title="Confirm changes" tag="DO-0403" />
+          <Head icon={icons.shield} title="Confirm changes" tag="DPT1-FTA4-OT1" />
           <div className="p-[18px]">
             <p className="text-sm text-slate-600">Check each change before it is written to the plant.</p>
             <table className="mt-3 w-full border-collapse text-sm">
@@ -157,7 +159,7 @@ const variants: Variant[] = [
         </Panel>
       </Scrim>
     ),
-    code: `<header>Confirm changes <span className="font-mono text-xs">DO-0403</span></header>
+    code: `<header>Confirm changes <span className="font-mono text-xs">DPT1-FTA4-OT1</span></header>
 <p>Check each change before it is written to the plant.</p>
 <table>
   <thead><tr><th>Setting</th><th>Change</th><th>Allowed</th></tr></thead>
@@ -177,7 +179,7 @@ const variants: Variant[] = [
     preview: (
       <Scrim>
         <Panel w={560}>
-          <Head icon={icons.ban} title="Block alarm" tag="PU-11A" />
+          <Head icon={icons.ban} title="Block alarm" tag="DPT1-SMP0-PU1" />
           <div className="p-[18px]">
             <span className={fieldLabel}>Block for</span>
             <div className="flex flex-wrap gap-2">
@@ -269,7 +271,7 @@ export default function DialogPage() {
           </>,
           <>
             The title names the task and a chip beside it names the object: &ldquo;Confirm changes&rdquo; and
-            &ldquo;DO-0403&rdquo;.
+            &ldquo;DPT1-FTA4-OT1&rdquo;.
           </>,
           <>
             <strong className="font-semibold text-ink">Acknowledge all asks first.</strong>{' '}Put the number in the title

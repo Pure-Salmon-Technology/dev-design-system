@@ -3,81 +3,23 @@ import { Tabs, btn } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Page header' }
+
 const variants: Variant[] = [
   {
-    name: 'Page header',
+    name: 'Tabs and buttons',
     platform: 'Desktop',
     description:
-      'A short summary on the left, buttons on the right and tabs below. The page title is in the top bar.',
+      'Tabs on the left and page buttons on the right. There is no title and no description, because the top bar already names the page.',
     preview: (
-      <div className="w-[760px]">
-        <div className="mb-[18px]">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <div className="flex min-h-[24px] min-w-[260px] flex-1 basis-[300px] items-center">
-              <p className="m-0 text-[13px] leading-5 text-pretty text-slate-600">
-                7 active alarms across RAS 2 · 4 unacknowledged, 2 stale beyond 24 hours.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-end gap-3">
-              <button className={btn.secondary}>
-                Export
-              </button>
-              <button className={btn.primary}>
-                Acknowledge all
-              </button>
-            </div>
-          </div>
-          <div className="mt-4">
-            <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Deactivated', n: 3 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} />
-          </div>
-        </div>
+      <div className="flex w-full max-w-[760px] flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="max-w-full overflow-x-auto pb-px"><Tabs items={[{ l: 'Active', n: 18 }, { l: 'Deactivated', n: 4 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} /></div>
+        <button className={btn.secondary}>Export</button>
       </div>
     ),
-    code: `<div className="mb-[18px]">
-  <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-    {/* the minimum width moves the buttons down before the text gets too narrow */}
-    <div className="flex min-h-[24px] min-w-[260px] flex-1 basis-[300px] items-center">
-      <p className="text-[13px] leading-5 text-pretty text-slate-600">{summary}</p>
-    </div>
-    <div className="flex flex-wrap items-center justify-end gap-3">{actions}</div>
-  </div>
+    code: `<div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
   <Tabs />
-</div>`,
-  },
-  {
-    name: 'With breadcrumb line',
-    platform: 'Desktop',
-    description:
-      'For screens that are not in the top bar. The path is above the summary, with the current page in bold.',
-    preview: (
-      <div className="w-[760px]">
-        <div className="mb-3 flex items-center gap-2">
-          <button className="text-[13px] text-slate-500 hover:text-ink hover:underline">Process</button>
-          <span className="inline-flex text-slate-300">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m9 18 6-6-6-6" /></svg>
-          </span>
-          <button className="text-[13px] text-slate-500 hover:text-ink hover:underline">RAS 2</button>
-          <span className="inline-flex text-slate-300">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m9 18 6-6-6-6" /></svg>
-          </span>
-          <span className="text-[13px] font-semibold text-ink">Tank TK-04</span>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <div className="flex min-h-[24px] min-w-[260px] flex-1 basis-[300px] items-center">
-            <p className="m-0 text-[13px] leading-5 text-slate-600">
-              Smolt · 42 400 fish · stocked 12 Feb
-            </p>
-          </div>
-          <button className={btn.secondary}>
-            Open trend
-          </button>
-        </div>
-      </div>
-    ),
-    code: `<div className="mb-3 flex items-center gap-2">
-  <button className="text-[13px] text-slate-500 hover:text-ink hover:underline">Process</button>
-  <ChevronIcon className="text-slate-300" />
-  <span className="text-[13px] font-semibold text-ink">Tank TK-04</span>
+  <div className="flex flex-wrap items-center gap-3">{buttons}</div>
 </div>`,
   },
   {
@@ -94,10 +36,10 @@ const variants: Variant[] = [
             </button>
             <div className="min-w-0">
               <div className="text-2xl font-extrabold leading-[1.1] tracking-[-0.5px] text-ink">
-                Tank TK-04
+                Tank 4
               </div>
               <div className="mt-[3px] truncate text-[12px] text-slate-500">
-                RAS 2 · 42 400 fish
+                DPT1 · 42 400 fish
               </div>
             </div>
           </div>
@@ -143,8 +85,7 @@ export default function PageHeaderPage() {
       title="Page header"
       intro={
         <>
-          The block between the top bar and the content: a one-line summary, the screen&rsquo;s
-          controls, and its tab strip. 
+          The line between the alarm banner and the content, with the tabs and buttons of the page.
           <Mobile> On mobile it becomes the large title header, since there is no top bar with the page name.</Mobile>
         </>
       }
@@ -153,12 +94,10 @@ export default function PageHeaderPage() {
       notes={{
         heading: 'Rules',
         items: [
-          <>
-            <strong>Do not repeat the page title.</strong> It is in the top bar.
-          </>,
-          <>
-            The summary is at least 260px wide. If there is less room, the buttons move to a second line.
-          </>,
+          <>Do not repeat the page title. It is in the top bar.</>,
+          <>Do not add a line that describes the page. Counts are on the tabs and filters.</>,
+          <>A page without tabs or buttons has no page header at all.</>,
+          <>When there is no room, the buttons move to a second line.</>,
         ],
       }}
     />

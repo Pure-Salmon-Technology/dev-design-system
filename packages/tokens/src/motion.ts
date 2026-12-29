@@ -11,27 +11,27 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const durations = {
-  'd-press':  { value: '120ms', use: 'Hover and press · buttons, nav items, chips, table rows' },
-  'd-fade':   { value: '140ms', use: 'Dialog scrim fade in' },
-  'd-rise':   { value: '160ms', use: 'Dialog panel rise (8px + fade)' },
+  'd-press':  { value: '120ms', use: 'Hover and click' },
+  'd-fade':   { value: '140ms', use: 'Dimmed background of a dialog' },
+  'd-rise':   { value: '160ms', use: 'Dialog opens' },
   'd-settle': { value: '180ms', use: 'Mobile swipe row settling back' },
-  'd-travel': { value: '200ms', use: 'Switch travel · mobile scrim fade' },
-  'd-slide':  { value: '220ms', use: 'Drawer slide in from the right' },
-  'd-pop':    { value: '240ms', use: 'Mobile centred confirm pop (0.94 → 1)' },
-  'd-sheet':  { value: '280ms', use: 'Bottom sheet rise · toast entry' },
-  'd-hl':     { value: '1s',    use: 'Row highlight fade after arriving from a trend marker' },
+  'd-travel': { value: '200ms', use: 'Switch moves · mobile scrim fade' },
+  'd-slide':  { value: '220ms', use: 'Drawer slides in from the right' },
+  'd-pop':    { value: '240ms', use: 'Toast appears · mobile centred confirm pop (0.94 → 1)' },
+  'd-sheet':  { value: '280ms', use: 'Bottom sheet rise' },
+  'd-hl':     { value: '1s',    use: 'Row highlight after a jump from a trend' },
 
   // Loading indicators. These are loops, not transitions: they run until the
   // work finishes, so they are deliberately slower than anything above.
-  'd-spin':        { value: '700ms',  use: 'Spinner rotation' },
-  'd-spin-reduced':{ value: '2.4s',   use: 'Spinner rotation under prefers-reduced-motion' },
-  'd-shimmer':     { value: '1.4s',   use: 'Skeleton sweep · disabled under prefers-reduced-motion' },
-  'd-indeterminate': { value: '1.1s', use: 'Indeterminate progress band travel' },
+  'd-spin':        { value: '700ms',  use: 'Loading spinner' },
+  'd-spin-reduced':{ value: '2.4s',   use: 'Loading spinner when animations are turned off' },
+  'd-shimmer':     { value: '1.4s',   use: 'Loading placeholder' },
+  'd-indeterminate': { value: '1.1s', use: 'Progress bar without a known end' },
 } as const
 
 export const easings = {
-  'e-default': { value: 'ease', use: 'Fades and short rises' },
-  'e-linear':  { value: 'linear', use: 'Indeterminate spinners only' },
+  'e-default': { value: 'ease', use: 'Almost everything' },
+  'e-linear':  { value: 'linear', use: 'Loading spinner' },
   'e-sheet':   { value: 'cubic-bezier(.2, .8, .2, 1)', use: 'Bottom sheet rise · decelerates hard at the end' },
 } as const
 
@@ -42,11 +42,11 @@ export const easings = {
  */
 export const keyframes = {
   dlgFade: {
-    use: 'Dialog scrim',
+    use: 'Dimmed background of a dialog',
     css: 'from { opacity: 0 } to { opacity: 1 }',
   },
   dlgRise: {
-    use: 'Dialog panel',
+    use: 'Dialog',
     css: 'from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none }',
   },
   msheetin: {
@@ -62,7 +62,7 @@ export const keyframes = {
     css: 'from { transform: translateY(14px); opacity: 0 } to { transform: translateY(0); opacity: 1 }',
   },
   njRowHl: {
-    use: 'Trend → alarm row arrival',
+    use: 'Alarm row after a jump from a trend',
     css: '0% { background: color-mix(in srgb, var(--PRIMARY) 26%, var(--SURFACE)) } 100% { background: var(--PRIMARY_BG) }',
   },
 } as const

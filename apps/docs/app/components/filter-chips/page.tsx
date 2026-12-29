@@ -3,6 +3,8 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Chip, DOT, PRIORITIES } from '../../../components/njord-shell'
 import { mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Filter chips' }
+
 const X = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
     <path d="M18 6 6 18M6 6l12 12" />
@@ -50,7 +52,7 @@ const variants: Variant[] = [
     description: 'A filter picked from a menu, such as an area, is shown as a chip with × to remove it.',
     preview: (
       <div className="inline-flex flex-wrap items-center gap-1.5">
-        {['RAS 2', 'Pump sump'].map((l) => (
+        {['DPT1 Fish Tank 4', 'DPT1 Pump Sump'].map((l) => (
           <span key={l} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 py-1 pr-1.5 pl-3 text-xs font-semibold text-ink">
             {l}
             <button aria-label={`Remove ${l}`} className="inline-flex p-0.5 text-slate-500 hover:text-ink"><X /></button>
@@ -63,8 +65,8 @@ const variants: Variant[] = [
     ),
     code: `<span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200
   bg-slate-100 py-1 pl-3 pr-1.5 text-xs font-semibold text-ink">
-  RAS 2
-  <button aria-label="Remove RAS 2"><XIcon /></button>
+  DPT1 Pump Sump
+  <button aria-label="Remove DPT1 Pump Sump"><XIcon /></button>
 </span>`,
   },
   {
@@ -80,7 +82,7 @@ const variants: Variant[] = [
             <input defaultValue="" placeholder="Search" className="w-full border-none bg-transparent text-[13px] outline-none placeholder:text-slate-400" />
           </label>
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            {['RAS 2', 'Pump sump'].map((l) => (
+            {['DPT1 Fish Tank 4', 'DPT1 Pump Sump'].map((l) => (
               <span
                 key={l}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 py-1 pl-[11px] pr-1.5 text-xs font-semibold text-ink"
@@ -172,7 +174,7 @@ export default function FilterChipsPage() {
           Each chip is a button with <code className="font-mono text-[12px]">aria-pressed</code>. Space and Enter turn it
           on and off.
         </>,
-        <>The × is named after its chip, for example &ldquo;Remove RAS 2&rdquo;.</>,
+        <>The × is named after its chip, for example &ldquo;Remove DPT1 Pump Sump&rdquo;.</>,
       ]}
     />
   )

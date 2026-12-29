@@ -3,6 +3,8 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { btn } from '../../../components/demo'
 import { Mobile, ifMobile, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Button' }
+
 const Spinner = () => (
   <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white motion-reduce:animate-none" />
 )

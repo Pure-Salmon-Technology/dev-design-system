@@ -2,6 +2,8 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Stepper' }
+
 const Minus = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
     <path d="M5 12h14" />
@@ -18,21 +20,21 @@ const variants: Variant[] = [
     name: 'Setpoint stepper',
     platform: 'Desktop',
     description:
-      'The large form used in a setpoint dialog. 44px hit targets either side of a 28px mono value, with the allowed range stated underneath so it is visible while editing.',
+      'The large version, for a dialog that changes one setpoint. The buttons are 44px, with the current value and the allowed range below.',
     preview: (
       <div className="w-[380px]">
         <p className="mb-3.5 text-[13px] text-slate-600">Dissolved oxygen setpoint</p>
         <div className="flex items-center justify-between gap-3 rounded-md border border-slate-200 p-2">
-          <button className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-ink transition-colors hover:bg-slate-100">
+          <button aria-label="Decrease" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-ink transition-colors hover:bg-slate-100">
             <Minus />
           </button>
           <span className="flex items-baseline gap-1.5">
-            <span className="font-mono text-[28px] font-bold tracking-[-0.5px] text-ink tabular-nums">
+            <span className="font-mono text-2xl font-bold tracking-[-0.5px] text-ink tabular-nums">
               8.4
             </span>
             <span className="text-[13px] text-slate-400">mg/L</span>
           </span>
-          <button className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-ink transition-colors hover:bg-slate-100">
+          <button aria-label="Increase" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-ink transition-colors hover:bg-slate-100">
             <Plus />
           </button>
         </div>
@@ -43,28 +45,28 @@ const variants: Variant[] = [
           </div>
           <div className="flex items-center justify-between text-[13px] text-slate-500">
             Last changed
-            <span className="font-mono font-bold text-ink tabular-nums">04 Mar, K. Berg</span>
+            <span className="font-mono font-bold text-ink tabular-nums">04 Mar 2026 · K. Berg</span>
           </div>
         </div>
-        <p className="mt-2.5 text-xs text-slate-400">Allowed range 6.0 – 12.0 mg/L</p>
+        <p className="mt-2.5 text-xs text-slate-400">Allowed range 6.0–12.0 mg/L</p>
       </div>
     ),
     code: `<div className="flex items-center justify-between gap-3 rounded-md border border-slate-200 p-2">
-  <button className="h-11 w-11 rounded-md border border-slate-200 bg-white hover:bg-slate-100">
+  <button aria-label="Decrease" className="h-11 w-11 rounded-md border border-slate-200 bg-white hover:bg-slate-100">
     <MinusIcon />
   </button>
   <span className="flex items-baseline gap-1.5">
-    <span className="font-mono text-[28px] font-bold tracking-[-0.5px] tabular-nums">8.4</span>
+    <span className="font-mono text-2xl font-bold tracking-[-0.5px] tabular-nums">8.4</span>
     <span className="text-[13px] text-slate-400">mg/L</span>
   </span>
-  <button className="h-11 w-11 …"><PlusIcon /></button>
+  <button aria-label="Increase" className="h-11 w-11 …"><PlusIcon /></button>
 </div>`,
   },
   {
     name: 'Inline stepper',
     platform: 'Desktop',
     description:
-      'The compact form used in a parameter row, where many values are edited in one dialog. Focus lights the whole wrapper rather than the inner input.',
+      'The small version, for a dialog with several values. The value can also be typed. The border turns blue while editing.',
     preview: (
       <div className="w-[440px]">
         {[
@@ -81,14 +83,15 @@ const variants: Variant[] = [
                 focus ? 'border-focus-ring shadow-[0_0_0_1px_var(--color-focus-ring)]' : 'border-input-border'
               }`}
             >
-              <button className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink">
+              <button aria-label={`Decrease ${label.toLowerCase()}`} className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink">
                 <Minus />
               </button>
               <input
+                aria-label={`${label} in ${unit}`}
                 defaultValue={value}
                 className="w-[58px] border-none bg-transparent text-center text-[15px] font-bold text-ink outline-none"
               />
-              <button className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink">
+              <button aria-label={`Increase ${label.toLowerCase()}`} className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink">
                 <Plus />
               </button>
               <span className="pr-1 text-xs text-slate-400">{unit}</span>
@@ -212,8 +215,7 @@ export default function StepperPage() {
       title="Stepper"
       intro={
         <>
-          Numeric entry for setpoints, alarm limits and rationalization values. Every stepper shows
-          the current value, the allowed range and the last change alongside the field.
+          A number with minus and plus buttons, for setpoints and alarm limits.
         </>
       }
       variants={variants}
@@ -222,15 +224,13 @@ export default function StepperPage() {
         heading: 'Rules',
         items: [
           <>
-            The value is always mono and <code className="font-mono text-[12px]">tabular-nums</code>,
-            so changing it does not shift the layout.
+            Show the current value, the allowed range and the last change next to the field, not in a tooltip.
           </>,
           <>
-            Range, current value and last change are part of the control, not a tooltip. An operator
-            changing a limit must be able to see what they are changing it from.
+            Name the buttons Decrease and Increase for screen readers.
           </>,
           <>
-            Out of range disables the commit and explains why in words. Never show only a red field.
+            If the value is outside the range, disable the save button and say why in words. A red field is not enough.
           </>,
           ...mobileItems(<>
             Mobile buttons are 58px square. This is one of the few controls where the ink itself is

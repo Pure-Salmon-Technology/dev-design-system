@@ -2,6 +2,8 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Pagination' }
+
 const pg =
   'inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-md border border-transparent px-2 text-sm font-semibold text-slate-600 hover:bg-slate-100'
 
@@ -91,7 +93,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="border-none bg-transparent shadow-none">
         <div className="flex flex-col gap-2">
-          {['DO-0403 · Dissolved oxygen low', 'PU-11A · Vibration high'].map((t) => (
+          {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
             <div key={t} className="rounded-[14px] border border-slate-200 bg-white px-[13px] py-3 text-[12px] text-slate-600">
               {t}
             </div>

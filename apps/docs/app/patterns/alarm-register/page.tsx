@@ -3,6 +3,8 @@ import { btn } from '../../../components/demo'
 import { Card, Chip, DOT, Divider, FilterField, FilterLabel, Prio, Rules, Segmented, SelectBox, Zoom, type Level } from '../../../components/njord-shell'
 import { mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Alarm register' }
+
 const kpis: { l: string; v: string; extra?: string; dot?: string; icon?: string; tone?: string }[] = [
   { l: 'Total alarms', v: '2 600' },
   { l: 'Rationalized', v: '1 032', extra: '40 %', dot: 'bg-success' },

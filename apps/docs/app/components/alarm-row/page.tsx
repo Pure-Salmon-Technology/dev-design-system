@@ -1,8 +1,11 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Svg, icons } from '../../../components/demo'
+import NjIcon from '../../../components/NjIcon'
 import { alarmRowInk } from '@njord/tokens'
 import { Mobile } from '../../../components/scope'
+
+export const metadata = { title: 'Alarm row' }
 
 const st =
   'inline-flex items-center gap-[5px] whitespace-nowrap rounded-sm border py-0.5 pl-[5px] pr-[7px] font-mono text-[10px] font-bold tracking-[0.6px]'
@@ -18,8 +21,8 @@ const rows = [
     tint: 'bg-[color-mix(in_srgb,var(--color-critical)_7%,#fff)]',
     badge: 'bg-critical-solid text-white',
     state: { g: 'U', l: 'UNACK', cls: 'bg-critical-bg text-critical-text border-[color-mix(in_srgb,var(--color-critical)_22%,transparent)]' },
-    area: 'RAS 2',
-    tag: 'DO-0403',
+    area: 'DPT1 Fish Tank 4',
+    tag: 'DPT1-FTA4-OT1',
     alarm: 'Dissolved oxygen low-low',
     value: '6.2 mg/L',
     age: '4 h 12 min',
@@ -27,12 +30,12 @@ const rows = [
   },
   {
     sev: 'High',
-    rail: 'shadow-[inset_3px_0_0_var(--color-warning)]',
-    tint: 'bg-[color-mix(in_srgb,var(--color-warning)_6%,#fff)]',
+    rail: '',
+    tint: '',
     badge: 'bg-warning-bg text-warning-text',
     state: { g: 'A', l: 'ACK', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
-    area: 'Pump sump',
-    tag: 'PU-11A',
+    area: 'DPT1 Pump Sump',
+    tag: 'DPT1-SMP0-PU1',
     alarm: 'Pump vibration high',
     value: '7.8 mm/s',
     age: '38 h 04 min',
@@ -40,12 +43,12 @@ const rows = [
   },
   {
     sev: 'Medium',
-    rail: 'shadow-[inset_3px_0_0_var(--color-medium)]',
+    rail: '',
     tint: '',
     badge: 'bg-medium-bg text-medium-text',
     state: { g: 'R', l: 'RTN', cls: 'bg-slate-100 text-slate-600 border-slate-300' },
-    area: 'Water treatment',
-    tag: 'FT-0220',
+    area: 'DPT2 UV',
+    tag: 'DPT2-UVA0-FT1',
     alarm: 'Flow deviation from setpoint',
     value: '284 m³/h',
     age: '21 min',
@@ -58,7 +61,7 @@ const variants: Variant[] = [
     name: 'Alarm table row',
     platform: 'Desktop',
     description:
-      'Severity is a 3px inset rail plus a faint priority tint: critical at 7%, high at 6%. The buttons are Trend, Ack, Block and OOS. Below 1500px they are icons, as here.',
+      'Unacknowledged critical and high alarms have a 3px line on the left and a light tint. Other rows are plain. The buttons are Details, Trend, Ack, Block and OOS. Below 1500px they are icons, as here.',
     preview: (
       <div className="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full border-collapse">
@@ -67,7 +70,7 @@ const variants: Variant[] = [
               {['', 'Priority', 'State', 'Area / tag', 'Alarm', 'Value', 'Active for', ''].map((h, i) => (
                 <th
                   key={i}
-                  className="whitespace-nowrap border-b border-slate-200 bg-slate-50 px-2 py-[11px] text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500"
+                  className="whitespace-nowrap border-b border-slate-200 bg-slate-50 px-1.5 py-[11px] text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500"
                 >
                   {h}
                 </th>
@@ -80,22 +83,22 @@ const variants: Variant[] = [
                 <td className={`border-b border-slate-100 py-3 pl-3.5 pr-0 ${r.rail}`}>
                   <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-input-border bg-white" />
                 </td>
-                <td className="border-b border-slate-100 px-2 py-3">
+                <td className="border-b border-slate-100 px-1.5 py-3">
                   <span className={`inline-flex items-center rounded-sm px-2 py-[3px] text-[10px] font-bold uppercase tracking-[0.5px] ${r.badge}`}>
                     {r.sev}
                   </span>
                 </td>
-                <td className="border-b border-slate-100 px-2 py-3">
+                <td className="border-b border-slate-100 px-1.5 py-3">
                   <span className={`${st} ${r.state.cls}`}>
                     <span className={glyph}>{r.state.g}</span>
                     {r.state.l}
                   </span>
                 </td>
-                <td className="border-b border-slate-100 px-2 py-3">
+                <td className="border-b border-slate-100 px-1.5 py-3">
                   <span className="block whitespace-nowrap text-[13px] text-slate-600">{r.area}</span>
                   <span className="block font-mono text-[11px] tracking-[0.3px] text-slate-400">{r.tag}</span>
                 </td>
-                <td className="border-b border-slate-100 px-2 py-3">
+                <td className="border-b border-slate-100 px-1.5 py-3">
                   <button className="whitespace-nowrap text-left text-[13px] font-medium text-ink hover:text-primary-text hover:underline hover:underline-offset-2">
                     {r.alarm}
                   </button>
@@ -105,18 +108,20 @@ const variants: Variant[] = [
                     </span>
                   )}
                 </td>
-                <td className="border-b border-slate-100 px-2 py-3 whitespace-nowrap text-right font-mono text-xs text-ink tabular-nums">
+                <td className="border-b border-slate-100 px-1.5 py-3 whitespace-nowrap text-right font-mono text-xs text-ink tabular-nums">
                   {r.value}
                 </td>
-                <td className="border-b border-slate-100 px-2 py-3 whitespace-nowrap font-mono text-xs text-slate-500 tabular-nums">
+                <td className="border-b border-slate-100 px-1.5 py-3 whitespace-nowrap font-mono text-xs text-slate-600 tabular-nums">
+
                   {r.age}
                 </td>
-                <td className="border-b border-slate-100 px-2 py-3">
-                  <div className="flex justify-end gap-1">
-                    <button aria-label={`Trend ${r.alarm}`} className={`${act} px-[7px]`}><Svg d={icons.trend} size={14} /></button>
-                    {r.state.l === 'ACK' ? <button aria-disabled="true" aria-label="Acknowledge" className={`${act} px-[7px] cursor-not-allowed opacity-40`}><Svg d={icons.check} size={14} /></button> : <button aria-label="Acknowledge" className={`${act} px-[7px]`}><Svg d={icons.check} size={14} /></button>}
-                    <button aria-label="Block" aria-disabled={r.sev === 'Critical'} className={`${act} px-[7px] ${r.sev === 'Critical' ? 'cursor-not-allowed opacity-40' : ''}`}><Svg d={icons.ban} size={14} /></button>
-                    <button aria-label="Take out of service" className={`${act} px-[7px]`}><Svg d={icons.wrench} size={14} /></button>
+                <td className="border-b border-slate-100 px-1.5 py-3">
+                  <div className="flex justify-end gap-[3px]">
+                    <button aria-label="Details" className={`${act} px-[5px]!`}><NjIcon name="panel-right-open" size={14} /></button>
+                    <button aria-label={`Trend ${r.alarm}`} className={`${act} px-[5px]!`}><Svg d={icons.trend} size={14} /></button>
+                    {r.state.l === 'ACK' ? <button aria-disabled="true" aria-label="Acknowledge" className={`${act} px-[5px]! cursor-not-allowed opacity-40`}><Svg d={icons.check} size={14} /></button> : <button aria-label="Acknowledge" className={`${act} px-[5px]!`}><Svg d={icons.check} size={14} /></button>}
+                    <button aria-label="Block" aria-disabled={r.sev === 'Critical'} className={`${act} px-[5px]! ${r.sev === 'Critical' ? 'cursor-not-allowed opacity-40' : ''}`}><Svg d={icons.ban} size={14} /></button>
+                    <button aria-label="Take out of service" className={`${act} px-[5px]!`}><Svg d={icons.wrench} size={14} /></button>
                   </div>
                 </td>
               </tr>
@@ -132,7 +137,7 @@ const variants: Variant[] = [
   <td>{area}<span className="font-mono text-[11px] text-slate-400">{tag}</span></td>
   <td><button className="hover:text-primary-text hover:underline">{alarm}</button></td>
   <td className="text-right font-mono text-xs tabular-nums">{value}</td>
-  <td className="font-mono text-xs text-slate-500 tabular-nums">{age}</td>
+  <td className="font-mono text-xs text-slate-600 tabular-nums">{age}</td>
   <td><RowActions /></td>
 </tr>`,
   },
@@ -150,12 +155,12 @@ const variants: Variant[] = [
             </svg>
           </span>
           <span className="text-[13px] font-medium text-ink">Dissolved oxygen low-low</span>
-          <span className="ml-auto font-mono text-xs text-slate-500">selected</span>
+          <span className="ml-auto font-mono text-xs text-slate-600">selected</span>
         </div>
         <div className="flex items-center gap-3 bg-primary-bg px-3.5 py-3 shadow-[inset_3px_0_0_var(--color-primary)]">
           <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-input-border bg-white" />
           <span className="text-[13px] font-medium text-ink">Pump vibration high</span>
-          <span className="ml-auto font-mono text-xs text-slate-500">arrived from trend</span>
+          <span className="ml-auto font-mono text-xs text-slate-600">arrived from trend</span>
         </div>
       </div>
     ),
@@ -173,12 +178,14 @@ const variants: Variant[] = [
     preview: (
       <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
         <span className="flex gap-1.5">
+          <button aria-label="Details" className={act}><NjIcon name="panel-right-open" size={14} /></button>
           <button aria-label="Trend" className={act}><Svg d={icons.trend} size={14} /></button>
           {['Ack', 'Block', 'OOS'].map((l) => <button key={l} className={act}>{l}</button>)}
         </span>
         <span className="flex gap-1.5">
+          <button aria-label="Details" className={`${act} px-[5px]!`}><NjIcon name="panel-right-open" size={14} /></button>
           {([['Trend', icons.trend], ['Acknowledge', icons.check], ['Block', icons.ban], ['Take out of service', icons.wrench]] as const).map(([l, d]) => (
-            <button key={l} aria-label={l} className={`${act} px-[7px]`}><Svg d={d} size={14} /></button>
+            <button key={l} aria-label={l} className={`${act} px-[5px]!`}><Svg d={d} size={14} /></button>
           ))}
         </span>
       </div>
@@ -195,8 +202,8 @@ const variants: Variant[] = [
       <PhoneFrame className="border-none bg-transparent shadow-none">
         <div className="flex flex-col gap-2">
           {[
-            { sev: 'Critical', rail: 'bg-sev-crit', badge: 'bg-critical-solid text-white', area: 'RAS 2', t: '04:12', a: 'Dissolved oxygen low-low', tag: 'DO-0403', v: '6.2 mg/L', stale: false },
-            { sev: 'High', rail: 'bg-sev-high', badge: 'bg-warning-bg text-warning-text', area: 'Pump sump', t: '38:04', a: 'Pump vibration high', tag: 'PU-11A', v: '7.8 mm/s', stale: true },
+            { sev: 'Critical', rail: 'bg-sev-crit', badge: 'bg-critical-solid text-white', area: 'DPT1 Fish Tank 4', t: '04:12', a: 'Dissolved oxygen low-low', tag: 'DPT1-FTA4-OT1', v: '6.2 mg/L', stale: false },
+            { sev: 'High', rail: 'bg-sev-high', badge: 'bg-warning-bg text-warning-text', area: 'DPT1 Pump Sump', t: '38:04', a: 'Pump vibration high', tag: 'DPT1-SMP0-PU1', v: '7.8 mm/s', stale: true },
           ].map((r) => (
             <div
               key={r.tag}
@@ -253,7 +260,7 @@ export default function AlarmRowPage() {
       title="Alarm row"
       intro={
         <>
-          One alarm in a list: a table row with a severity rail and a faint priority tint.{' '}
+          One alarm in a list.{' '}
           <Mobile>Mobile uses a 14px card with a 4px rail. </Mobile>The alarm <em>name</em> is never cut off to make room for controls.
         </>
       }
@@ -263,13 +270,13 @@ export default function AlarmRowPage() {
         heading: 'Rules',
         items: [
           <>
-            The priority colour is faint, 6–7%. Only the legacy skin fills the whole row.
+            The priority colour is faint, 6–7%. Only the Legacy theme colours the whole row.
           </>,
           <>
-            A selected critical row still looks selected. In the legacy skin, selection is a line on the left, because the row colour already has a meaning.
+            A selected critical row still looks selected. In the Legacy theme, selection is a line on the left, because the row colour already has a meaning.
           </>,
           <>
-            Row buttons are Trend, Ack, Block and OOS. A button that cannot be used stays visible at 40%, and a tooltip
+            Row buttons are Details, Trend, Ack, Block and OOS. A button that cannot be used stays visible at 40%, and a tooltip
             says why.
           </>,
           <>

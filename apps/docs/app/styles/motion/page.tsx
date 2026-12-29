@@ -1,6 +1,8 @@
 import { durations, easings, keyframes } from '@njord/tokens'
 import { scopedUse } from '../../../components/scope'
 
+export const metadata = { title: 'Motion' }
+
 // Durations, easings and keyframes all come from the token package; every name
 // shown here is a name that ships in the theme file.
 const durationRows = Object.entries(durations).filter(([, x]) => scopedUse(x.use)).map(([token, d]) => ({
@@ -29,7 +31,7 @@ export default function MotionPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Styles</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Motion</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Motion shows where a panel came from and confirms a press. It must never delay information.
+        Animations are short. They show where a panel came from and that a click worked. They never delay information.
       </p>
 
       {/* ── Durations ── */}
@@ -45,7 +47,7 @@ export default function MotionPage() {
       </div>
 
       {/* ── Easing ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Easing</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Speed curve</h2>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {easingRows.map(({ token, use, curve }) => (
           <div key={token} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-slate-100 px-5 py-3.5 last:border-b-0">
@@ -57,7 +59,7 @@ export default function MotionPage() {
       </div>
 
       {/* ── Keyframes ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Named keyframes</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Animations</h2>
       <div className="mt-5 space-y-3">
         {named.map(({ name, css, use }) => (
           <div key={name} className="rounded-xl border border-slate-200 bg-white p-4">
@@ -73,24 +75,25 @@ export default function MotionPage() {
       </div>
 
       {/* ── What animates ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">What may animate</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">When to animate</h2>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-[color-mix(in_srgb,var(--color-success)_30%,transparent)] bg-success-bg p-5">
           <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-success-text">Yes</p>
           <ul className="mt-2.5 space-y-1.5 text-[13px] leading-relaxed text-slate-700">
-            <li>· Panels entering and leaving (transform + opacity)</li>
-            <li>· Hover and press feedback on controls</li>
-            <li>· A row highlighting after a cross-screen jump</li>
-            <li>· Indeterminate spinners</li>
+            <li>· Panels that open and close</li>
+            <li>· Hover and click on buttons</li>
+            <li>· A row that is highlighted after a jump from another page</li>
+            <li>· Loading</li>
+            <li>· The alarm banner, three flashes when a new alarm arrives</li>
           </ul>
         </div>
         <div className="rounded-xl border border-[color-mix(in_srgb,var(--color-critical)_28%,transparent)] bg-critical-bg p-5">
           <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-critical-text">No</p>
           <ul className="mt-2.5 space-y-1.5 text-[13px] leading-relaxed text-slate-700">
-            <li>· A live process value counting up to its reading</li>
-            <li>· Charts drawing themselves on load</li>
-            <li>· Alarms fading or sliding in, they appear immediately</li>
-            <li>· Anything that delays a number an operator is waiting for</li>
+            <li>· A value counting up to its reading</li>
+            <li>· Charts that draw themselves</li>
+            <li>· Alarms fading or sliding in. They appear at once</li>
+            <li>· Anything that delays a value</li>
           </ul>
         </div>
       </div>
@@ -98,8 +101,7 @@ export default function MotionPage() {
       {/* ── Reduced motion ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Reduced motion</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        NJORD follows the operating system setting, collapsing every animation and transition to effectively
-        zero. Nothing is lost, because motion is never the only carrier of meaning.
+        When the user has turned off animations in the operating system, NJORD turns them off too.
       </p>
       <pre className="mt-4 overflow-x-auto rounded-md bg-ink px-4 py-3 font-mono text-[11px] leading-relaxed text-slate-300">
 {`@media (prefers-reduced-motion: reduce) {
@@ -117,16 +119,10 @@ export default function MotionPage() {
         <ul className="mt-3 space-y-2">
           {[
             <>
-              Animate <code className="font-mono text-[12px]">transform</code> and{' '}
-              <code className="font-mono text-[12px]">opacity</code> only. Animating width, height
-              or offsets forces layout on every frame.
+              Animate only <code className="font-mono text-[12px]">transform</code>{' '}and{' '}<code className="font-mono text-[12px]">opacity</code>. Other properties make the page slow.
             </>,
             <>
-              Panels may animate. <strong>New information may not</strong>. An alarm appears
-              at full opacity the instant it exists.
-            </>,
-            <>
-              Nothing exceeds 300ms except the one-second row highlight and the loading loops.
+              Nothing is longer than 300ms, except the row highlight, the alarm banner and loading.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

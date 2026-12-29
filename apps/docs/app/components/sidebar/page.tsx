@@ -1,6 +1,8 @@
 import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Sidebar' }
+
 const Ic = ({ d }: { d: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
     <path d={d} />
@@ -17,7 +19,7 @@ const items = [
 
 const variants: Variant[] = [
   {
-    name: 'Navigation rail',
+    name: 'Open',
     platform: 'Desktop',
     description:
       '240px wide and dark. Items are 38px high. The current page and the item under the mouse have a slate-800 background and white text. Other labels are slate-350, because slate-400 is too dark to read here.',
@@ -77,7 +79,7 @@ const variants: Variant[] = [
 </aside>`,
   },
   {
-    name: 'Collapsed rail',
+    name: 'Collapsed',
     platform: 'Desktop',
     description:
       '72px wide, icons only. The count becomes an 8px dot on the icon.',
@@ -187,7 +189,7 @@ export default function SidebarPage() {
             When the sidebar is collapsed, the account menu opens to the right of it, at its normal width.
           </>,
           <>
-            In the legacy skin the sidebar is light, #E7EAED. Do not fix its background colour in the code.
+            In the Legacy theme the sidebar is light grey. Use the token for its background.
           </>,
         ],
       }}

@@ -1,6 +1,8 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Swipe row' }
+
 const Check = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="20 6 9 17 4 12" />
@@ -21,7 +23,7 @@ function Row({ offset = 0, stale = false }: { offset?: number; stale?: boolean }
         <span className="absolute inset-y-0 left-0 w-1 rounded-l bg-sev-crit" />
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center gap-[7px]">
-            <span className="min-w-0 flex-1 truncate text-[11px] font-bold text-slate-600">RAS 2</span>
+            <span className="min-w-0 flex-1 truncate text-[11px] font-bold text-slate-600">DPT1</span>
             <span className="shrink-0 font-mono text-[11px] text-slate-400 tabular-nums">04:12</span>
           </div>
           <p className="text-[14px] font-semibold leading-tight text-ink">

@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import CodeBlock from '../../../components/CodeBlock'
 import { asset } from '../../../components/asset'
 
+export const metadata = { title: 'Design tokens' }
+
 function C({ children }: { children: ReactNode }) {
   return (
     <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[12px] text-ink">
@@ -37,23 +39,23 @@ function Bullets({ items }: { items: ReactNode[] }) {
 const families = [
   {
     prefix: '--njord-slate-*',
-    name: 'The neutral spine',
-    what: 'Eleven steps from ink to near-white. Chrome, text, borders and surfaces all come from here. Nothing in a resting screen needs anything else.',
+    name: 'Greys',
+    what: 'From ink to almost white, for text, borders and backgrounds.',
   },
   {
     prefix: '--njord-primary',
     name: 'Brand cyan',
-    what: 'Links, focus rings and selection. Never status, never an alarm priority.',
+    what: 'Selection and accents. Never a status or an alarm priority.',
   },
   {
     prefix: '--njord-{status}-{bg,mid,text,solid}',
-    name: 'Status tints',
-    what: 'success · warning · critical · medium · primary · info. Each is a set, and the members are not interchangeable.',
+    name: 'Status colours',
+    what: 'success · warning · critical · medium · primary · info. What the endings mean is explained below.',
   },
   {
     prefix: '--njord-sev-{crit,high,med,low,diag,ok}',
-    name: 'The severity ramp',
-    what: 'Alarm priority as a mark colour, plus the ink that sits on it and the text colour for a normal surface.',
+    name: 'Alarm priority',
+    what: 'The colour of the dot, of a number on top of it, and of text.',
   },
   {
     prefix: '--njord-fl-*',
@@ -65,15 +67,20 @@ const families = [
     name: 'Process screens',
     what: 'Symbols, vessels, pipes and alarm badges. Running and stopped are both neutral; strong colour is only for alarms.',
   },
+    {
+    prefix: '--njord-chart-1 … --njord-chart-8',
+    name: 'Charts',
+    what: 'Lines and bars in charts and trends. None of them is an alarm colour.',
+  },
   {
     prefix: '--njord-r-* · --njord-shadow*',
-    name: 'Radii and elevation',
-    what: 'Five radii, four shadows. Shadows are light, so screens stay easy to read.',
+    name: 'Corners and shadows',
+    what: 'Five corner sizes and four shadows.',
   },
   {
     prefix: '--njord-font-{sans,mono}',
-    name: 'The two families',
-    what: 'Inter carries language, JetBrains Mono carries every number, tag, duration and setpoint.',
+    name: 'Fonts',
+    what: 'Inter for words. JetBrains Mono for readings, tags, times and setpoints.',
   },
 ]
 
@@ -99,7 +106,7 @@ export default function DesignTokens() {
       </div>
 
       {/* ── Families ── */}
-      <h2 className="mt-9 text-base font-bold text-ink">The families</h2>
+      <h2 className="mt-9 text-base font-bold text-ink">The groups</h2>
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {families.map(({ prefix, name, what }, i) => (
           <div key={prefix} className={`px-5 py-4 ${i > 0 ? 'border-t border-slate-100' : ''}`}>
@@ -112,7 +119,7 @@ export default function DesignTokens() {
         ))}
       </div>
       <p className="mt-3 text-[13px] leading-relaxed text-slate-600">
-        Every value, with its usage rule and contrast note, is on{' '}
+        All values are on{' '}
         <Link href="/foundations/color" className="font-semibold text-primary-text hover:underline">
           Foundations → Color
         </Link>{' '}
@@ -133,56 +140,45 @@ export default function DesignTokens() {
         <Bullets
           items={[
             <>
-              <C>-bg</C> is a fill. <C>-text</C> is ink on an ordinary surface. <C>-solid</C> is a
-              fill that carries white text at AA.
+              <C>-bg</C> is a light background, <C>-text</C> is for text, and <C>-solid</C> is a strong background for white text.
             </>,
             <>
-              Never set a bare <C>--njord-sev-*</C> as text. Those are mark colours: dots, rails,
-              chart fills. <C>--njord-sev-crit</C> is only 3.73:1 on white and{' '}
-              <C>--njord-sev-high</C> is 2.06:1. Words use <C>--njord-sev-*-text</C>.
+              <C>--njord-sev-*</C> is for dots and lines. For words, use <C>--njord-sev-*-text</C>.
             </>,
             <>
-              When a number sits directly on a severity fill, its ink is{' '}
-              <C>--njord-sev-*-ink</C>: white on some rungs, near-black on others. It is not always
-              white.
+              For a number on top of a priority colour, use <C>--njord-sev-*-ink</C>. It is not always white.
             </>,
             <>
-              <C>--njord-success</C> is an indicator green at 2.3:1 on white. It marks a state; it
-              never carries text. For a positive action surface use <C>--njord-success-solid</C>.
+              <C>--njord-success</C> is too light for text. Behind white text, use <C>--njord-success-solid</C>.
             </>,
             <>
-              <C>--njord-slate-350</C> is decorative only; hairlines and dots. It does not clear AA
-              as text. <C>--njord-slate-400</C> is the lightest step that does.
+              <C>--njord-slate-350</C> is only for thin lines and dots. The lightest grey for text is <C>--njord-slate-400</C>.
             </>,
           ]}
         />
       </Card>
 
       <Card title="How to reference one">
-        Values in a style class are <C>var()</C> references, always. This is what makes the dark and
-        legacy skins possible: they re-point the same names and nothing else changes.
+        Always write <C>var(--njord-…)</C> in a style class. Then the colour changes with the theme.
         <CodeBlock
           code={`{
   "base": {
     "style": {
       "backgroundColor": "var(--njord-critical-solid)",
-      "color": "#FFFFFF",
+      "color": "var(--njord-white)",
       "borderRadius": "var(--njord-r-sm)",
       "fontFamily": "var(--njord-font-sans)"
     }
   }
 }
 
-/* wrong: does not change with the skin */
+/* wrong: does not change with the theme */
 { "base": { "style": { "backgroundColor": "#D8302B" } } }`}
         />
       </Card>
 
-      <Card title="Skins are the same tokens, re-pointed">
-        Three skins ship: modern (default), dark and legacy. A skin is a list of overrides under a
-        selector: no second stylesheet, no forked components. The dark skin is already in the theme
-        file as <C>.njord-theme-dark</C>. Components that use tokens follow it. Components with a
-        typed-in colour do not. See{' '}
+      <Card title="Themes">
+        There are three themes: Modern (default), Dark and Legacy. Each gives the same tokens other values. Dark is already in the theme file as <C>.njord-theme-dark</C>. See{' '}
         <Link href="/styles/themes" className="font-semibold text-primary-text hover:underline">
           Themes
         </Link>
@@ -192,10 +188,8 @@ export default function DesignTokens() {
       {/* ── Web ── */}
       <h2 className="mt-9 text-base font-bold text-ink">If you are building for the web too</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-600">
-        The same token set exists with a <C>--color-</C> prefix for browser builds, wired as Tailwind
-        v4 theme variables so each one is also a utility class: <C>bg-critical-solid</C>,{' '}
-        <C>text-warning-text</C>, <C>rounded-lg</C>, <C>text-body</C>. The names after the prefix are
-        identical to the Ignition ones, so a token is greppable across both codebases.
+        The same tokens exist with the prefix <C>--color-</C>, for Tailwind v4. Each one is also a class: <C>bg-critical-solid</C>,{' '}
+        <C>text-warning-text</C>, <C>rounded-lg</C>, <C>text-body</C>. The rest of the name is the same as in Ignition.
       </p>
       <CodeBlock
         label="Downloadable from this site"
@@ -203,14 +197,14 @@ export default function DesignTokens() {
 @import "tailwindcss";
 @import "./tokens.css";
 
-/* tokens.json — a flat name → value map, if you need neither */`}
+/* tokens.json — a plain list of names and values */`}
         download={{ href: asset('/downloads/tokens.css'), filename: 'tokens.css' }}
       />
       <p className="mt-2 text-[12px] leading-relaxed text-slate-500">
         <a href={asset('/downloads/tokens.json')} download className="font-semibold text-primary-text hover:underline">
           tokens.json
         </a>{' '}
-        · a flat map for a consumer that speaks neither Tailwind nor Perspective.
+        · a plain list of names and values, for other tools.
       </p>
       <p className="mt-2 text-[12px] leading-relaxed text-slate-500">
         <a
@@ -220,8 +214,7 @@ export default function DesignTokens() {
         >
           njord-process-symbols.zip
         </a>{' '}
-        · the 48 SCADA symbols as flat SVG in all three skins, for Figma or anywhere CSS variables
-        do not reach. See{' '}
+        · the 48 SCADA symbols as flat SVG in all three themes, for example for Figma. See{' '}
         <Link href="/components/scada-symbols" className="font-semibold text-primary-text hover:underline">
           SCADA symbols
         </Link>

@@ -3,6 +3,8 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Svg, Switch, icons } from '../../../components/demo'
 import { mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Switch' }
+
 const MobileSwitch = ({ on }: { on: boolean }) => (
   <span
     className={`relative inline-block h-7 w-[46px] shrink-0 rounded-[20px] transition-colors ${

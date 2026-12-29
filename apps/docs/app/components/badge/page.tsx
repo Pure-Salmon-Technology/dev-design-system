@@ -2,15 +2,17 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Badge' }
+
 const badge =
   'inline-flex items-center gap-[5px] rounded-sm px-2 py-[3px] text-[10px] font-bold uppercase tracking-[0.5px] whitespace-nowrap'
 
 const variants: Variant[] = [
   {
-    name: 'Severity badges',
+    name: 'Priority badges',
     platform: 'Desktop',
     description:
-      'The alarm priority ramp. Critical is the only one that inverts to a solid fill; it uses critical-solid (#D8302B) so white text stays AA. The rest are tint-on-tint.',
+      'The alarm priority. Only Critical has a solid background.',
     preview: (
       <div className="flex flex-wrap items-center gap-2">
         <span className={`${badge} bg-critical-solid text-white`}>Critical</span>
@@ -31,7 +33,7 @@ bg-slate-100   text-slate-600      {/* Low / Diagnostic */}`,
     name: 'Status badges',
     platform: 'Desktop',
     description:
-      'Non-alarm conditions: equipment health, connection, review state. Same geometry, drawn from the status tint triplets.',
+      'For states that are not alarms, such as a review or a connection. Same size as a priority badge.',
     preview: (
       <div className="flex flex-wrap items-center gap-2">
         <span className={`${badge} bg-success-bg text-success-text`}>Normal</span>
@@ -51,7 +53,7 @@ bg-slate-100   text-slate-600`,
     name: 'Count badge',
     platform: 'Desktop',
     description:
-      'A mono numeral on the critical-solid fill, pinned to the sidebar item or bell it counts. A 2px white ring separates it from whatever it overlaps.',
+      'The number of unacknowledged alarms, on the Alarms item in the sidebar.',
     preview: (
       <div className="flex items-center gap-8">
         <div className="flex items-center gap-3 rounded-md bg-ink px-3 py-2">
@@ -155,9 +157,8 @@ export default function BadgePage() {
       title="Badge"
       intro={
         <>
-          A short, uppercase label that classifies the thing beside it. Badges are 10px.{' '}
-          <Mobile>Mobile badges are 9px. </Mobile> Counts are always mono so a number changing from 9 to 10 does not
-          shift the row.
+          A short label in capitals, 10px, that says the priority or state of something.{' '}
+          <Mobile>Mobile badges are 9px. </Mobile> 
         </>
       }
       variants={variants}
@@ -166,20 +167,16 @@ export default function BadgePage() {
         heading: 'Rules',
         items: [
           <>
-            Only <strong>Critical</strong> gets a solid fill, and it uses{' '}
-            <code className="font-mono text-[12px]">critical-solid</code> (#D8302B) rather than the
-            bare critical mark; the mark itself is 3.73:1 on white and cannot carry white text.
+            For white text, use <code className="font-mono text-[12px]">critical-solid</code>, not <code className="font-mono text-[12px]">critical</code>, which is too light.
           </>,
           <>
-            Medium alarm priority uses its own royal blue, never brand cyan. Under ISA-101 alarm
-            colour is reserved for alarm state, and cyan already means link / focus / selection.
+            Medium is royal blue, not the brand cyan. Cyan means a link or a selection.
           </>,
           <>
             A badge is not clickable. If it needs a click, use a chip or a button.
           </>,
           <>
-            On a legacy-skin alarm row every badge goes flat outline, because it sits on one of
-            twelve saturated row fills and no tint would survive.
+            In the Legacy theme, badges on coloured alarm rows have an outline and no background.
           </>,
         ],
       }}

@@ -3,6 +3,8 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { PrioMark, Svg, icons } from '../../../components/demo'
 import { mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Search' }
+
 const kbd = 'rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[12px] font-semibold text-slate-500'
 
 const Field = ({ q }: { q: string }) => (
@@ -28,15 +30,15 @@ const Foot = ({ trend = false }: { trend?: boolean }) => (
 )
 
 const groups: { g: string; rows: { l: string; h: string; level?: 'critical' | 'high'; sel?: boolean }[] }[] = [
-  { g: 'Tanks', rows: [{ l: 'Tank 4', h: 'RAS 2', level: 'critical' }] },
+  { g: 'Tanks', rows: [{ l: 'Tank 4', h: 'DPT1 Fish Tank', level: 'critical' }] },
   {
     g: 'Parameters',
     rows: [
-      { l: 'Tank 4 oxygen', h: 'DO-0403', level: 'critical', sel: true },
-      { l: 'Tank 4 temperature', h: 'TT-0404' },
+      { l: 'Tank 4 oxygen', h: 'DPT1-FTA4-OT1', level: 'critical', sel: true },
+      { l: 'Tank 4 temperature', h: 'DPT1-FTA4-TT1' },
     ],
   },
-  { g: 'Equipment', rows: [{ l: 'Tank 4 feeder', h: 'HF-0412' }] },
+  { g: 'Equipment', rows: [{ l: 'Tank 4 feeder', h: 'DPT1-FTA4-FD1' }] },
 ]
 
 const variants: Variant[] = [

@@ -3,6 +3,8 @@ import NjIcon from '../../../components/NjIcon'
 import { Tabs, btn } from '../../../components/demo'
 import TemplateSpec from '../../../components/TemplateSpec'
 
+export const metadata = { title: 'SCADA template' }
+
 export default function ScadaTemplatePage() {
   return (
     <div className="max-w-[900px]">

@@ -31,7 +31,7 @@ type KpiData = { l: string; v: string; u?: string; d: string; tone?: Tone; warnV
 
 const TONE: Record<Tone, string> = { normal: 'text-slate-600', warning: 'text-warning-text', critical: 'text-critical-text' }
 
-function Kpis({ rows, line = false }: { rows: KpiData[]; line?: boolean }) {
+export function Kpis({ rows, line = false }: { rows: KpiData[]; line?: boolean }) {
   return (
     <div className="grid grid-cols-4 gap-4">
       {rows.map(({ l, v, u, d, tone = 'normal', warnValue }) => (

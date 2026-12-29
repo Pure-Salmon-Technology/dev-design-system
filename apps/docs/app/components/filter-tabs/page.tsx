@@ -3,6 +3,8 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Svg, Tabs, icons } from '../../../components/demo'
 import { mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Tabs' }
+
 const seg = 'rounded-md px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors'
 
 const variants: Variant[] = [

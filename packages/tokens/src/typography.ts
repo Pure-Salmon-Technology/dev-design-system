@@ -43,7 +43,7 @@ export const typeScale = {
     lineHeight: '40px',
     fontWeight: 600,
     letterSpacing: '-1px',
-    usage: 'Hero figure: a score or single dominant number. Tabular-nums.',
+    usage: 'One very large number, such as a score.',
   },
   metric: {
     token: 'metric',
@@ -52,7 +52,7 @@ export const typeScale = {
     lineHeight: '32px',
     fontWeight: 400,
     letterSpacing: '-0.5px',
-    usage: 'The headline number on a KPI card. Tabular-nums.',
+    usage: 'The number on a KPI card.',
   },
   h1: {
     token: 'h1',
@@ -61,7 +61,7 @@ export const typeScale = {
     lineHeight: '32px',
     fontWeight: 700,
     letterSpacing: '-0.2px',
-    usage: 'Page title. Screens carry no in-page h1 · the top bar owns it.',
+    usage: 'Large title, for example in a report.',
   },
   title: {
     token: 'title',
@@ -70,7 +70,7 @@ export const typeScale = {
     lineHeight: '28px',
     fontWeight: 700,
     letterSpacing: '-0.2px',
-    usage: 'The top-bar page title. Louder than h2 · the screen owns no in-page h1.',
+    usage: 'The page title in the top bar.',
   },
   readout: {
     token: 'readout',
@@ -79,7 +79,7 @@ export const typeScale = {
     lineHeight: '28px',
     fontWeight: 600,
     letterSpacing: '-0.5px',
-    usage: 'Mid-size numeric readout, between card-title and metric. Tabular-nums.',
+    usage: 'A reading that is larger than the text around it.',
   },
   h2: {
     token: 'h2',
@@ -106,7 +106,7 @@ export const typeScale = {
     lineHeight: '20px',
     fontWeight: 600,
     letterSpacing: '0',
-    usage: 'Emphasised body · list row titles, labelled values.',
+    usage: 'Bold text, titles of list rows and values with a label.',
   },
   body: {
     token: 'body',
@@ -134,7 +134,7 @@ export const typeScale = {
     lineHeight: '16px',
     fontWeight: 400,
     letterSpacing: '0',
-    usage: 'Secondary copy, table cells, helper text.',
+    usage: 'Help text and other secondary text.',
   },
   data: {
     token: 'data',
@@ -143,7 +143,7 @@ export const typeScale = {
     lineHeight: '16px',
     fontWeight: 400,
     letterSpacing: '0',
-    usage: 'Inline readings and durations. Tabular-nums.',
+    usage: 'Readings and durations in text and tables.',
   },
   tag: {
     token: 'tag',
@@ -152,7 +152,7 @@ export const typeScale = {
     lineHeight: '16px',
     fontWeight: 400,
     letterSpacing: '0.3px',
-    usage: 'Equipment tags and instrument IDs (TK-04, PT-1201).',
+    usage: 'Equipment tags and instrument IDs (DPT1-SMP0-PU1).',
   },
   caption: {
     token: 'caption',
@@ -161,7 +161,7 @@ export const typeScale = {
     lineHeight: '16px',
     fontWeight: 400,
     letterSpacing: '0',
-    usage: 'Timestamps and de-emphasised meta lines.',
+    usage: 'Times and small extra lines.',
   },
   eyebrow: {
     token: 'eyebrow',
@@ -171,7 +171,7 @@ export const typeScale = {
     fontWeight: 700,
     letterSpacing: '0.8px',
     transform: 'uppercase',
-    usage: 'KPI label above a metric; small block headings.',
+    usage: 'The name on a KPI card, and small headings.',
   },
   axis: {
     token: 'axis',
@@ -180,7 +180,7 @@ export const typeScale = {
     lineHeight: '12px',
     fontWeight: 400,
     letterSpacing: '0',
-    usage: 'Chart tick labels ONLY. Never for interface text: it does not meet minimum legibility.',
+    usage: 'Numbers along the axes of a chart. Nothing else, because it is too small.',
   },
   badge: {
     token: 'badge',
@@ -190,7 +190,7 @@ export const typeScale = {
     fontWeight: 700,
     letterSpacing: '0.5px',
     transform: 'uppercase',
-    usage: 'Badges, severity chips, state tags.',
+    usage: 'Badges and state tags.',
   },
 } as const satisfies Record<string, TypeToken>
 

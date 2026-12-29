@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 
 import CodeBlock from '../../../components/CodeBlock'
 
+export const metadata = { title: 'Empty & loading states' }
+
 function C({ children }: { children: ReactNode }) {
   return (
     <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[12px] text-ink">
@@ -93,7 +95,7 @@ const reasons: {
 const sizes = [
   { name: 'region', padding: '72 / 24', tile: '56px', gap: '14', title: 'card-title', use: 'A whole card or panel' },
   { name: 'card', padding: '48 / 24', tile: '48px', gap: '12', title: 'body-strong', use: 'A dialog body or list card' },
-  { name: 'compact', padding: '32 / 20', tile: '40px', gap: '10', title: 'body-strong', use: 'A small panel or side rail' },
+  { name: 'compact', padding: '32 / 20', tile: '40px', gap: '10', title: 'body-strong', use: 'A small panel' },
   { name: 'row', padding: '32 / 20', tile: '24px, no tile', gap: '10', title: 'body', use: 'Inside a table body · laid out horizontally' },
 ]
 
@@ -164,7 +166,7 @@ export default function StatesPage() {
           <Tile size={56} tone="neutral" glyph={reasons[1].glyph} />
           <p className="text-base font-bold text-ink">No alarms match these filters</p>
           <p className="max-w-[360px] text-[13px] leading-relaxed text-slate-600">
-            Priority: Critical, High · Area: RAS 2 · Last 24 hours
+            Priority: Critical, High · Area: DPT1 · Last 24 hours
           </p>
           <button className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-sm">
             Clear filters

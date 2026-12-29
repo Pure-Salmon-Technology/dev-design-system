@@ -1,103 +1,60 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
+import { Kpis } from '../../../components/njord-dashboard'
+import { Zoom } from '../../../components/njord-shell'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile, mobileItems } from '../../../components/scope'
+
+export const metadata = { title: 'KPI card' }
 
 const variants: Variant[] = [
   {
     name: 'KPI row',
     platform: 'Desktop',
     description:
-      'Eyebrow label, mono metric, then a delta. The row is an auto-fit grid with a 208px minimum, so it drops from four columns to two rather than squeezing the numbers.',
+      'A name, a number and one line of detail. Every card on the Dashboard is a link, so the name is blue and there is an arrow in the corner.',
     preview: (
-      <div className="grid w-[560px] grid-cols-2 gap-4">
-        {[
-          { l: 'Active alarms', v: '7', u: '', d: '+2 vs 24h', tone: 'text-critical-text' },
-          { l: 'Recirculation', v: '1 284', u: 'm³/h', d: '−1.2%', tone: 'text-slate-500' },
-          { l: 'Feed today', v: '318', u: 'kg', d: '+4.1%', tone: 'text-success-text' },
-          { l: 'Mean O₂', v: '8.1', u: 'mg/L', d: 'stable', tone: 'text-slate-500' },
-        ].map(({ l, v, u, d, tone }) => (
-          <div
-            key={l}
-            className="rounded-xl border border-slate-200 bg-white px-[18px] py-4 shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_rgba(0,0,0,0.06)]"
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-slate-400">{l}</p>
-            <p className="mt-3 mb-[5px] flex items-baseline gap-[5px]">
-              <span className="font-mono text-2xl tracking-[-0.5px] text-ink tabular-nums">{v}</span>
-              {u && <span className="text-xs text-slate-600">{u}</span>}
-            </p>
-            <p className={`font-mono text-xs tabular-nums ${tone}`}>{d}</p>
-          </div>
-        ))}
-      </div>
+      <Zoom width={1160} fit={832}>
+        <Kpis
+          rows={[
+            { l: 'Active alarms', v: '18', d: '2 critical · 8 high · 16 new since 06:45', tone: 'critical' },
+            { l: 'Over capacity', v: '1', d: 'Tank 2 · 105 % of max', tone: 'warning' },
+            { l: 'Mortality · 7 days', v: '5 041', u: 'fish', d: '1.9 % of stock · ↓ vs previous week' },
+            { l: 'Deactivated', v: '4', d: '2 new since 06:45 · 3 blocked · 1 out of service' },
+          ]}
+        />
+      </Zoom>
     ),
-    code: `<div className="rounded-xl border border-slate-200 bg-white px-[18px] py-4 shadow">
-  <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-slate-400">Active alarms</p>
-  <p className="mt-3 mb-[5px] flex items-baseline gap-[5px]">
-    <span className="font-mono text-2xl tabular-nums text-ink">7</span>
-    <span className="text-xs text-slate-600">m³/h</span>
-  </p>
-  <p className="font-mono text-xs text-critical-text tabular-nums">+2 vs 24h</p>
-</div>
+    code: `<button className="rounded-xl border border-slate-200 bg-white p-4 text-left shadow
+  hover:border-slate-300 hover:shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+  <span className="flex justify-between text-xs font-bold uppercase tracking-[0.6px] text-primary-text">
+    Active alarms <ChevronRightIcon size={16} />
+  </span>
+  <span className="font-mono text-2xl tabular-nums text-ink">18</span>
+  <span className="font-mono text-xs text-critical-text">2 critical · 8 high</span>
+</button>
 
 {/* the row */}
 <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr))]">`,
   },
   {
-    name: 'Vitals variant',
+    name: 'Water chemistry',
     platform: 'Desktop',
     description:
-      'A 2px brand-cyan top rail marks the row as live process vitals rather than counted totals. Everything else is identical.',
+      'The same card with a 2px cyan line at the top, for live measurements. The number itself is coloured only when it is outside its limit.',
     preview: (
-      <div className="grid w-[560px] grid-cols-2 gap-4">
-        {[
-          { l: 'Dissolved O₂', v: '6.2', u: 'mg/L' },
-          { l: 'Temperature', v: '12.4', u: '°C' },
-        ].map(({ l, v, u }) => (
-          <div
-            key={l}
-            className="rounded-xl border border-slate-200 border-t-2 border-t-primary bg-white px-[18px] py-4 shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_rgba(0,0,0,0.06)]"
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-slate-400">{l}</p>
-            <p className="mt-3 flex items-baseline gap-[5px]">
-              <span className="font-mono text-2xl tracking-[-0.5px] text-ink tabular-nums">{v}</span>
-              <span className="text-xs text-slate-600">{u}</span>
-            </p>
-          </div>
-        ))}
-      </div>
+      <Zoom width={1160} fit={832}>
+        <Kpis
+          line
+          rows={[
+            { l: 'Min O₂ sat', v: '80.7', u: '%', d: 'Tank 2 · below emergency O₂ limit 82 %', tone: 'warning', warnValue: true },
+            { l: 'Tanks in operation', v: '29', u: 'of 30', d: '1 deactivated' },
+            { l: 'Max TAN', v: '0.62', u: 'mg/L', d: 'Biofilter · alarm limit 1.50 mg/L' },
+            { l: 'Max turbidity', v: '0.45', u: 'NTU', d: 'Drum filter outlet · alarm limit 1.0 NTU' },
+          ]}
+        />
+      </Zoom>
     ),
-    code: `<div className="rounded-xl border border-slate-200 border-t-2 border-t-primary
-  bg-white px-[18px] py-4 shadow">
-  …
-</div>`,
-  },
-  {
-    name: 'Clickable KPI',
-    platform: 'Desktop',
-    description:
-      'A KPI that drills into a filtered view. Its eyebrow turns primary-text to advertise the link, and hover deepens the border and shadow; the card itself is the target.',
-    preview: (
-      <button className="w-[268px] rounded-xl border border-slate-200 bg-white px-[18px] py-4 text-left shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.8px] text-primary-text">
-          Unacknowledged
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </p>
-        <p className="mt-3 mb-[5px] flex items-baseline gap-[5px]">
-          <span className="font-mono text-2xl tracking-[-0.5px] text-ink tabular-nums">4</span>
-        </p>
-        <p className="font-mono text-xs text-critical-text tabular-nums">2 stale &gt; 24h</p>
-      </button>
-    ),
-    code: `<button className="w-full rounded-xl border border-slate-200 bg-white px-[18px] py-4
-  text-left shadow transition-[border-color,box-shadow]
-  hover:border-slate-300 hover:shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-  <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-primary-text">
-    Unacknowledged <ChevronRightIcon />
-  </p>
-  …
-</button>`,
+    code: `<button className="rounded-xl border border-slate-200 border-t-2 border-t-primary bg-white p-4 …">`,
   },
   {
     name: 'Mobile · vitals grid',
@@ -210,8 +167,7 @@ export default function KpiCardPage() {
       title="KPI card"
       intro={
         <>
-          A single number with its label and context. The number is always mono and tabular so a
-          live value updating in place never shifts its neighbours. From top to bottom: label, number, change.
+          One important number with its name and a line of detail.
           <Mobile> Mobile enlarges the metric to 30px and moves status into a coloured sub-line and left rail.</Mobile>
         </>
       }
@@ -221,17 +177,16 @@ export default function KpiCardPage() {
         heading: 'Rules',
         items: [
           <>
-            The metric is <code className="font-mono text-[12px]">tabular-nums</code>, without
-            exception. Otherwise the number jumps sideways when it updates.
+            The detail line is grey when things are normal. Red and amber are only for something abnormal. Do not colour
+            a number because it went up or down.
           </>,
           <>
-            The unit is a separate, smaller, quieter span; it is not part of the number and should
-            never compete with it.
+            The number uses the mono font with <code className="font-mono text-[12px]">tabular-nums</code>, so it does
+            not move when it updates.
           </>,
-          <>
-            A four-card row splits 2×2 below 1180px rather than leaving one orphan on a three-wide
-            row.
-          </>,
+          <>The unit is smaller than the number.</>,
+          <>Four cards in a row become two and two below 1180px.</>,
+          <>A card that is not a link has a grey name and no arrow.</>,
           ...mobileItems(<>
             Status on mobile is carried by three things at once: border tone, left rail and the
             sub-line&rsquo;s text colour. Never by the metric&rsquo;s own colour.

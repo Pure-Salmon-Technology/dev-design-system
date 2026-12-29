@@ -1,6 +1,8 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Sparkline' }
+
 const series = [8.4, 8.3, 8.5, 8.2, 7.9, 7.6, 7.4, 7.1, 6.9, 6.6, 6.4, 6.2]
 
 function path(data: number[], w: number, h: number, zero = false) {

@@ -1,6 +1,8 @@
 import { radii as radiiTokens, elevation } from '@njord/tokens'
 import { Mobile, SHOW_MOBILE, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Elevation & radii' }
+
 // Both scales come from the token package. Names are shown without a prefix;
 // add --njord- for Ignition, --radius- / --shadow- for the web build.
 const SHADOW_USE: Record<string, string> = {
@@ -68,10 +70,7 @@ export default function ElevationAndRadiiPage() {
       </div>
 
       <div className="mt-5 rounded-lg border border-[color-mix(in_srgb,var(--color-warning)_28%,transparent)] bg-warning-bg px-4 py-3 text-[12px] leading-relaxed text-warning-text">
-        The legacy skin sets <code className="font-mono">--shadow-sm</code> and{' '}
-        <code className="font-mono">--shadow</code> to <code className="font-mono">none</code> and
-        leans on heavier borders instead. Never hard-code a shadow value; read it from the token,
-        or cards will float in a skin that is meant to be flat.
+        The Legacy theme has no shadows on cards. Always use the token, so this works by itself.
       </div>
 
       {/* ── Radii ── */}
@@ -135,15 +134,13 @@ export default function ElevationAndRadiiPage() {
         <ul className="mt-3 space-y-2">
           {[
             <>
-              A drawer&rsquo;s scrim is lighter than a dialog&rsquo;s. The list behind a drawer must stay readable.
+              The background behind a drawer is dimmed less than behind a dialog, so the list stays readable.
             </>,
             <>
-              Shadow indicates layer, never emphasis. A card is not more important because it floats
-              higher.
+              A shadow shows that something is on top of the page. Do not use it to make a card look important.
             </>,
             <>
-              Radii scale <em>with the surface</em>: a 6px badge inside a 12px card inside a 12px
-              dialog. Nesting a larger radius inside a smaller one always looks wrong.
+              Small things have small corners: a 6px badge inside a 12px card. Never put larger corners inside smaller ones.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

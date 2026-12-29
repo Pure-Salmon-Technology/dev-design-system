@@ -1,6 +1,8 @@
 import { typeScale, mobileTypeScale, fontWeights } from '@njord/tokens'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Typography' }
+
 const order = [
   'display', 'metric', 'h1', 'title', 'readout', 'h2', 'cardTitle', 'bodyStrong', 'body',
   'sectionLabel', 'small', 'data', 'tag', 'caption', 'eyebrow', 'badge', 'axis',
@@ -12,7 +14,7 @@ const sample: Record<string, string> = {
   axis: '06:00  12:00  18:00',
   metric: '1 284',
   data: '6.24 mg/L',
-  tag: 'PT-1201',
+  tag: 'DPT1-SMP0-PU1',
   badge: 'Critical',
   eyebrow: 'Active alarms',
   sectionLabel: 'Rationalization',
@@ -24,9 +26,8 @@ export default function TypographyPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Foundations</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Typography</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Two font families: <strong>Inter</strong> carries language,{' '}
-        <strong>JetBrains Mono</strong> carries every number, tag, duration and setpoint. If the
-        plant assigned it, it is mono; if a person wrote it, it is sans.
+        Two font families: <strong>Inter</strong> for words and{' '}
+        <strong>JetBrains Mono</strong> for readings, tags, times and setpoints.
       </p>
 
       {/* ── Families ── */}
@@ -36,7 +37,7 @@ export default function TypographyPage() {
           <p className="mt-2 text-2xl font-bold tracking-tight text-ink">Inter</p>
           <p className="mt-1 font-mono text-[11px] text-primary-text">font-sans</p>
           <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
-            Labels, prose, buttons, navigation. Weights 400 – 800.
+            Labels, text, buttons and menus.
           </p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-5">
@@ -83,15 +84,14 @@ export default function TypographyPage() {
           </div>
         </div>
         <p className="mt-3 text-[12px] leading-relaxed text-slate-600">
-          Weight is not a token; set it from the number in each row. The HMI scale is in{' '}
-          <span className="font-mono text-[11px]">px</span>; the web scale is the same values in{' '}
-          <span className="font-mono text-[11px]">rem</span>, so browser text-size settings still
-          work.
+          Weight is not a token; set it from the number in each row. The Ignition sizes are in{' '}
+          <span className="font-mono text-[11px]">px</span>. The web sizes are the same, in{' '}
+          <span className="font-mono text-[11px]">rem</span>, so they follow the text size set in the browser.
         </p>
       </div>
 
       {/* ── Scale ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Scale</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Text styles</h2>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {order.map((key) => {
           const t = typeScale[key]
@@ -109,7 +109,7 @@ export default function TypographyPage() {
                     textTransform: 'transform' in t ? (t.transform as 'uppercase') : undefined,
                   }}
                 >
-                  {sample[key] ?? 'Dissolved oxygen low-low'}
+                  {sample[key] ?? 'Dissolved oxygen Low-low alarm'}
                 </span>
                 <span className="font-mono text-[11px] text-slate-400">
                   {t.fontSize} / {t.lineHeight} · {t.fontWeight}
@@ -186,35 +186,19 @@ export default function TypographyPage() {
         <ul className="mt-3 space-y-2">
           {[
             <>
-              <strong className="font-semibold text-ink">
-                <code className="font-mono text-[12px]">line-height: 1</code> is correct on a
-                single-line chip whose height comes from its own padding.
-              </strong>{' '}
-              A button label, a badge, a percentage centred in a ring: applying the role&rsquo;s
-              leading there changes the geometry for no legibility gain. Everywhere the text can
-              wrap or sits in a flow, the role&rsquo;s pixel leading is explicit.
+              Readings, tags and times use <code className="font-mono text-[12px]">tabular-nums</code>, so the digits do not move when a value updates.
             </>,
             <>
-              <strong className="font-semibold text-ink">Audit the resolved CSSOM, not a list of
-              files.</strong> Walk <code className="font-mono text-[12px]">document.styleSheets</code>{' '}
-              and check every rule that actually resolved. A list of files is easy to get wrong and can miss theme overrides.
+              The page title is only in the top bar. Do not repeat it on the page.
             </>,
             <>
-              Every mono role is <code className="font-mono text-[12px]">tabular-nums</code>. A
-              polling value with proportional digits jitters, and a column of durations will not
-              align.
+              On a badge or a button with one line of text, use a line height of 1. Its height comes from the padding. Everywhere else, use the line height of the text style.
             </>,
             <>
-              Screens carry no in-page <code className="font-mono text-[12px]">h1</code>; the top
-              bar owns the page title, so the content below keeps the same y on every screen.
+              Never write a sentence in the mono font, and never write a tag in Inter.
             </>,
             <>
-              Text size is a user preference implemented as{' '}
-              <code className="font-mono text-[12px]">zoom</code> on the working area, not a
-              font-size sweep. The layout reflows at the new size, so nothing can overlap.
-            </>,
-            <>
-              Never set a sentence in mono, and never set an equipment tag in sans.
+              Users can make the text larger in Preferences. See Density &amp; text size.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

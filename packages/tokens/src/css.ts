@@ -9,7 +9,7 @@
 // aliases and the --text-* scale are web-only; Perspective sizes type inline).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { palette, status, severity, severityChip, fluids, scada } from './color.js'
+import { palette, status, severity, severityChip, fluids, scada, chart } from './color.js'
 import { fontFamilies, typeScale, mobileTypeScale, textSizes } from './typography.js'
 import { radii, elevation, shell, target } from './layout.js'
 import { spacing, layoutSpacing, clearance } from './spacing.js'
@@ -227,6 +227,13 @@ export function tokenGroups(): CssGroup[] {
     value,
   }))
 
+    const ch: CssToken[] = Object.entries(chart).map(([n, c]) => ({
+    web: `--color-chart-${n}`,
+    ignition: `--njord-chart-${n}`,
+    value: c.color,
+    comment: `Chart series · ${c.label.toLowerCase()}`,
+  }))
+
   const fonts: CssToken[] = [
     {
       web: '--font-sans',
@@ -413,6 +420,7 @@ export function tokenGroups(): CssGroup[] {
     { title: 'Severity: filled chip pairs (fill + the ink it carries)', tokens: sevChip },
     { title: 'Process-fluid colours (optional, off by default)', tokens: fl },
     { title: 'Process screens (ISA-101)', tokens: sc },
+    { title: 'Charts and trends · series colours', tokens: ch },
     { title: 'Font families', tokens: fonts },
     { title: 'Type scale · semantic text roles', tokens: type },
     { title: 'Type scale · mobile re-tuned roles (393px)', tokens: mobileType },

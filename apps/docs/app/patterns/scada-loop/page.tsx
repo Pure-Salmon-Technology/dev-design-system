@@ -2,6 +2,8 @@ import ProcessDemo, { ProcessLegend } from '../../../components/process-demo'
 import { ControlStrip, EquipmentPopup, SensorPopup } from '../../../components/njord-popups'
 import { Mobile, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'SCADA loop' }
+
 export default function ScadaLoopPage() {
   return (
     <div className="max-w-[900px]">
@@ -65,7 +67,7 @@ export default function ScadaLoopPage() {
         <div className="flex items-center gap-2.5 border-b border-slate-100 px-4 py-3">
           <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-success" />
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-ink">RAS 2 recirculation</span>
+            <span className="block text-sm font-bold text-ink">DPT1 recirculation</span>
             <span className="block text-xs font-semibold text-success-text">Running</span>
           </span>
           <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">4/4</span>

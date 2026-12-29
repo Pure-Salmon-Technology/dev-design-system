@@ -1,6 +1,8 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Bottom sheet' }
+
 const variants: Variant[] = [
   {
     name: 'Bottom sheet',
@@ -10,7 +12,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="relative p-0">
         <div className="p-4">
-          {['DO-0403 · Dissolved oxygen low', 'PU-11A · Vibration high'].map((t) => (
+          {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
             <div key={t} className="mb-2 rounded-[14px] border border-slate-200 bg-white px-3 py-2.5 text-[12px] text-slate-600">
               {t}
             </div>
@@ -69,8 +71,8 @@ const variants: Variant[] = [
             </div>
             <div className="overflow-y-auto">
               {[
-                ['Tank TK-04', 'RAS 2 · 42 400 fish'],
-                ['DO-0403', 'Dissolved oxygen · TK-04'],
+                ['Tank 4', 'DPT1 · 42 400 fish'],
+                ['DPT1-FTA4-OT1', 'Dissolved oxygen · TK-04'],
                 ['TK-04 feed schedule', 'Feeding · 6 cycles/day'],
               ].map(([t, s], i, a) => (
                 <button
@@ -108,7 +110,7 @@ const variants: Variant[] = [
           <div className="w-full rounded-[20px] bg-white px-4 pt-4 pb-5">
             <p className="mt-1 mb-1.5 text-[17px] font-extrabold text-ink">Disable this alarm?</p>
             <p className="text-[13px] leading-relaxed text-slate-600">
-              DO-0403 will stop annunciating until it is re-enabled from the desktop console.
+              DPT1-FTA4-OT1 will stop annunciating until it is re-enabled from the desktop console.
             </p>
             <div className="mt-3.5 flex gap-[9px]">
               <button className="inline-flex h-[50px] flex-1 items-center justify-center rounded-[14px] border border-slate-200 bg-white text-sm font-bold text-ink">

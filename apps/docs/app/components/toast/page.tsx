@@ -3,6 +3,8 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Svg, icons } from '../../../components/demo'
 import { ifMobile } from '../../../components/scope'
 
+export const metadata = { title: 'Toast' }
+
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
     <polyline points="20 6 9 17 4 12" />
@@ -50,7 +52,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="relative p-0">
         <div className="p-4">
-          {['DO-0403 · Dissolved oxygen low', 'PU-11A · Vibration high'].map((t) => (
+          {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
             <div key={t} className="mb-2 rounded-[14px] border border-slate-200 bg-white px-3 py-2.5 text-[12px] text-slate-600">
               {t}
             </div>

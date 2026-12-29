@@ -1,6 +1,8 @@
 import { NavList, Rules, TopBar, type Crumb } from '../../../components/njord-shell'
 import { Mobile, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Navigation & breadcrumbs' }
+
 const process: Crumb[] = [{ l: 'Building 1', menu: true }, { l: 'DPT1', menu: true }]
 const ras: Crumb[] = [...process, { l: 'RAS', title: true }]
 
@@ -77,7 +79,7 @@ export default function NavigationAndBreadcrumbsPage() {
             </button>
             <div className="min-w-0">
               <div className="text-2xl font-extrabold leading-[1.1] tracking-[-0.5px] text-ink">Alarms</div>
-              <div className="mt-[3px] truncate text-[12px] text-slate-500">Bergen · RAS 2 · 7 active</div>
+              <div className="mt-[3px] truncate text-[12px] text-slate-500">Bergen · DPT1 · 7 active</div>
             </div>
           </div>
         </div>

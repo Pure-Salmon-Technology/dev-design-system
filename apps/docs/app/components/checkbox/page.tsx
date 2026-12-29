@@ -2,6 +2,8 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Checkbox & radio' }
+
 const Check = ({ size = 11 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="20 6 9 17 4 12" />
@@ -55,8 +57,8 @@ const variants: Variant[] = [
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Alarm</span>
         </div>
         {[
-          { t: 'TK-04 · Dissolved oxygen low', on: true },
-          { t: 'PU-11 · Pump vibration high', on: false },
+          { t: 'Tank 4 · Dissolved oxygen low', on: true },
+          { t: 'Lift pump 1 · Pump vibration high', on: false },
         ].map(({ t, on }) => (
           <div key={t} className="flex items-center gap-3 border-b border-slate-100 px-3.5 py-3 last:border-b-0">
             <span
@@ -124,8 +126,8 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame>
         {[
-          { t: 'TK-04 · DO low', s: 'Rationalized · reviewed 12 Mar', on: true },
-          { t: 'PU-11 · Vibration high', s: 'Awaiting review', on: false },
+          { t: 'Tank 4 · DO low', s: 'Rationalized · reviewed 12 Mar', on: true },
+          { t: 'Lift pump 1 · Vibration high', s: 'Awaiting review', on: false },
         ].map(({ t, s, on }, i, a) => (
           <button
             key={t}

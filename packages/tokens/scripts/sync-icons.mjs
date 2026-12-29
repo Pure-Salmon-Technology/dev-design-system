@@ -39,7 +39,8 @@ if (!appRoot) {
 // folder inside the project (it documents rather than renders) and not the
 // case-study or handoff copies, which are snapshots and would resurrect names
 // the app has already dropped.
-const SURFACES = ['lib', 'screens', 'mobile']
+// The mobile folder is left out while mobile is out of scope.
+const SURFACES = ['lib', 'screens']
 const CODE = new Set(['.jsx', '.js'])
 
 function walk(dir, out = []) {
@@ -66,9 +67,20 @@ if (!files.length) {
 const counts = new Map()
 for (const f of files) {
   const text = readFileSync(f, 'utf8')
-  for (const m of text.matchAll(/name="([a-z0-9-]+)"/g)) {
-    counts.set(m[1], (counts.get(m[1]) ?? 0) + 1)
+    const add = (n) => counts.set(n, (counts.get(n) ?? 0) + 1)
+  // <Icon name="x"> and <Icon name={open ? "x" : "y"}>
+  for (const m of text.matchAll(/<Icon\b[^>]*?name=(?:"([a-z0-9-]+)"|\{([^}]*)\})/g)) {
+    if (m[1]) add(m[1])
+    else for (const q of m[2].matchAll(/"([a-z][a-z0-9-]+)"/g)) add(q[1])
   }
+  // icon="x" and { icon: "x" }
+  for (const m of text.matchAll(/\bicon(?:=|:\s*)\{?"([a-z][a-z0-9-]*)"/g)) add(m[1])
+}
+
+// A quoted word next to an icon is not always an icon ("asc", "high").
+if (lucidePath) {
+  const known = lucideNames(readFileSync(lucidePath, 'utf8'))
+  for (const n of [...counts.keys()]) if (!known.has(n)) counts.delete(n)
 }
 
 // ── 2. what we currently document ────────────────────────────────────────────
@@ -124,6 +136,16 @@ if (!write && drift) process.exit(1)
 // The UMD build stores each icon as `VAR=["svg",<sharedAttrs>,[ ...children ]]`
 // and a frozen PascalName -> VAR map at the end. Names are kebab-cased with a
 // separator before digits too, so BarChart2 is bar-chart-2.
+function lucideNames(text) {
+  const i = text.indexOf('Object.freeze({__proto__:null,')
+  const map = text.slice(i, text.indexOf('})', i))
+  return new Set(
+    [...map.matchAll(/([A-Z][A-Za-z0-9]*):/g)].map((m) =>
+      m[1].replace(/(?<=[a-z])(?=[A-Z])/g, '-').replace(/(?<=[A-Za-z])(?=[0-9])/g, '-').toLowerCase(),
+    ),
+  )
+}
+
 function extractGeometry(text, wanted) {
   const matchBracket = (s, start) => {
     let depth = 0

@@ -4,6 +4,8 @@ import { btn } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Param row' }
+
 const Minus = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14" /></svg>
 )

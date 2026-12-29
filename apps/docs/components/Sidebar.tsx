@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { asset } from './asset'
 import { inScope } from './scope'
 
@@ -108,6 +108,25 @@ export default function Sidebar() {
   // Addresses end with a slash (trailingSlash in next.config.js); the links above do not.
   const pathname = usePathname().replace(/(.)\/$/, '$1')
   const aside = useRef<HTMLElement>(null)
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+
+  // Words in any order, matched against the page name and its section.
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const sections = nav
+    .map(({ section, links }) => ({
+      section,
+      links: links.filter(
+        ({ label, href }) => inScope(href) && words.every((w) => `${section} ${label}`.toLowerCase().includes(w)),
+      ),
+    }))
+    .filter(({ links }) => links.length > 0)
+
+  // After choosing a page: close the menu on narrow screens and clear the filter.
+  const done = () => {
+    setOpen(false)
+    setQuery('')
+  }
 
   // The menu is longer than the screen: scroll the current page into view.
   useEffect(() => {
@@ -117,15 +136,55 @@ export default function Sidebar() {
     const m = menu.getBoundingClientRect()
     const l = link.getBoundingClientRect()
     if (l.top < m.top || l.bottom > m.bottom) menu.scrollTop += l.top - m.top - m.height / 2
-  }, [pathname])
+  }, [pathname, open])
+
+  // Esc closes the menu on narrow screens.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   return (
-    <aside ref={aside} className="w-[260px] shrink-0 sticky top-0 h-screen overflow-y-auto border-r border-slate-200 bg-white flex flex-col">
+    <>
+    {/* Narrow screens: the menu opens from this bar */}
+    <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-2 md:hidden">
+      <Link href="/" onClick={done} className="text-sm font-semibold text-ink">
+        NJORD Design System
+      </Link>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="docs-menu"
+        onClick={() => setOpen(!open)}
+        className="h-11 rounded-md border border-slate-300 px-4 text-sm font-semibold text-ink"
+      >
+        {open ? 'Close' : 'Menu'}
+      </button>
+    </div>
+
+    {/* Dims the page behind the open menu; a click closes it */}
+    {open && <div aria-hidden onClick={() => setOpen(false)} className="fixed inset-x-0 top-[61px] bottom-0 z-40 bg-ink/30 md:hidden" />}
+
+    <aside
+      id="docs-menu"
+      ref={aside}
+      onBlur={(e) => {
+        // Tab past the last link: close, so focus is never behind the menu.
+        const to = e.relatedTarget as HTMLElement | null
+        if (to?.closest('main')) setOpen(false)
+      }}
+      className={`${open ? 'flex' : 'hidden'} fixed top-[61px] bottom-0 left-0 z-50 w-[280px] flex-col overflow-y-auto border-r border-slate-200 bg-white shadow-lg md:sticky md:top-0 md:z-auto md:flex md:h-screen md:w-[260px] md:flex-none md:shadow-none`}
+    >
       {/* Logo: the way back to the overview from anywhere */}
       <Link
         href="/"
+        onClick={done}
         aria-label="NJORD Design System · overview"
-        className="block px-5 py-6 border-b border-slate-200 transition-colors hover:bg-slate-50"
+        className="hidden px-5 py-6 border-b md:block border-slate-200 transition-colors hover:bg-slate-50"
       >
         <img
           src={asset('/njord-logo-blue.svg')}
@@ -138,24 +197,40 @@ export default function Sidebar() {
         </span>
       </Link>
 
-      <nav className="flex-1 px-3 py-4 space-y-6">
-        {nav.map(({ section, links }) => (
+      <div className="sticky top-0 z-10 bg-white px-3 pt-4 pb-2">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setQuery('')
+          }}
+          aria-label="Search"
+          placeholder="Search"
+          className="h-9 w-full rounded-md border border-input-border bg-white px-2.5 text-sm text-ink outline-none placeholder:text-slate-500 focus:border-primary focus:ring-[3px] focus:ring-primary-bg"
+        />
+      </div>
+
+      <nav aria-label="Pages" className="flex-1 space-y-6 px-3 py-4">
+        {sections.length === 0 && <p className="px-2 text-sm text-slate-600">No pages match “{query.trim()}”.</p>}
+        {sections.map(({ section, links }) => (
           <div key={section}>
-            <p className="px-2 mb-1 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+            <p className="px-2 mb-1 text-[11px] font-bold uppercase tracking-widest text-slate-600">
               {section}
             </p>
             <ul className="space-y-0.5">
-              {links.filter(({ href }) => inScope(href)).map(({ label, href }) => {
+              {links.map(({ label, href }) => {
                 const active = pathname === href
                 return (
                   <li key={href}>
                     <Link
                       href={href}
+                      onClick={done}
                       aria-current={active ? 'page' : undefined}
                       className={`flex items-center px-2 py-1.5 rounded-md text-sm transition-colors ${
                         active
                           ? 'bg-primary-bg text-primary-text font-semibold'
-                          : 'text-slate-500 hover:bg-slate-50 hover:text-ink'
+                          : 'text-slate-600 hover:bg-slate-50 hover:text-ink'
                       }`}
                     >
                       {label}
@@ -168,5 +243,6 @@ export default function Sidebar() {
         ))}
       </nav>
     </aside>
+    </>
   )
 }

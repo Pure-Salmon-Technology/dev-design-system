@@ -220,6 +220,19 @@ export const alarmRowInk = {
   },
 } as const
 
+// Chart series and trend signals, in the order they are given out. None of them
+// is an alarm colour, so a line never looks like an alarm.
+export const chart = {
+  1: { color: '#1F6FB5', label: 'Blue' },
+  2: { color: '#7B4FD6', label: 'Violet' },
+  3: { color: '#B4387F', label: 'Magenta' },
+  4: { color: '#0D7A87', label: 'Teal' },
+  5: { color: '#8B5E34', label: 'Brown' },
+  6: { color: '#4B5563', label: 'Gray' },
+  7: { color: '#27408B', label: 'Indigo' },
+  8: { color: '#9A4FB8', label: 'Purple' },
+} as const
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Surface / text / border aliases; the semantic layer components read from.
 // Re-pointing these is what re-skins the whole app (dark, legacy).

@@ -14,6 +14,7 @@ export {
   severity,
   fluids,
   scada,
+  chart,
   alarmRowInk,
   severityChip,
   surface,

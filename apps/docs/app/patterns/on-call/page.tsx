@@ -5,6 +5,8 @@ import { Switch, btn } from '../../../components/demo'
 import { PagingChip } from '../../../components/njord-dashboard'
 import { Card, DOT, FilterField, Rules, Zoom } from '../../../components/njord-shell'
 
+export const metadata = { title: 'On-call & paging' }
+
 type Person = [icon: string, name: string]
 
 const sms = 'message-square'

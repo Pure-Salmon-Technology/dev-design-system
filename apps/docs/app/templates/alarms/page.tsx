@@ -3,6 +3,8 @@ import { ActiveAlarmList } from '../../../components/njord-alarms'
 import { Shell, Zoom } from '../../../components/njord-shell'
 import TemplateSpec from '../../../components/TemplateSpec'
 
+export const metadata = { title: 'Alarms template' }
+
 export default function AlarmsTemplatePage() {
   return (
     <div className="max-w-[900px]">
@@ -28,7 +30,7 @@ export default function AlarmsTemplatePage() {
           {[
             <><strong>Tabs</strong>: Active, Deactivated, All alarms, Historical, Statistics and Rationalization. Blocked and out-of-service alarms are under Deactivated.</>,
             <><strong>Filter bar</strong>: a text filter, five priorities, three states, sorting, the alarm rate and Acknowledge all.</>,
-            <><strong>Table</strong>: grouped by state. Each row has a coloured line on the left, a priority badge, a state tag and five buttons.</>,
+            <><strong>Table</strong>: grouped by state. Each row has a priority badge, a state tag and five buttons. Unacknowledged critical and high alarms also have a coloured line on the left.</>,
             <><strong>Details panel</strong>: opens on the right, 440px wide, below the alarm banner. The list stays open.</>,
             <><strong>Bulk bar</strong>: shown above the table when rows are selected.</>,
           ].map((item, i) => (

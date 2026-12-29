@@ -2,6 +2,8 @@ import DashboardContent from '../../../components/njord-dashboard'
 import { Shell, Zoom } from '../../../components/njord-shell'
 import TemplateSpec from '../../../components/TemplateSpec'
 
+export const metadata = { title: 'Dashboard template' }
+
 export default function DashboardTemplatePage() {
   return (
     <div className="max-w-[900px]">
@@ -65,7 +67,7 @@ Build them once and put the page content inside.`}
         ]}
         watchFor={[
           <>
-            Keep the banner on the screen when there are no alarms. It then shows a short &ldquo;all clear&rdquo; line.
+            Keep the banner on the screen when there are no alarms. It then says &ldquo;No active alarms&rdquo;.
           </>,
           <>
             The number on Alarms in the menu and the number in the banner must come from the same query.

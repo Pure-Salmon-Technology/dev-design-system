@@ -30,6 +30,8 @@ import {
   UnitDots,
 } from '../../../components/scada'
 
+export const metadata = { title: 'SCADA symbols' }
+
 function Cell({
   label,
   children,

@@ -1,7 +1,9 @@
 import Link from 'next/link'
 
-import { palette, status, severity, fluids, scada, skins, skinList, allTokens } from '@njord/tokens'
+import { palette, status, severity, chart, fluids, scada, skins, skinList, allTokens } from '@njord/tokens'
 import { asset } from '../../../components/asset'
+
+export const metadata = { title: 'Color' }
 
 /** The token name, rendered the way a developer types it. */
 function Name({ children }: { children: string }) {
@@ -59,7 +61,7 @@ const slateSteps: [string, string, string][] = [
 ]
 
 const brand: [string, string, string][] = [
-  ['primary', palette.primary, 'Links and selection'],
+  ['primary', palette.primary, 'Selection and accents'],
   ['focus-ring', palette.focusRing, 'Keyboard focus'],
   ['focus-ring-chrome', palette.focusRingChrome, 'Keyboard focus in the sidebar'],
   ['success', palette.success, 'Indicator only · never text'],
@@ -120,11 +122,11 @@ const ALIAS = new Set([
 const aliasRows: [string, string, string][] = [
   ['background', skins.modern.tokens.background, 'The page itself'],
   ['surface', skins.modern.tokens.surface, 'A raised card or panel'],
-  ['surface-2', skins.modern.tokens['surface-2'], 'A recessed strip · table header, well'],
+  ['surface-2', skins.modern.tokens['surface-2'], 'Table header and other grey areas'],
   ['fg', skins.modern.tokens.fg, 'Primary text'],
   ['fg-muted', skins.modern.tokens['fg-muted'], 'Secondary text'],
-  ['fg-subtle', skins.modern.tokens['fg-subtle'], 'Tertiary and meta text'],
-  ['border', skins.modern.tokens.border, 'Every dividing line · card edges, table rules, input outlines'],
+  ['fg-subtle', skins.modern.tokens['fg-subtle'], 'Small extra text'],
+  ['border', skins.modern.tokens.border, 'Card edges and lines in tables'],
 ]
 
 /**
@@ -189,20 +191,16 @@ export default function ColorPage() {
           </div>
         </div>
         <p className="mt-3 text-[12px] leading-relaxed text-slate-600">
-          The six surface and text aliases are the exception; they carry no{' '}
-          <span className="font-mono text-[11px]">color-</span> segment on the web (
-          <span className="font-mono text-[11px]">var(--surface)</span>), because they are the layer
-          a skin re-points. Never paste a hex from this page into a component; it is only there for checking.
+          The surface and text names have no <span className="font-mono text-[11px]">color-</span> on the web, for example{' '}
+          <span className="font-mono text-[11px]">var(--surface)</span>. Do not copy the hex values into a component. They are only here for checking.
         </p>
       </div>
 
       {/* ── Slate ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Slate ramp</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Greys</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Blue-tinted, not pure gray. Two steps are special:{' '}
-        <span className="font-mono text-xs">slate-400</span> was darkened from #90A1B9 so muted text
-        clears AA on white <em>and</em> on most status tints (not on critical-bg, where it reaches 4.4:1), and the old value
-        survives as <span className="font-mono text-xs">slate-350</span> for decoration only.
+        For text, borders and backgrounds. <span className="font-mono text-xs">slate-400</span> is the lightest grey for text on white. On coloured backgrounds use{' '}
+        <span className="font-mono text-xs">slate-600</span> or darker. <span className="font-mono text-xs">slate-350</span> is only for dots and thin lines.
       </p>
       <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
         {slateSteps.map(([token, hex, note]) => (
@@ -210,19 +208,15 @@ export default function ColorPage() {
         ))}
       </div>
       <p className="mt-3 text-[12px] leading-relaxed text-slate-500">
-        The same eleven steps are also published as{' '}
-        <span className="font-mono text-[11px]">neutral-0</span> …{' '}
-        <span className="font-mono text-[11px]">neutral-1000</span>: a 1:1 alias of this ramp kept
-        so older chrome keeps working. Prefer the slate names in new work; the two are identical
-        values and there is no reason to mix them.
+        The web version also has the older names <span className="font-mono text-[11px]">neutral-0</span> to{' '}
+        <span className="font-mono text-[11px]">neutral-1000</span>. Use the slate names in new work.
       </p>
 
       {/* ── Brand ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Brand &amp; semantic base</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Main colours</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        These are <strong>marks</strong>: fills for dots, rails and bars. None of them is a text
-        colour. For text, use the matching <span className="font-mono text-xs">*-text</span> tint
-        below.
+        For dots, lines and bars. They are too light for text. For text, use the matching{' '}
+        <span className="font-mono text-xs">-text</span> colour below.
       </p>
       <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
         {brand.map(([token, hex, note]) => (
@@ -231,14 +225,11 @@ export default function ColorPage() {
       </div>
 
       {/* ── Tints ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Status tints</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Status colours</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Every status is a set: a <span className="font-mono text-xs">bg</span> fill, a{' '}
-        <span className="font-mono text-xs">mid</span> border tone, and a{' '}
-        <span className="font-mono text-xs">text</span> foreground that clears AA on that fill. Some
-        also carry a <span className="font-mono text-xs">solid</span> for surfaces that must hold
-        white text, or an <span className="font-mono text-xs">ink</span> for text sitting on the
-        mark itself.
+        Each status has a light background (<span className="font-mono text-xs">bg</span>), a border (<span className="font-mono text-xs">mid</span>) and a{' '}
+        text colour (<span className="font-mono text-xs">text</span>). Some also have a strong background for white text (<span className="font-mono text-xs">solid</span>) or a{' '}
+        text colour for use on the main colour (<span className="font-mono text-xs">ink</span>).
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {tintRows.map(({ name, members }) => (
@@ -295,18 +286,16 @@ export default function ColorPage() {
       </div>
 
       {/* ── Severity ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Severity ramp</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Alarm priority</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Three columns, three jobs. <strong>Mark</strong> fills dots, rails and chart bars.{' '}
-        <strong>Ink</strong> is the label colour when a number sits directly on that fill.{' '}
-        <strong>Text</strong> is severity as a foreground on an ordinary surface.
+        One colour for dots and lines, one for a number on top of that colour, and one for words on a normal background.
       </p>
       <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <div className="min-w-[560px]">
           <div className="grid grid-cols-4 gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500">
             <span>Level</span>
-            <span>Mark</span>
-            <span>Number on fill</span>
+            <span>Dot or line</span>
+            <span>Number on the colour</span>
             <span>As text</span>
           </div>
           {Object.entries(severity).map(([level, { mark, ink, text }]) => {
@@ -350,17 +339,13 @@ export default function ColorPage() {
         </div>
       </div>
       <p className="mt-3 rounded-lg border border-[color-mix(in_srgb,var(--color-critical)_28%,transparent)] bg-critical-bg px-3.5 py-2.5 text-[12px] leading-relaxed text-critical-text">
-        Never use a bare severity mark as text. <span className="font-mono">sev-crit</span> measures
-        3.73:1 on white and <span className="font-mono">sev-high</span> only 2.06:1.
+        Never use the dot colour for text. It is too light to read.
       </p>
 
       {/* ── Aliases ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Surface &amp; text aliases</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Surfaces and text</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Six names that point at the ramp rather than declaring their own colour. Anything that uses <span className="font-mono text-xs">surface</span> and{' '}
-        <span className="font-mono text-xs">fg</span> instead of{' '}
-        <span className="font-mono text-xs">white</span> and{' '}
-        <span className="font-mono text-xs">ink</span> follows every skin for free.
+        Use these for cards, text and borders. They change with the theme by themselves.
       </p>
       <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-6">
         {aliasRows.map(([token, hex, note]) => (
@@ -374,6 +359,18 @@ export default function ColorPage() {
         <span className="font-mono text-xs">white</span> and{' '}
         <span className="font-mono text-xs">ink</span> do not turn into dark-theme colours.
       </p>
+
+            {/* ── Charts ── */}
+      <h2 className="mt-10 text-base font-bold text-ink">Charts and trends</h2>
+      <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
+        For the lines and bars of a chart, in this order. They are not alarm colours, so a line never looks like an
+        alarm.
+      </p>
+      <div className="mt-5 grid grid-cols-4 gap-3 sm:grid-cols-8">
+        {Object.entries(chart).map(([n, { color, label }]) => (
+          <Swatch key={n} token={`chart-${n}`} hex={color} label={label} />
+        ))}
+      </div>
 
       {/* ── Fluids ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Process fluids</h2>
@@ -421,18 +418,16 @@ export default function ColorPage() {
       </div>
 
       {/* ── Skins ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Across the three skins</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">In the other themes</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Everything above is the <strong>modern</strong> skin, the default. The other two do not
-        introduce new colours; they re-point names that already exist. These are the only colour
-        tokens whose value changes, so anything not listed here is identical in all three.
+        The colours above are the <strong>Modern</strong> theme, the default. These are the tokens that have another value in Dark and Legacy.
       </p>
       {reskins.map(({ name, selector, rows }) => (
         <div key={name} className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="flex flex-wrap items-baseline gap-x-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
             <span className="text-[13px] font-semibold text-ink">{name}</span>
             <span className="font-mono text-[10px] text-slate-500">{selector}</span>
-            <span className="ml-auto text-[11px] text-slate-500">{rows.length} tokens re-pointed</span>
+            <span className="ml-auto text-[11px] text-slate-500">{rows.length} tokens change</span>
           </div>
           {rows.map(({ token, from, to }) => (
             <div
@@ -458,10 +453,8 @@ export default function ColorPage() {
         </div>
       ))}
       <p className="mt-3 max-w-[68ch] text-[12px] leading-relaxed text-slate-500">
-        The dark skin ships inside the Ignition theme as{' '}
-        <span className="font-mono text-[11px]">.njord-theme-dark</span>. Legacy is a web-build skin
-        documented for reference; it recreates the classic HMI and also flattens radii and removes
-        shadows. Full side-by-side previews are on{' '}
+        The Dark theme is included in the Ignition theme file as{' '}
+        <span className="font-mono text-[11px]">.njord-theme-dark</span>. The Legacy theme is only in the web version. A comparison is on{' '}
         <Link href="/styles/themes" className="font-semibold text-primary-text hover:underline">
           Themes
         </Link>

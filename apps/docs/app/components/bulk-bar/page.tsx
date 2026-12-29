@@ -2,6 +2,8 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Bulk bar' }
+
 const bb =
   'inline-flex items-center gap-1.5 rounded-sm bg-white px-3 py-1.5 text-xs font-bold tracking-[0.3px] text-ink transition-colors hover:bg-slate-100'
 const bbGhost =
@@ -51,7 +53,7 @@ const variants: Variant[] = [
         </div>
         <table className="w-full border-collapse">
           <tbody>
-            {['DO-0403 · Dissolved oxygen low', 'PU-11A · Vibration high'].map((t) => (
+            {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
               <tr key={t}>
                 <td className="border-b border-slate-100 px-4 py-3 text-[13px] text-slate-600">{t}</td>
               </tr>
@@ -75,7 +77,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="relative p-0">
         <div className="space-y-2 p-3 pb-2">
-          {['DO-0403 · Dissolved oxygen low', 'PU-11A · Vibration high', 'FT-0220 · Flow deviation'].map((t) => (
+          {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high', 'DPT2-UVA0-FT1 · Flow deviation'].map((t) => (
             <div key={t} className="rounded-[14px] border border-slate-200 bg-white px-3 py-2.5 text-[12px] text-slate-600">
               {t}
             </div>

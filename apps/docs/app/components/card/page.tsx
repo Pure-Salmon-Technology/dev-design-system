@@ -2,12 +2,14 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Card' }
+
 const variants: Variant[] = [
   {
     name: 'Card with header',
     platform: 'Desktop',
     description:
-      '12px radius, slate-200 border, soft shadow. The header is 16/20 padding with a hairline under it; the body is 18/20. Header actions sit at the far right and wrap below the title on narrow panes.',
+      '12px corners, a thin border and a light shadow. Header and body have 16px padding above and below and 20px at the sides. Buttons are on the right of the header.',
     preview: (
       <div className="w-[480px] rounded-xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_rgba(0,0,0,0.06)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
@@ -23,9 +25,7 @@ const variants: Variant[] = [
         </div>
         <div className="px-5 py-[18px]">
           <p className="text-[13px] leading-relaxed text-slate-600">
-            Card body content sits on 18px vertical / 20px horizontal padding. A card that
-            contains a full-bleed block (a table, a filter bar, a divided row list) drops its
-            own padding so the child&rsquo;s hairline meets the card edge.
+            The content of the card goes here.
           </p>
         </div>
       </div>
@@ -42,7 +42,7 @@ const variants: Variant[] = [
     name: 'Bare card',
     platform: 'Desktop',
     description:
-      'No header; the card is just a surface. Used for chart panels and summary blocks where a title would duplicate the section heading above it.',
+      'Without a header, for a chart or a summary that already has a heading above it.',
     preview: (
       <div className="w-[480px] rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_rgba(0,0,0,0.06)]">
         <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-slate-400">
@@ -60,10 +60,10 @@ const variants: Variant[] = [
 </div>`,
   },
   {
-    name: 'Card holding a full-bleed block',
+    name: 'Card with a table or filter bar',
     platform: 'Desktop',
     description:
-      'When a table or filter bar is a direct child, the card has no padding and the child owns the edges. The first child rounds its own top corners so it does not paint over the card radius.',
+      'When a card holds a table or a filter bar, the card has no padding, so the content reaches the edges.',
     preview: (
       <div className="w-[480px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_rgba(0,0,0,0.06)]">
         <table className="w-full border-collapse">
@@ -81,8 +81,8 @@ const variants: Variant[] = [
           </thead>
           <tbody>
             {[
-              ['PT-1201', '2.41 bar', 'Normal'],
-              ['DO-0403', '6.2 mg/L', 'Low'],
+              ['DPT1-FIL0-PT1', '2.41 bar', 'Normal'],
+              ['DPT1-FTA4-OT1', '6.2 mg/L', 'Low'],
             ].map(([a, b, c]) => (
               <tr key={a}>
                 <td className="border-b border-slate-100 px-3.5 py-3 font-mono text-xs text-ink">{a}</td>
@@ -109,7 +109,7 @@ const variants: Variant[] = [
         <div className="space-y-3">
           <div className="rounded-2xl border border-slate-200 bg-white px-4 py-[15px] shadow-sm">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.6px] text-slate-400">
-              Tank TK-04
+              Tank 4
             </p>
             <p className="mt-2 font-mono text-[26px] font-semibold leading-none tracking-[-0.5px] text-ink tabular-nums">
               6.2 <span className="text-xs font-medium text-slate-400">mg/L</span>
@@ -169,9 +169,8 @@ export default function CardPage() {
       title="Card"
       intro={
         <>
-          The container every screen is built from. Cards have a 12px radius and a soft shadow.{' '}
-          <Mobile>Mobile cards have a 16px radius and a lighter one. </Mobile> A card either owns its padding
-          or hands it to a full-bleed child; never both.
+          The white box that holds the content of a page.{' '}
+          <Mobile>Mobile cards have a 16px radius and a lighter one. </Mobile> 
         </>
       }
       variants={variants}
@@ -180,18 +179,13 @@ export default function CardPage() {
         heading: 'Rules',
         items: [
           <>
-            If a card&rsquo;s direct child is structural (a header, filter bar, table, bulk bar or
-            divided row list) the card drops its padding. Keeping both double-pads the child and
-            detaches its hairline from the card edge.
+            Give the padding to the card or to its content, never to both. A card with a header, table, filter bar or list has no padding of its own.
           </>,
           <>
-            An opaque, square, full-bleed first child (a table header, a bulk bar) must round its
-            own top corners. Do not solve this by clipping the card; that would also clip column
-            pickers and row-action popovers.
+            A table header at the top of a card needs rounded top corners. Do not use <code className="font-mono text-[12px]">overflow: hidden</code> on the card; it also cuts off menus.
           </>,
           <>
-            In the legacy skin cards lose their shadow entirely and lean on a heavier border. Do
-            not hard-code the shadow; read it from the elevation tokens.
+            Take the shadow from the token. In the Legacy theme cards have no shadow.
           </>,
         ],
       }}

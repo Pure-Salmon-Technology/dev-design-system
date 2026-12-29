@@ -3,6 +3,8 @@ import { field, fieldLabel } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Input' }
+
 const errorText = 'mt-1.5 text-xs font-semibold text-critical-text'
 
 const variants: Variant[] = [

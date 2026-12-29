@@ -62,7 +62,7 @@ const modern: Skin = {
   name: 'Modern (default)',
   selector: ':root',
   description:
-    'The light operations skin. Soft shadows, 12px radii, subtle status tints.',
+    'The default. Light, with soft shadows and light status colours.',
   preview: {
     bg: palette.slate[50],
     surface: palette.white,
@@ -89,7 +89,7 @@ const dark: Skin = {
   selector: '[data-theme="dark"]',
   ignitionSelector: '.njord-theme-dark',
   description:
-    'The slate ramp inverts: high steps become light text, low steps become surfaces.',
+    'For dark rooms. Light text on dark backgrounds.',
   preview: {
     bg: '#0A1322',
     surface: '#16243E',
@@ -185,6 +185,15 @@ const dark: Skin = {
     'color-fl-feed':   '#A8C46B',
 
     // Process screens. Running is the LIGHTEST thing on a dark canvas.
+    'color-chart-1': '#5AA9F0',
+    'color-chart-2': '#A98BF5',
+    'color-chart-3': '#E07AB8',
+    'color-chart-4': '#3FB7C4',
+    'color-chart-5': '#C9955E',
+    'color-chart-6': '#A3AEBD',
+    'color-chart-7': '#8DA2F0',
+    'color-chart-8': '#CE8BE6',
+
     'color-sc-canvas': '#111D33',
     'color-sc-pipe': '#A3AEBD',
     'color-sc-node': '#1B2B45',
@@ -220,7 +229,7 @@ const legacy: Skin = {
   name: 'Legacy',
   selector: '[data-theme="legacy"]',
   description:
-    'Recreates the classic NJORD/Ignition HMI: flat gray page, hard hairlines, no shadows, 3-4px radii.',
+    'Looks like the old system: grey page, clear lines, no shadows.',
   preview: {
     bg: '#D6DADE',
     surface: '#FFFFFF',
@@ -328,6 +337,15 @@ const legacy: Skin = {
     'color-fl-gas':    '#2B2B2B',
     'color-fl-chem':   '#2B2B2B',
     'color-fl-feed':   '#2B2B2B',
+
+    'color-chart-1': '#1F5F9E',
+    'color-chart-2': '#6A3FC4',
+    'color-chart-3': '#A02F6F',
+    'color-chart-4': '#0A6873',
+    'color-chart-5': '#774E2A',
+    'color-chart-6': '#3F4856',
+    'color-chart-7': '#223779',
+    'color-chart-8': '#83409D',
 
     'color-sc-canvas': '#E4E7EA',
     'color-sc-pipe': '#2B2B2B',

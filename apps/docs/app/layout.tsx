@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NJORD Design System",
+  title: { template: "%s · NJORD Design System", default: "NJORD Design System" },
   description: "Component and style documentation",
 };
 
@@ -36,9 +36,9 @@ export default function RootLayout({
         hydration mismatch. It applies to this element only (one level deep),
         so a real mismatch inside the app is still reported.
       */}
-      <body className="flex h-full bg-slate-50 text-ink" suppressHydrationWarning>
+      <body className="flex h-full flex-col bg-slate-50 text-ink md:flex-row" suppressHydrationWarning>
         <Sidebar />
-        <main className="flex-1 min-h-screen overflow-y-auto px-10 py-10">
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-6 md:min-h-screen md:px-10 md:py-10">
           {children}
         </main>
       </body>

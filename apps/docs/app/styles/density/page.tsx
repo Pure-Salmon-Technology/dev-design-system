@@ -1,14 +1,16 @@
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Density & text size' }
+
 const densityChanges = [
-  ['Table header / cell', '11px 14px', '6px 12px'],
-  ['Table cell font', '14px (body)', '12px (small)'],
-  ['Card header', '16px 20px', '11px 16px'],
-  ['Card body', '18px 20px', '13px 16px'],
-  ['Filter bar', '16px 20px', '11px 16px'],
-  ['KPI card', '16px 18px', '12px 14px'],
+  ['Table cell', '12px 14px', '6px 12px'],
+  ['Table text', '14px', '12px'],
+  ['Card header', '16px 20px', '12px 16px'],
+  ['Card body', '16px 20px', '14px 16px'],
+  ['Filter bar', '16px 20px', '12px 16px'],
+  ['KPI card', '16px', '12px 14px'],
   ['KPI row gap', '16px', '12px'],
-  ['Page header margin', '18px', '12px'],
+  ['Page header margin', '16px', '12px'],
 ]
 
 export default function DensityPage() {
@@ -17,22 +19,18 @@ export default function DensityPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Styles</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Density &amp; text size</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Two settings each user can choose. Density changes{' '}
-        <em>spacing</em>; text size changes <em>scale</em>. Neither one shrinks a hit target, and
-        neither is allowed to cause an overlap.
+        Two settings that each user can choose in Preferences: how close together things are, and how large the text is.
       </p>
 
       {/* ── Density ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Compact density</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        A spacing setting, not a type setting. It tightens padding and grid gaps everywhere data is
-        listed (tables, cards, KPIs and the dashboard feeds), so more rows fit without anything
-        getting smaller to touch.
+        Less space in tables, cards and lists, so more rows fit on the screen. Table text also gets smaller. Buttons keep their size.
       </p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {[
-          { label: 'Default', pad: 'px-3.5 py-3', head: 'px-3.5 py-[11px]', size: 'text-[13px]' },
+          { label: 'Default', pad: 'px-3.5 py-3', head: 'px-3.5 py-[11px]', size: 'text-[14px]' },
           { label: 'Compact', pad: 'px-3 py-1.5', head: 'px-3 py-1.5', size: 'text-[12px]' },
         ].map(({ label, pad, head, size }) => (
           <div key={label} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -50,7 +48,7 @@ export default function DensityPage() {
                 </tr>
               </thead>
               <tbody>
-                {[['PT-1201', '2.41 bar'], ['DO-0403', '6.20 mg/L'], ['FT-0220', '284 m³/h']].map(([a, b]) => (
+                {[['DPT1-FIL0-PT1', '2.41 bar'], ['DPT1-FTA4-OT1', '6.20 mg/L'], ['DPT2-UVA0-FT1', '284 m³/h']].map(([a, b]) => (
                   <tr key={a}>
                     <td className={`border-b border-slate-100 font-mono text-[11px] text-ink ${pad}`}>{a}</td>
                     <td className={`border-b border-slate-100 font-mono text-slate-600 tabular-nums ${pad} ${size}`}>{b}</td>
@@ -86,17 +84,13 @@ export default function DensityPage() {
       </div>
 
       <div className="mt-5 rounded-lg border border-[color-mix(in_srgb,var(--color-warning)_28%,transparent)] bg-warning-bg px-4 py-3 text-[12px] leading-relaxed text-warning-text">
-        Compact mode zeroes card padding only for cards whose child is <em>structural</em>: a
-        header, filter bar, bulk bar, table or divided row list. A bare card keeps its padding.
-        Applying it to both double-pads the child and detaches its hairline from the card edge.
+        A card with a header, table, filter bar or list has no padding of its own, in both settings.
       </div>
 
       {/* ── Text size ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Text size</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Implemented as <code className="font-mono text-xs">zoom</code> on the working area, not a
-        font-size sweep. The layout reflows at the new size, so a longer label cannot overlap its
-        neighbour, which is exactly what a font-size sweep would cause.
+        Makes the page content, the alarm banner and dialogs larger with <code className="font-mono text-xs">zoom</code>. The layout adapts, so texts do not overlap. In the top bar and sidebar only the text gets larger.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {[
@@ -112,14 +106,14 @@ export default function DensityPage() {
         ))}
       </div>
       <pre className="mt-4 overflow-x-auto rounded-md bg-ink px-4 py-3 font-mono text-[11px] leading-relaxed text-slate-300">
-{`/* the multipliers are tokens — never retype the number */
+{`/* the three sizes are tokens */
 body.nj-text-lg { --nj-ts: var(--ts-lg) }
 body.nj-text-xl { --nj-ts: var(--ts-xl) }
 
-/* scale the working area — it reflows, so nothing can overlap */
-body.nj-text-lg .content, body.nj-text-lg .dlg, body.nj-text-lg .ad-drawer { zoom: var(--nj-ts) }
+/* page content, banner, dialogs and drawers */
+body.nj-text-lg .content, body.nj-text-lg .annun, body.nj-text-lg .dlg, body.nj-text-lg .ad-drawer { zoom: var(--nj-ts) }
 
-/* viewport-sized overlays divide the scale back out so they still fit the screen */
+/* dialogs and drawers must still fit the screen */
 body.nj-text-lg .dlg       { max-height: calc((100vh - 72px) / var(--nj-ts)) }
 body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
                              width:  calc(min(440px, 94vw) / var(--nj-ts)) }`}
@@ -140,36 +134,16 @@ body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
             The three multipliers ship in the theme as{' '}
             <code className="font-mono text-xs">--njord-ts-default</code>,{' '}
             <code className="font-mono text-xs">--njord-ts-lg</code> and{' '}
-            <code className="font-mono text-xs">--njord-ts-xl</code>, so the HMI scales by the same
-            numbers as the web build rather than inventing its own.
+            <code className="font-mono text-xs">--njord-ts-xl</code>, so use those instead of typing the numbers.
           </p>
           <p className="mt-2.5">
-            <strong className="font-semibold text-ink">How you apply them is your call</strong>: it
-            depends on your Perspective version and how the session is laid out. Store the
-            preference on a session custom property, then either bind{' '}
-            <code className="font-mono text-xs">zoom</code>{' '}on the root container of the working
-            area, or bind the session&rsquo;s own scale property if your version exposes one. The
-            design constraint is the same either way:
+            Save the choice in a session custom property, and bind <code className="font-mono text-xs">zoom</code> on the root container of the page view to it. This is not yet tested in Perspective. Check that:
           </p>
           <ul className="mt-2.5 space-y-2">
             {[
-              <>
-                Scale the <strong>working area</strong>, not the whole session. The top bar, sidebar
-                and alarm ribbon must stay put; an operator enlarging the text should not lose the
-                annunciator off the bottom of the screen.
-              </>,
-              <>
-                Viewport-sized overlays must divide the multiplier back out of their height and
-                width, or a dialog at 1.18× grows past the screen edge and its footer buttons become
-                unreachable.
-              </>,
-              <>
-                Never implement this as a font-size sweep. The layout has to reflow at the new
-                scale; a sweep resizes the text inside fixed boxes and labels start overlapping.
-              </>,
-              <>
-                Hit targets do not shrink at any setting, and the 44px minimum still holds at 1.00×.
-              </>,
+              <>Only the text in the top bar and sidebar gets larger, so they keep their size.</>,
+              <>Dialogs and drawers still fit the screen, and their buttons can be reached.</>,
+              <>You do not change each font size separately. The boxes would stay the same size and texts would overlap.</>,
             ].map((item, i) => (
               <li key={i} className="flex gap-2.5">
                 <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
@@ -211,18 +185,13 @@ body.nj-text-lg .ad-drawer { height: calc(100vh / var(--nj-ts));
         <ul className="mt-3 space-y-2">
           {[
             <>
-              Density never changes a font size or a hit target. It is padding and gaps only.
+              Density does not make buttons smaller.
             </>,
             <>
-              Text size never changes a font size <em>declaration</em>. It scales the working area
-              so the layout reflows with it.
+              Both settings are saved for each user on each device.
             </>,
             <>
-              Both settings are saved (<code className="font-mono text-[12px]">nj_textsize_v1</code>), so a user sets them once.
-            </>,
-            <>
-              Text contrast is the same in every mode. 
-              <Mobile> Outdoor mode raises contrast.</Mobile>
+              Text contrast is the same in every setting.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

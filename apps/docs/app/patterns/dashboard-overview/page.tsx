@@ -4,6 +4,8 @@ import DashboardContent from '../../../components/njord-dashboard'
 import { Rules, Zoom } from '../../../components/njord-shell'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Dashboard overview' }
+
 const parts: [string, string][] = [
   ['Water chemistry', 'The worst value on the site, and where it is: lowest O₂, highest TAN, highest turbidity. These cards have a blue line on top.'],
   ['Operations', 'Active alarms, tanks over capacity, mortality and deactivated alarms.'],

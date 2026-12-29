@@ -6,6 +6,8 @@ import CodeBlock from '../../../components/CodeBlock'
 import { iconGeometry, type IconNode } from '../../../components/lucide-geometry'
 import { Mobile, ifMobile, scopedUse } from '../../../components/scope'
 
+export const metadata = { title: 'Icons' }
+
 /**
  * One glyph, drawn from the vendored lucide geometry.
  *
@@ -43,10 +45,10 @@ function Glyph({
   )
 }
 
-const usage = `// The app resolves an icon by its Lucide name at render time.
+const usage = `// Web
 <Icon name="alert-triangle" size={16} />
 
-// Perspective: an SVG icon library path, library/icon
+// Perspective: library/icon
 {
   "type": "ia.display.icon",
   "props": {
@@ -65,32 +67,24 @@ export default function IconsPage() {
       <h1 className="text-2xl font-bold tracking-tight text-ink">Icons</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
         The set is <strong className="font-semibold text-ink">Lucide</strong>, pinned at v
-        {iconSet.version}: a 24×24 outline family at stroke 2, round caps and joins, inheriting{' '}
-        <code className="font-mono text-xs">currentColor</code>. All {total}{' '}glyphs the application
-        uses are listed below, under Lucide&rsquo;s own names.
+        {iconSet.version}: a set of simple line icons. The application uses {total} of them, all listed below.
       </p>
 
       <div className="mt-5 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-[13px] leading-relaxed text-slate-600">
-        <strong className="font-semibold text-ink">Use the exact name.</strong>{' '}Each name
-        below is the literal string passed to the icon component, and it is Lucide&rsquo;s own name. There is no{' '}<code className="font-mono text-[11px]">close</code>,{' '}
+        <strong className="font-semibold text-ink">Use the exact name.</strong>{' '}These are the names from Lucide. There is no{' '}<code className="font-mono text-[11px]">close</code>,{' '}
         <code className="font-mono text-[11px]">edit</code>,{' '}
         <code className="font-mono text-[11px]">trend</code> or{' '}
         <code className="font-mono text-[11px]">alert</code>; they are{' '}
         <code className="font-mono text-[11px]">x</code>,{' '}
         <code className="font-mono text-[11px]">pencil</code>,{' '}
         <code className="font-mono text-[11px]">line-chart</code> and{' '}
-        <code className="font-mono text-[11px]">alert-triangle</code>. A name that is not in Lucide
-        resolves to null and the icon{' '}
-        <strong className="font-semibold text-ink">silently renders as nothing</strong>: no error,
-        no fallback glyph. Copy the names exactly.
+        <code className="font-mono text-[11px]">alert-triangle</code>. With a wrong name the icon is empty and there is no error.
       </div>
 
       {/* ── The set ── */}
       <h2 className="mt-10 text-base font-bold text-ink">The set</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Grouped by what the glyph is for. The number is how many call sites use it in the source
-        application; high counts are the established choice for that job; a count of 1 is a
-        one-off and a candidate for consolidation, not a precedent to copy.
+        Grouped by use. Choose from these before adding a new icon.
       </p>
 
       <div className="mt-5 space-y-7">
@@ -108,7 +102,7 @@ export default function IconsPage() {
               <p className="mt-1 text-[13px] leading-relaxed text-slate-500">{group.note}</p>
             ) : null}
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-              {group.icons.map(({ name, count }) => (
+              {group.icons.map(({ name }) => (
                 <div
                   key={name}
                   className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5"
@@ -119,12 +113,6 @@ export default function IconsPage() {
                   <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-ink" title={name}>
                     {name}
                   </span>
-                  <span
-                    className="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums"
-                    title={`${count} call site${count === 1 ? '' : 's'}`}
-                  >
-                    {count}
-                  </span>
                 </div>
               ))}
             </div>
@@ -133,26 +121,20 @@ export default function IconsPage() {
       </div>
 
       <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        <strong className="text-ink">Equipment symbols are not icons.</strong> Pump, tank, valve,
-        blower and the rest are drawn SVG on a stricter vocabulary, and none of them exists in
-        Lucide. They live on{' '}
+        <strong className="text-ink">Equipment symbols are not icons.</strong> Pumps, tanks, valves and fans on a process screen have their own drawings. See{' '}
         <Link href="/components/scada-symbols" className="font-semibold text-ink hover:underline">
           SCADA symbols
         </Link>
-        . Do not substitute a Lucide glyph for one, and do not mix the two sets in the same view.
+        . Do not use a Lucide icon instead.
       </div>
 
       {/* ── Sizes ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Sizes</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Always drawn on a 24×24 viewBox and rendered at one of these six sizes. Stroke stays 2 at
-        every size; it is <em>not</em> scaled with the glyph.
+        Use one of these sizes.
       </p>
       <div className="mt-4 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-[13px] leading-relaxed text-slate-600">
-        <strong className="font-semibold text-ink">The rule that picks one:</strong>{' '}an icon&rsquo;s
-        size follows the{' '}<em>text</em> it sits with, not the container it sits in. A 16px glyph
-        beside 14/20 body reads as part of the sentence; the same glyph in a 40px button still
-        follows the label, not the button.
+        Choose the size from the text beside the icon, not from the size of the button. Beside normal 14px text, use 14 or 16px.
       </div>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {Object.entries(iconSizes).filter(([, s]) => scopedUse(s.use)).map(([token, s], i) => {
@@ -178,9 +160,9 @@ export default function IconsPage() {
       </div>
 
       {/* ── Stroke ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Stroke</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Line width</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Constant across every size.
+        The same at every size.
         <Mobile> The one exception is the active tab on the mobile tab bar, which is slightly thicker.</Mobile>
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -216,28 +198,27 @@ export default function IconsPage() {
         </button>
         <span className="inline-flex items-center gap-1.5 text-[13px] text-slate-600">
           <Glyph name="clock" size={14} />
-          Active for 04:12:38
+          Active for 4 h 12 min
         </span>
         <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-critical-text">
           <Glyph name="alert-triangle" size={16} />
-          DO high
+           High alarm
+
         </span>
       </div>
 
       {/* ── Getting the set into Perspective ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Getting the set into Perspective</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">In Ignition Perspective</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Perspective ships Material icons, not Lucide, so the set has to be added as an SVG icon
-        library on the gateway. Once installed, an icon is addressed as{' '}
-        <code className="font-mono text-xs">library/name</code>; keep the library named{' '}
-        <code className="font-mono text-xs">lucide</code> and every path below matches the names on
-        this page exactly.
+        Perspective comes with Material icons. Add the Lucide icons as an icon library on the gateway and call it{' '}
+        <code className="font-mono text-xs">lucide</code>. An icon is then written as{' '}
+        <code className="font-mono text-xs">lucide/bell</code>.
       </p>
       <div className="mt-4">
         <CodeBlock code={usage} label="Icon reference · app and Perspective" />
       </div>
       <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        Install only the {total} glyphs on this page rather than all {'1,700+'} in Lucide. A small set keeps the icons consistent. Source them from{' '}
+        Add only the {total} icons on this page. Get them from{' '}
         <a
           href="https://lucide.dev"
           className="font-semibold text-ink hover:underline"
@@ -246,7 +227,7 @@ export default function IconsPage() {
         >
           lucide.dev
         </a>{' '}
-        at v{iconSet.version} ({iconSet.license} licence) so the geometry matches this reference.
+        at v{iconSet.version} ({iconSet.license} licence), so they look the same as here.
       </div>
 
       {/* ── Rules ── */}
@@ -255,29 +236,19 @@ export default function IconsPage() {
         <ul className="mt-3 space-y-2">
           {[
             <>
-              Use a name from this page. A name that is not in the set resolves to null and renders
-              nothing at all; the failure is silent, so a typo ships.
+              Use the name exactly as it is on this page.
             </>,
             <>
-              Icons inherit <code className="font-mono text-[12px]">currentColor</code>. Never
-              hard-code a fill, or the glyph will not follow the dark and legacy skins.
+              Icons take the colour of the text around them. Do not give an icon its own colour, except for a state.
             </>,
             <>
-              Decorative icons take <code className="font-mono text-[12px]">aria-hidden</code>;
-              icon-only buttons take an <code className="font-mono text-[12px]">aria-label</code>.
-              There is no third case.
+              A button with only an icon needs a name for screen readers. Hide decorative icons from them with <code className="font-mono text-[12px]">aria-hidden</code>.
             </>,
             <>
-              An icon-only control still needs a 40px target{ifMobile(' (44px on mobile)', '')}, even when
-              the glyph is 16px.
+              A button with only an icon can be small, but the clickable area should be larger than the icon. In the top bar it is 40px{ifMobile(' (44px on mobile)', '')}.
             </>,
             <>
-              An icon clarifies a label; it almost never replaces one. The exceptions are the
-              close, overflow and chevron controls, where the glyph is the convention.
-            </>,
-            <>
-              Process icons are for navigation and lists. SCADA mimic symbols are a separate,
-              stricter vocabulary; do not mix them.
+              Use an icon together with a word. Only well-known icons can stand alone, such as close, more and arrows.
             </>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">

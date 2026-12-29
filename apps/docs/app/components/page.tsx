@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Mobile, ifMobile, inScope } from '../../components/scope'
 
+export const metadata = { title: 'All components' }
+
 type Entry = {
   name: string
   href: string
@@ -17,23 +19,23 @@ const allGroups: { group: string; items: Entry[] }[] = [
       { name: 'Select', href: '/components/select', description: ifMobile('Dropdowns, stacked lists and the mobile option sheet.', 'Dropdowns and stacked lists.'), platform: 'Both' },
       { name: 'Checkbox & radio', href: '/components/checkbox', description: 'Pick any number, or exactly one.', platform: 'Both' },
       { name: 'Switch', href: '/components/toggle-switch', description: 'Settings that change at once, and the info tip.', platform: 'Both' },
-      { name: 'Stepper', href: '/components/stepper', description: 'Setpoints and alarm limits, with range and history.', platform: 'Both' },
+      { name: 'Stepper', href: '/components/stepper', description: 'Setpoints and alarm limits.', platform: 'Both' },
     ],
   },
   {
     group: 'Containers',
     items: [
-      { name: 'Card', href: '/components/card', description: 'The surface every screen is built from.', platform: 'Both' },
-      { name: 'KPI card', href: '/components/kpi-card', description: 'A single number with label and context.', platform: 'Both' },
+      { name: 'Card', href: '/components/card', description: 'The white box that holds content.', platform: 'Both' },
+      { name: 'KPI card', href: '/components/kpi-card', description: 'One number with its name and detail.', platform: 'Both' },
       { name: 'Empty state', href: '/components/empty-state', description: 'Why a list is empty, and what to do about it.', platform: 'Both' },
     ],
   },
   {
     group: 'Status & markers',
     items: [
-      { name: 'Badge', href: '/components/badge', description: 'Severity, status and count badges.', platform: 'Both' },
-      { name: 'Status dot', href: '/components/status-dot', description: '9px marks, connection pills and row rails.', platform: 'Both' },
-      { name: 'Tag', href: '/components/tag', description: 'Mono equipment tags, readings and durations.', platform: 'Both' },
+      { name: 'Badge', href: '/components/badge', description: 'Priority, status and count.', platform: 'Both' },
+      { name: 'Status dot', href: '/components/status-dot', description: 'Priority and running state.', platform: 'Both' },
+      { name: 'Tag', href: '/components/tag', description: 'Codes of machines and sensors, readings and times.', platform: 'Both' },
       { name: 'State tag', href: '/components/state-tag', description: 'Unacknowledged, acknowledged, blocked and more.', platform: 'Both' },
     ],
   },
@@ -49,11 +51,11 @@ const allGroups: { group: string; items: Entry[] }[] = [
   {
     group: 'Navigation',
     items: [
-      { name: 'Top bar', href: '/components/top-bar', description: 'Area, page title, search and alarm counts.', platform: 'Both' },
-      { name: 'Sidebar', href: '/components/sidebar', description: 'The dark navigation rail, expanded and collapsed.', platform: 'Desktop' },
+      { name: 'Top bar', href: '/components/top-bar', description: 'Where you are, search and alarm counts.', platform: 'Both' },
+      { name: 'Sidebar', href: '/components/sidebar', description: 'The menu on the left, open and collapsed.', platform: 'Desktop' },
       { name: 'Tab bar', href: '/components/tab-bar', description: 'Bottom destinations and segmented controls.', platform: 'Mobile' },
-      { name: 'Page header', href: '/components/page-header', description: 'Summary, controls and tab strip.', platform: 'Both' },
-      { name: 'Quick links', href: '/components/quick-links', description: 'Signposts with a subtitle.', platform: 'Both' },
+      { name: 'Page header', href: '/components/page-header', description: 'Tabs and page buttons.', platform: 'Both' },
+      { name: 'Quick links', href: '/components/quick-links', description: 'Links with a line of explanation.', platform: 'Both' },
       { name: 'Search', href: '/components/command-palette', description: 'Find a screen, tank or tag. Ctrl K.', platform: 'Desktop' },
     ],
   },
@@ -66,8 +68,8 @@ const allGroups: { group: string; items: Entry[] }[] = [
       { name: 'Param row', href: '/components/param-row', description: 'One editable process value.', platform: 'Both' },
       { name: 'Data table', href: '/components/data-table', description: 'Regular, compact and striped tables.', platform: 'Desktop' },
       { name: 'Pagination', href: '/components/pagination', description: ifMobile('Pager on desktop, load-more on mobile.', 'Page numbers and rows per page.'), platform: 'Both' },
-      { name: 'Sparkline', href: '/components/sparkline', description: 'A word-sized trace beside a value.', platform: 'Both' },
-      { name: 'Trend chart', href: '/components/trend-chart', description: 'History with a scale and thresholds.', platform: 'Both' },
+      { name: 'Sparkline', href: '/components/sparkline', description: 'A small line of history beside a value.', platform: 'Both' },
+      { name: 'Trend chart', href: '/components/trend-chart', description: 'History with a scale and alarm limits.', platform: 'Both' },
       { name: 'SCADA symbols', href: '/components/scada-symbols', description: 'Equipment, readouts, alarm badges and pipes.', platform: 'Desktop' },
     ],
   },
@@ -100,7 +102,7 @@ export default function ComponentsPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Components</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Components</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        {total} components imported from the NJORD Redesign project. Each page shows the variants, the rules and code to copy.
+        {total} components. Each page shows the variants, the rules and code to copy.
         <Mobile> Desktop and mobile are on the same page.</Mobile>
       </p>
 

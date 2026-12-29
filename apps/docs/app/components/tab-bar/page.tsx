@@ -1,6 +1,8 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Tab bar' }
+
 const paths: Record<string, string> = {
   home: 'M3 12 12 4l9 8v8H3Z',
   alarms: 'M6 8a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6',

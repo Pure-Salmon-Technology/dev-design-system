@@ -2,6 +2,8 @@ import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/Comp
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
 
+export const metadata = { title: 'Select' }
+
 const variants: Variant[] = [
   {
     name: 'Select',
@@ -186,9 +188,7 @@ export default function SelectPage() {
         heading: 'Rules',
         items: [
           <>
-            Any theme that restyles a native <code className="font-mono text-[12px]">select</code>{' '}
-            must also set <code className="font-mono text-[12px]">color-scheme</code>. Without it the
-            OS paints a light popup behind light text, which is unreadable in dark mode.
+            Each theme must set <code className="font-mono text-[12px]">color-scheme</code>. Without it, the list cannot be read in the Dark theme.
           </>,
           <>
             Use the option list when the options are longer than a few words.

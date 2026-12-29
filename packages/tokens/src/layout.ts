@@ -32,8 +32,8 @@ export const elevation = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const shell = {
-  'sidebar-w':           { value: '240px', use: 'Expanded sidebar rail' },
-  'sidebar-collapsed-w': { value: '72px',  use: 'Collapsed icon-only rail' },
+  'sidebar-w':           { value: '240px', use: 'Sidebar, open' },
+  'sidebar-collapsed-w': { value: '72px',  use: 'Sidebar, collapsed' },
   'topbar-h':            { value: '64px',  use: 'Top bar height' },
 } as const
 

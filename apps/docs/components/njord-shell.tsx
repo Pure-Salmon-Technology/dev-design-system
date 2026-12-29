@@ -10,11 +10,11 @@ import { asset } from './asset'
  * in the docs column.
  */
 
-/** Shows real-size content smaller, to fill the 900px docs column. Scrolls sideways on a narrow screen. */
-export function Zoom({ width, children }: { width: number; children: ReactNode }) {
+/** Shows real-size content smaller, to fill the 900px docs column. Use fit={832} in a component card. Scrolls sideways on a narrow screen. */
+export function Zoom({ width, fit = 898, children }: { width: number; fit?: number; children: ReactNode }) {
   return (
-    <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50">
-      <div style={{ width, zoom: 898 / width }}>{children}</div>
+    <div className={`${fit === 898 ? 'mt-5' : 'max-w-full'} overflow-x-auto rounded-xl border border-slate-200 bg-slate-50`}>
+      <div style={{ width, zoom: fit / width }}>{children}</div>
     </div>
   )
 }

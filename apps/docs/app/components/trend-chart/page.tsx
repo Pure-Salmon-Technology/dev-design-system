@@ -1,6 +1,8 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Trend chart' }
+
 /* The chart is one fixed viewBox scaled to its container: 980 x 360, padded
    18 right and 30 bottom. padL grows with the number of axis gutters, padT
    with whether separate axes are on. These are the application's numbers. */
@@ -19,12 +21,11 @@ function series(n: number, base: number, amp: number, drift: number, seed: numbe
 
 type Pen = { name: string; tag: string; unit: string; color: string; v: number[] }
 
-/* The application's TREND_COLORS, in order. The operator picks from this set;
-   it is a fixed palette, not a computed one. */
+/* Signal colours come from the chart-1 to chart-8 tokens, in that order. */
 const PENS: Pen[] = [
-  { name: 'Dissolved oxygen', tag: 'DPT1-FT02-AT1', unit: 'mg/L', color: '#00AEEE', v: series(60, 7.6, 0.22, -1.5, 3) },
-  { name: 'Water temperature', tag: 'DPT1-FT02-TT1', unit: '°C', color: '#00C483', v: series(60, 12.4, 0.16, 0.5, 11) },
-  { name: 'Recirculation flow', tag: 'DPT1-RAS0-FT1', unit: 'm³/h', color: '#8B5CF6', v: series(60, 1284, 22, -40, 7) },
+  { name: 'Dissolved oxygen', tag: 'DPT1-FTA2-OT1', unit: 'mg/L', color: 'var(--color-chart-1)', v: series(60, 7.6, 0.22, -1.5, 3) },
+  { name: 'Water temperature', tag: 'DPT1-SMP0-TT1', unit: '°C', color: 'var(--color-chart-2)', v: series(60, 12.4, 0.16, 0.5, 11) },
+  { name: 'Recirculation flow', tag: 'DPT2-UVA0-FT1', unit: 'm³/h', color: 'var(--color-chart-3)', v: series(60, 1284, 22, -40, 7) },
 ]
 
 const PAD_L_SINGLE = 56
@@ -62,7 +63,7 @@ const decOf = (mn: number, mx: number, narrow: boolean) => {
 
 function ChartFrame({ children, height = H }: { children: React.ReactNode; height?: number }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
+    <div className="w-full rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
       <svg viewBox={`0 0 ${W} ${height}`} className="block h-auto w-full" role="img" aria-label="Trend chart">
         {children}
       </svg>
@@ -115,7 +116,7 @@ function XLabels({ padL }: { padL: number }) {
   )
 }
 
-/** Focused pen 2.6px at full opacity; the rest 1.7px at 0.66. Last value gets a dot. */
+/** The selected signal is 2.6px wide, the others 1.2px. A dot marks the last value. */
 function Pens({ padL, padT, focus = 0 }: { padL: number; padT: number; focus?: number }) {
   return (
     <>
@@ -123,12 +124,12 @@ function Pens({ padL, padT, focus = 0 }: { padL: number; padT: number; focus?: n
         const { mn, mx } = scaleOf(p.v)
         const isFocus = i === focus
         return (
-          <g key={p.tag} opacity={isFocus ? 1 : 0.66}>
+          <g key={p.tag} opacity={isFocus ? 1 : 0.85}>
             <path
               d={penPath(p, padL, padT)}
               fill="none"
               stroke={p.color}
-              strokeWidth={isFocus ? 2.6 : 1.7}
+              strokeWidth={isFocus ? 2.6 : 1.2}
               strokeLinejoin="round"
               strokeLinecap="round"
             />
@@ -150,7 +151,7 @@ const variants: Variant[] = [
     name: 'Trend view',
     platform: 'Desktop',
     description:
-      'The workspace chart. Every pen carries its OWN vertical scale, fitted to the data in view and padded 16 %, so signals in different units share one plot without one flattening the others. Only the focused pen is drawn at full weight; the rest drop to 1.7px and 0.66 opacity, and the single y axis is labelled and coloured for the focused pen alone. Five gridlines, five time ticks, a dot on each last value, and a NOW pill where the present falls inside the window. The chart is one fixed 980 x 360 viewBox scaled to its pane, so it never demands a minimum width.',
+      'Each signal is scaled to the values in view, so signals with different units fit in one chart. Signals with the same unit share a scale. Click a signal to select it: its line gets thicker, and the axis shows its values and colour. A dashed line marks the time now.',
     preview: (
       <ChartFrame>
         <Gridlines padL={PAD_L_SINGLE} padT={30} />
@@ -172,7 +173,7 @@ const variants: Variant[] = [
                   {(mn + f * (mx - mn)).toFixed(d)}
                 </text>
               ))}
-              <text className="font-mono text-[11px] font-bold" fill={PENS[0].color} x={PAD_L_SINGLE - 9} y={24} textAnchor="end">
+              <text className="font-mono text-[11px] font-bold" fill={PENS[0].color} x={PAD_L_SINGLE - 9} y={16} textAnchor="end">
                 mg/L
               </text>
             </g>
@@ -181,35 +182,26 @@ const variants: Variant[] = [
         <Pens padL={PAD_L_SINGLE} padT={30} />
         {/* now line and pill */}
         <g>
-          <line x1={W - PAD_R - 90} y1={26} x2={W - PAD_R - 90} y2={H - PAD_B} stroke="var(--color-primary)" strokeWidth="1.25" strokeDasharray="3 3" opacity="0.75" />
-          <rect x={W - PAD_R - 110} y={15} width="40" height="15" rx="7.5" fill="var(--color-primary)" />
-          <text x={W - PAD_R - 90} y={26} textAnchor="middle" className="fill-white font-mono text-[10px] font-bold">
+          <line x1={W - PAD_R} y1={26} x2={W - PAD_R} y2={H - PAD_B} stroke="var(--color-slate-500)" strokeWidth="1.25" strokeDasharray="3 3" />
+          <rect x={W - PAD_R - 30} y={15} width="40" height="15" rx="7.5" fill="var(--color-slate-600)" />
+          <text x={W - PAD_R - 10} y={26} textAnchor="middle" className="fill-white font-mono text-[10px] font-bold">
             NOW
           </text>
         </g>
         <XLabels padL={PAD_L_SINGLE} />
       </ChartFrame>
     ),
-    code: `/* Per-pen normalisation is the whole point: pens in mg/L, °C and m³/h
-   cannot share one scale. Each gets its own, fitted to the window.
-   A pen with dyn === false plots against the operator's OWN fixed
-   Range min / max instead, so a boolean can be pinned to 0..2 and stop
-   reading as noise. */
-const norm = (pts, pen) => {
-  if (pen.dyn === false && pen.rMin != null && pen.rMax != null) return { mn: pen.rMin, mx: pen.rMax }
-  let mn = Math.min(...pts.map(p => p.v)), mx = Math.max(...pts.map(p => p.v))
-  if (mn === mx) { mn -= 1; mx += 1 }
-  const pad = (mx - mn) * 0.16
-  return { mn: mn - pad, mx: mx + pad }
-}
+    code: `/* scale = lowest to highest value in view, plus 16% above and below */
+const pad = (max - min) * 0.16
 
-<path stroke={pen.color} strokeWidth={isFocus ? 2.6 : 1.7} opacity={isFocus ? 1 : 0.66} />`,
+/* line width: 2 when nothing is selected, 2.6 for the selected signal, 1.2 for the others */
+<path stroke={signal.color} strokeWidth={!selected ? 2 : isSelected ? 2.6 : 1.2} />`,
   },
   {
     name: 'Y axis · Single and Separate',
     platform: 'Desktop',
     description:
-      'Single gives one scale, labelled and coloured for the focused signal. Separate gives every pen its own labelled gutter with a colour rail and its unit above it. Gutters are capped: 10 axes on a control-room monitor, 7 below 1500px and 5 below 1180px, and the gutter narrows from 54 to 46 to 40 units as the count rises, so the plot keeps enough space. Past the cap the focused pen always keeps its axis and the rest still plot on their own scale; an "axes 3/5" control below the gutters says so and opens the picker.',
+      'Single shows one axis, for the selected signal. Separate shows one axis for each signal, in its colour. There is room for 10 axes on a wide screen, 7 below 1500px and 5 below 1180px. The other signals are still drawn, without an axis.',
     preview: (() => {
       const nAx = 3
       const AXW = 54
@@ -252,26 +244,15 @@ const norm = (pts, pen) => {
         </ChartFrame>
       )
     })(),
-    code: `const AXMAX = vw >= 1500 ? 10 : vw >= 1180 ? 7 : 5
-const AXW   = nAx <= 5 ? 54 : nAx <= 7 ? 46 : 40
-const padL  = nAx ? 22 + nAx * AXW : 56
-const padT  = sepAxes ? 42 : 30
+    code: `const maxAxes = width >= 1500 ? 10 : width >= 1180 ? 7 : 5
 
-/* Decimals come from the SPAN, not the maximum, once gutters are narrow.
-   A pH axis maxes at ~7 but covers 0.3 of range, and rounding it to whole
-   numbers printed "7 7 7 7 7" — five identical ticks is an axis that says
-   nothing. */
-const decOf = (r) => {
-  const s = r.mx - r.mn
-  return axNarrow ? (s < 2 ? 2 : s < 20 ? 1 : 0)
-                  : (Math.abs(r.mx) < 5 ? 2 : Math.abs(r.mx) < 50 ? 1 : 0)
-}`,
+/* Use enough decimals to tell the numbers apart: a pH axis from 6.9 to 7.2 needs one or two. */`,
   },
   {
     name: 'Crosshair readout',
     platform: 'Desktop',
     description:
-      'Hovering the plot reads every visible pen at one instant: a dashed vertical rule, a dot on each pen at that moment, and a panel with the timestamp and one row per pen. The panel flips to whichever side has room and is clamped inside the plot. Rows are capped to what fits the plot height and the focused pen always makes the cut; the remainder collapses into "+N more signals" rather than overflowing the chart.',
+      'Point at the chart to see the time and the value of every signal at that moment. If there is no room for all, the box ends with “+3 more signals”.',
     preview: (() => {
       const padL = PAD_L_SINGLE
       const padT = 30
@@ -292,7 +273,7 @@ const decOf = (r) => {
             })}
             <rect x={bx} y={by} width={bw} height={32 + PENS.length * 19 + 6} rx="9" fill="#fff" stroke="var(--color-slate-300)" strokeWidth="1" />
             <text x={bx + 14} y={by + 21} className="fill-slate-500 font-mono text-[11px]">
-              04/03 15:20
+              04 Mar 16:44
             </text>
             {PENS.map((p, i) => {
               const { mn, mx } = scaleOf(p.v)
@@ -315,22 +296,17 @@ const decOf = (r) => {
         </ChartFrame>
       )
     })(),
-    code: `/* Rows are capped to what fits the plot height; the focused pen always
-   makes the cut, and the rest become a count. */
-const maxRows = Math.max(3, Math.floor((H - padT - padB - 44) / 19))
-let shown = vis.slice(0, maxRows)
-if (fpen && !shown.includes(fpen)) shown = [fpen].concat(vis.filter(s => s !== fpen).slice(0, maxRows - 1))
-const more = vis.length - shown.length
-
-/* Flip to the side with room, then clamp inside the plot. */
-const right = cx < (padL + W - padR) / 2
-const bx = right ? Math.min(cx + 16, W - padR - bw) : Math.max(padL + 4, cx - 16 - bw)`,
+    code: `<g pointerEvents="none">
+  <line … strokeDasharray="3 3" />       {/* the moment */}
+  <circle … fill={signal.color} />       {/* one dot on each line */}
+  <rect … rx="9" />                      {/* time, names and values */}
+</g>`,
   },
   {
     name: 'Alarm markers and limit lines',
     platform: 'Desktop',
     description:
-      'With Alarms on, every alarm these signals raised is marked on the timeline, strictly 1:1 with its measured value: a dashed rule in the severity colour, a pennant flag at the top, and a dot on the pen at that instant. A discrete alarm — no analog value — gets a white diamond with a bolt and a grey dotted rule instead, and no dot, because there is no value to sit on. Alongside them, every alarm limit the register holds for the focused tag is drawn as a static dashed line, not only the ones that fired. Limits belong to the focused pen, because each pen has its own scale. A limit outside the visible range is pinned to the edge with an arrow showing its direction.',
+      'The Alarms button marks every alarm these signals had, with a flag in the priority colour and a dot on the line. An alarm without a measured value has a white diamond instead. The alarm limits of the selected signal are dashed lines. A limit outside the view is shown at the edge with an arrow.',
     preview: (() => {
       const padL = PAD_L_SINGLE
       const padT = 30
@@ -375,25 +351,18 @@ const bx = right ? Math.min(cx + 16, W - padR - bw) : Math.max(padL + 4, cx - 16
         </ChartFrame>
       )
     })(),
-    code: `/* Every limit the register holds for the focused tag, not just the ones
-   that fired. An off-scale limit is pinned to the edge and arrowed, never
-   dropped — the operator has to know it is there. */
-njTagLimits(fpen.pen.id).map(l => {
-  const inside = l.value >= mn && l.value <= mx
-  const ly = inside ? yOf(l.value, mn, mx) : (l.value > mx ? padT + 7 : H - padB - 7)
-  const lab = THR_LABEL[l.kind] + " " + l.value + (inside ? "" : l.value > mx ? " ↑" : " ↓")
-  …
-})
+    code: `/* limits of the selected signal */
+<line stroke="var(--color-critical)" strokeWidth="1.2" strokeDasharray="7 4" />
+<text>LO 6.9</text>
 
-/* When limits are shown the focused pen's scale also opens up far enough to
-   contain them. A healthy signal — the normal case — otherwise scales to its
-   own noise and every limit line falls outside the band and never draws. */`,
+/* limit outside the view: text at the edge, with an arrow */
+<text>HI 9.2 ↑</text>`,
   },
   {
     name: 'Investigating an alarm',
     platform: 'Desktop',
     description:
-      'Investigate on an alarm row centres the chart on the event rather than opening a blank one. A focus bar replaces the range bar: what is being investigated, its tag, the centred timestamp, and a ± window of 15m, 30m, 1h or 3h. The alarm moment is drawn as a solid critical rule and the crossed threshold gets a labelled chip. Window navigation and the quick ranges are disabled while focused. Use Clear focus to leave. Investigating ADDS the pen rather than replacing the working set, and when other signals are already plotted the toast offers Show only this, which snapshots for undo.',
+      'Investigate on an alarm opens the chart with that alarm in the middle. The bar above shows the alarm, and how much time to show on each side. The signal is added to the ones already in the chart. Clear focus goes back to the normal view.',
     preview: (
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
@@ -408,16 +377,16 @@ njTagLimits(fpen.pen.id).map(l => {
           </span>
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.8px] text-slate-400">Investigating</p>
-            <p className="truncate text-[13px] font-bold text-ink">Dissolved oxygen low-low</p>
-            <p className="font-mono text-[11px] text-slate-500">DPT1-FT02-AT1 · centered 04/03 04:12</p>
+            <p className="truncate text-[13px] font-bold text-ink">Dissolved oxygen Low-low alarm</p>
+            <p className="font-mono text-[11px] text-slate-500">DPT1-FTA2-OT1 · centered 04 Mar 04:12</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <span className="text-[11px] font-semibold text-slate-500">Window ±</span>
             <div className="inline-flex gap-0.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
-              {['15m', '30m', '1h', '3h'].map((w) => (
+              {['15 min', '30 min', '1 h', '3 h'].map((w) => (
                 <span
                   key={w}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${w === '30m' ? 'bg-ink text-white' : 'text-slate-600'}`}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${w === '30 min' ? 'bg-ink text-white' : 'text-slate-600'}`}
                 >
                   {w}
                 </span>
@@ -430,7 +399,6 @@ njTagLimits(fpen.pen.id).map(l => {
         <ChartFrame height={220}>
           {(() => {
             const padL = PAD_L_SINGLE
-            const padT = 30
             const { mn, mx } = scaleOf(PENS[0].v)
             const cx = padL + plotW(padL) / 2
             const thrY = 30 + (1 - 0.72) * (220 - 30 - PAD_B)
@@ -461,26 +429,24 @@ njTagLimits(fpen.pen.id).map(l => {
         </ChartFrame>
       </div>
     ),
-    code: `store.centerOn(alarm)   // sets centerTs + focusAlarm, disables the range presets
-store.setWindowMin(30)  // FOCUS_WINDOWS = [15, 30, 60, 180] minutes each side
-store.clearFocus()
-
-/* njInvestigateAlarm still ADDS the pen — context usually helps and the
-   operator did not ask us to throw their working set away. When other
-   signals are already plotted the toast offers Show only this. */
-trendStore.solo(id)     // snapshots for undo`,
+    code: `<FocusBar>
+  Investigating · {alarm} · {tag} · centered {time}
+  <Segmented options={["15 min", "30 min", "1 h", "3 h"]} />
+  <button>Open alarm</button>
+  <button>Clear focus</button>
+</FocusBar>`,
   },
   {
-    name: 'Range bar and query cost',
+    name: 'Time range',
     platform: 'Desktop',
     description:
-      'Quick presets sit on a segment with earlier / later window arrows. Custom reveals the explicit bar in place: start, end, sample interval, a Dynamic toggle that pins the end to now, and Apply. Interval takes effect at once, because it also applies to the presets. Everything else waits for Apply. The bar shows how many points will be fetched. For a large range it warns before Apply and offers a download instead. Calculate the number from the range and the interval, not from what the chart draws.',
+      'Choose 1 h, 6 h, 24 h or 7 d, or Custom for an exact start and end. A range changes the chart at once. Custom waits for Apply. Dynamic keeps the end of the range at the time now. When the range would fetch 20 000 points or more, a warning offers a download instead.',
     preview: (
       <div className="space-y-2.5">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-500">‹</span>
           <div className="inline-flex gap-0.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
-            {['1h', '6h', '24h', '7d', 'Custom'].map((r) => (
+            {['1 h', '6 h', '24 h', '7 d', 'Custom'].map((r) => (
               <span
                 key={r}
                 className={`rounded-md px-3 py-1 text-xs font-semibold ${r === 'Custom' ? 'bg-ink text-white' : 'text-slate-600'}`}
@@ -489,13 +455,13 @@ trendStore.solo(id)     // snapshots for undo`,
               </span>
             ))}
           </div>
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-300">›</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-500 opacity-50">›</span>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
             {[
-              ['Start date', '04/03/2026 09:00'],
-              ['End date', '04/03/2026 21:00'],
+              ['Start date', '04.03.2026 09:00'],
+              ['End date', '04.03.2026 21:00'],
             ].map(([l, v]) => (
               <label key={l} className="block">
                 <span className="block text-[10px] font-bold uppercase tracking-[0.8px] text-slate-400">{l}</span>
@@ -512,39 +478,32 @@ trendStore.solo(id)     // snapshots for undo`,
                 <span className="h-3.5 w-3.5 rounded-[4px] border border-slate-300" /> Dynamic
               </span>
             </label>
-            <span className="ml-auto rounded-lg bg-primary px-3 py-1.5 text-[12px] font-semibold text-white">Apply</span>
+            <span className="ml-auto rounded-lg bg-ink px-3 py-1.5 text-[12px] font-semibold text-white">Apply</span>
           </div>
           <div className="mt-3 flex items-baseline gap-2 border-t border-slate-100 pt-2.5">
             <span className="font-mono text-[12px] font-bold text-ink tabular-nums">720 points</span>
-            <span className="text-[11px] text-slate-500">per pen, one every 1 minute</span>
+            <span className="text-[11px] text-slate-500">per signal, one every minute</span>
           </div>
           <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-warning-mid bg-warning-bg px-3 py-2 text-[11px] leading-relaxed text-slate-600">
             <span className="mt-[1px] shrink-0 text-warning-text">⚠</span>
             <span>
-              This range asks the historian for about <b className="font-mono tabular-nums">43 200</b> points across 3 pens. It will
-              be slow, and the chart draws at most 2 000 per pen. Widen the interval, or take the raw data instead.{' '}
+              This range asks the historian for about <b className="font-mono tabular-nums">43 200</b> points across 3 signals. It will
+              be slow, and the chart draws at most 2 000 per signal. Widen the interval, or take the raw data instead.{' '}
               <span className="font-semibold text-primary-text">Download without plotting</span>
             </span>
           </div>
         </div>
       </div>
     ),
-    code: `/* Read the cost from the RANGE and the INTERVAL, never from view.n —
-   the chart caps its sample count, so view.n reports what was DRAWN, not
-   what the historian was asked for. Costed on the PENDING fields, not the
-   applied view: a warning after Apply is not a warning. */
-const per   = Math.max(1, Math.round(spanMs / intervalMs))
-const total = per * Math.max(1, visiblePens)
-if (total < 20000) return null
-
-/* Interval applies to the presets too, so it takes effect on change. */
-const pickIv = (v) => { setIv(v); store.setInterval(v) }`,
+    code: `/* number of points to fetch, before Apply */
+const points = (rangeMs / intervalMs) * signals
+if (points >= 20000) showWarning()`,
   },
   {
     name: 'Signals panel',
     platform: 'Desktop',
     description:
-      'The pen list beside the chart. Each row is a swatch, the name and its group, the current value, and hide / remove. Under it sit min, max and average over the window in view — the legacy pen table’s three stat columns — and a button that opens pen details: colour, decimals, aggregate, fixed range, separate axis, flow accumulation and an estimation line. The head acts on the SET (save as a Trend Group; Undo and Clear share an overflow, because Clear is only safe with Undo beside it and neither is a daily action). The foot ADDS a row, at the end of the list where the next row lands.',
+      'The list beside the chart. Each signal has its colour, name, value now, and the lowest, highest and average value in view. Signals can be hidden or removed. Save group keeps the list for later.',
     preview: (
       <div className="w-[380px] rounded-xl border border-slate-200 bg-white">
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
@@ -590,24 +549,18 @@ const pickIv = (v) => { setIv(v); store.setInterval(v) }`,
         </div>
       </div>
     ),
-    code: `<PenRow pen={p} current={curOf(p.id)} stats={statsOf[p.id]}
-  focused={store.focus === p.id}
-  onFocus={() => store.setFocus(p.id)}
-  onToggle={() => store.toggle(p.id)}
-  onRemove={() => store.remove(p.id)} />
+    code: `<SignalRow color={s.color} name={s.name} tag={s.tag} value={s.value}
+  min={s.min} max={s.max} avg={s.avg}
+  onSelect={…} onHide={…} onRemove={…} />
 
-/* Adding a signal: the dropdown is fine for a handful of well-known
-   parameters, but a facility has thousands, so Browse is a TREE —
-   system → equipment → parameter — with a filter that searches names AND
-   tags, multi-select, and Select all per equipment. A filter reveals its
-   hits: while a term is active every node is open, so nobody expands ten
-   folders to find a match. */`,
+<button>+ Add signal</button>    {/* signals used on this page */}
+<button>Browse all…</button>     {/* system → equipment → signal, with search */}`,
   },
   {
-    name: 'Event timeline · discrete alarm',
+    name: 'Alarm without a measured value',
     platform: 'Desktop',
     description:
-      'A discrete alarm has no analog value, so centring a chart on it would draw an empty plot. It opens an event timeline instead: the sequence of events around the alarm, the focal one marked in its severity colour. If the same equipment carries an analog signal, the footer offers to add it to the trend.',
+      'Some alarms have no measured value, for example a motor protection trip. A chart would be empty, so a list of the events around the alarm is shown instead. If the same machine has a measured value, there is a link to add it to the trend.',
     preview: (
       <div className="w-[560px] rounded-xl border border-slate-200 bg-white p-4">
         <div className="flex items-start gap-3 border-b border-slate-100 pb-3">
@@ -615,7 +568,7 @@ const pickIv = (v) => { setIv(v); store.setInterval(v) }`,
           <div className="min-w-0">
             <p className="text-[13px] font-bold text-ink">Event timeline · DPT1 Drum filter</p>
             <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">
-              DPT1-DF01-XA1 · discrete signal, no associated process value. Showing the sequence of events around 04:12.
+              DPT1-FIL0-PU1 · discrete signal, no associated process value. Showing the sequence of events around 04:12.
             </p>
           </div>
         </div>
@@ -631,7 +584,7 @@ const pickIv = (v) => { setIv(v); store.setInterval(v) }`,
               key={t as string}
               className={`flex items-center gap-3 rounded-lg px-2 py-1.5 ${focal ? 'bg-critical-bg' : ''}`}
             >
-              <span className="font-mono text-[11px] text-slate-400">{t}</span>
+              <span className="font-mono text-[11px] text-slate-600">{t}</span>
               <span className={`h-2 w-2 shrink-0 rounded-full ${focal ? 'bg-critical' : 'bg-slate-300'}`} />
               <span className={`flex-1 text-[12px] ${focal ? 'font-bold text-ink' : 'text-slate-600'}`}>{s}</span>
               {focal ? (
@@ -648,9 +601,8 @@ const pickIv = (v) => { setIv(v); store.setInterval(v) }`,
         </div>
       </div>
     ),
-    code: `// alarmIsAnalog(a) decides which surface an alarm opens
-store.focusAlarm    // analog  → MultiTrendChart centred on centerTs
-store.eventTimeline // discrete → <EventTimeline />`,
+    code: `if (alarm.hasValue) openTrend(alarm)
+else openEventTimeline(alarm)`,
   },
   {
     name: 'Mobile · trend card',
@@ -707,75 +659,26 @@ export default function TrendChartPage() {
   return (
     <ComponentDoc
       title="Trend chart"
-      intro={
-        <>
-          Shows history on a scale. The Trends workspace
-          plots any set of signals against time, marks the alarms those signals raised on the same
-          timeline, and centres on one when an operator asks to investigate it. The same chart
-          appears smaller in the equipment dialog and the floating trend window.
-        </>
-      }
+      intro="Shows how values have changed over time. The Trends page can show several signals together, mark their alarms and open on one alarm. A smaller version is used in the equipment popup and the trend window."
       variants={variants}
       ignition={ignitionSpecs['trend-chart']}
       notes={{
         heading: 'Rules',
         items: [
           <>
-            <strong className="font-semibold text-ink">Every pen carries its own scale.</strong> A
-            facility plots mg/L beside °C beside m³/h; one shared axis flattens all but the largest
-            into a straight line. Dynamic fitting is the default, a pen can be pinned to a fixed
-            Range min / max instead, and the y axis labels whichever pen has focus.
+            Signal colours are <code className="font-mono text-[12px]">chart-1</code> to{' '}
+            <code className="font-mono text-[12px]">chart-8</code>. A signal keeps its colour whatever its value is. Alarm
+            colours are only for alarms and limits.
           </>,
+          <>Show alarm limits only for the selected signal. The other signals have a different scale.</>,
+          <>Do not show start, end and interval all the time. They appear when the user chooses Custom.</>,
+          <>Warn before a slow query, not after.</>,
+          <>Investigate adds a signal. It does not remove the ones already in the chart.</>,
+          <>While new data loads, show a loading placeholder instead of the old chart.</>,
+          <>Do not set a minimum width. The chart follows the size of its card.</>,
           <>
-            <strong className="font-semibold text-ink">Alarm limits follow the focus, not the
-            plot.</strong>{' '}With several pens normalised to their own ranges, a limit line is only
-            correct for its own pen. When limits are shown, the focused pen&rsquo;s scale also
-            widens to include them.
-          </>,
-          <>
-            <strong className="font-semibold text-ink">A range picker is a preset segment with
-            Custom as one of its options</strong>, revealed in place when chosen. Do not show the Start / End / Interval bar all the time.
-          </>,
-          <>
-            <strong className="font-semibold text-ink">Presets apply at once, Custom waits for Apply.</strong> Interval takes effect at once, because it also applies to the presets.
-          </>,
-          <>
-            <strong className="font-semibold text-ink">Warn before a slow query.</strong> Show the
-            estimated number of points, based on the range and the interval, and offer a download
-            instead.
-          </>,
-          <>
-            <strong className="font-semibold text-ink">Investigating adds a pen, it does not
-            replace the set.</strong> Keep the signals already on the chart. Offer <em>Show only this</em> in the toast instead, and
-            snapshot it so undo works.
-          </>,
-          <>
-            A discrete alarm opens an <strong>event timeline</strong>, never an empty chart. If the
-            equipment has an analog signal, offer it.
-          </>,
-          <>
-            Axis labels are mono at 10&ndash;11px. Proportional digits make a y axis look ragged.
-            Decimals come from the span rather than the maximum once gutters are narrow, or an axis
-            covering 0.3 of range prints the same number five times.
-          </>,
-          <>
-            Pen colours come from a fixed eight-colour palette the operator picks from. They are a
-            pen identity, not a status &mdash; a pen keeps its colour whatever the value does.
-            Thresholds and markers are the only things on the chart that use the severity ramp.
-          </>,
-          <>
-            Give the <code className="font-mono text-[12px]">svg</code> a{' '}
-            <code className="font-mono text-[12px]">role=&quot;img&quot;</code> and an aria-label
-            that <em>describes the trend</em>: direction, range and any threshold crossing.
-          </>,
-          <>
-            Charts scale with their pane and never force a minimum width. The chart is one fixed
-            viewBox, so nothing inside it can know how small it has been drawn &mdash; the axis
-            count answers to the real window width from outside.
-          </>,
-          <>
-            A range change re-samples the historian, so it gets a chart skeleton rather than a
-            frozen old plot.
+            Describe the trend in words for screen readers, for example &ldquo;Dissolved oxygen falling from 8.1 to 6.2
+            mg/L over 12 hours&rdquo;.
           </>,
         ],
       }}

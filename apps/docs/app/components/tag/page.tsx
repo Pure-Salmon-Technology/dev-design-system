@@ -1,15 +1,17 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
+export const metadata = { title: 'Tag' }
+
 const variants: Variant[] = [
   {
     name: 'Equipment tag',
     platform: 'Desktop + Mobile',
     description:
-      'The plant identifier for a piece of equipment or an instrument. Always mono, 12px, 0.3px tracking, slate-600.',
+      'The code of a machine or sensor: department, system and unit, for example DPT1-SMP0-PU1. Mono, 12px, slate-600.',
     preview: (
       <div className="flex flex-wrap items-center gap-5">
-        {['TK-04', 'PT-1201', 'PU-11A', 'FIC-0342', 'DO-0403'].map((t) => (
+        {['DPT1-SMP0-PU1', 'DPT1-SMP0-LT1', 'DPT1-FIL0-PT1', 'DPT2-STR0-LT1'].map((t) => (
           <span key={t} className="font-mono text-xs tracking-[0.3px] text-slate-600 tabular-nums">
             {t}
           </span>
@@ -17,7 +19,7 @@ const variants: Variant[] = [
       </div>
     ),
     code: `<span className="font-mono text-xs tracking-[0.3px] text-slate-600 tabular-nums">
-  PT-1201
+  DPT1-SMP0-PU1
 </span>`,
   },
   {
@@ -28,15 +30,16 @@ const variants: Variant[] = [
     preview: (
       <div className="w-[440px] overflow-hidden rounded-lg border border-slate-200 bg-white">
         {[
-          ['Recirculation pump A', 'PU-11A', 'Running'],
-          ['DO transmitter, tank 4', 'DO-0403', 'Fault'],
+          ['Lift pump 1', 'DPT1-SMP0-PU1', 'Running'],
+          ['Pump sump pH 2', 'DPT1-SMP0-QT4', 'Alarm'],
         ].map(([name, tag, state]) => (
           <div key={tag} className="flex items-center gap-3 border-b border-slate-100 px-3.5 py-3 last:border-b-0">
             <span className="flex-1 text-[13px] font-medium text-ink">{name}</span>
-            <span className="font-mono text-xs tracking-[0.3px] text-slate-400">{tag}</span>
+            <span className="font-mono text-xs tracking-[0.3px] text-slate-600">{tag}</span>
             <span
+
               className={`inline-flex items-center rounded-sm px-2 py-[3px] text-[10px] font-bold uppercase tracking-[0.5px] ${
-                state === 'Fault' ? 'bg-critical-bg text-critical-text' : 'bg-success-bg text-success-text'
+                state === 'Alarm' ? 'bg-critical-bg text-critical-text' : 'bg-slate-100 text-slate-600'
               }`}
             >
               {state}
@@ -46,13 +49,13 @@ const variants: Variant[] = [
       </div>
     ),
     code: `<span className="flex-1 text-[13px] font-medium text-ink">{name}</span>
-<span className="font-mono text-xs tracking-[0.3px] text-slate-400">{tag}</span>`,
+<span className="font-mono text-xs tracking-[0.3px] text-slate-600">{tag}</span>`,
   },
   {
     name: 'Data & duration',
     platform: 'Desktop + Mobile',
     description:
-      'The same mono family carries readings and elapsed times. All of it is tabular-nums, so a column of durations aligns on the digit and a ticking value does not jitter.',
+      'Readings and times use the same font. With tabular-nums the digits line up in a column and do not move when a value updates.',
     preview: (
       <div className="w-[440px] space-y-2.5">
         {[
@@ -73,7 +76,7 @@ const variants: Variant[] = [
     name: 'Note type chips',
     platform: 'Desktop',
     description:
-      'A sans classification chip, distinct from the mono equipment tag. Safety and handover take status tints; everything else stays neutral. The picker form flips to solid ink when selected.',
+      'The type of a note. This is a word, not a code, so it uses the normal font. Safety and handover have a colour; the rest are grey. When picking a type, the selected one is dark.',
     preview: (
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-[7px]">
@@ -128,14 +131,14 @@ const variants: Variant[] = [
             <span className="inline-flex shrink-0 items-center rounded-[5px] bg-critical-solid px-1.5 py-[3px] text-[9px] font-extrabold uppercase tracking-[0.5px] text-white">
               Critical
             </span>
-            <span className="flex-1 truncate text-[11px] font-bold text-slate-600">RAS 2</span>
+            <span className="flex-1 truncate text-[11px] font-bold text-slate-600">DPT1</span>
             <span className="shrink-0 font-mono text-[11px] text-slate-400 tabular-nums">04:12</span>
           </div>
           <p className="text-[14px] font-semibold leading-tight text-ink">
             Dissolved oxygen low-low
           </p>
           <div className="mt-1.5 flex items-center gap-2">
-            <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DO-0403</span>
+            <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DPT1-FTA4-OT1</span>
             <span className="font-mono text-[12px] font-semibold text-ink tabular-nums">
               6.2 mg/L
             </span>
@@ -144,7 +147,7 @@ const variants: Variant[] = [
       </PhoneFrame>
     ),
     code: `<div className="mt-1.5 flex items-center gap-2">
-  <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DO-0403</span>
+  <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DPT1-FTA4-OT1</span>
   <span className="font-mono text-[12px] font-semibold text-ink tabular-nums">6.2 mg/L</span>
 </div>`,
   },
@@ -154,34 +157,15 @@ export default function TagPage() {
   return (
     <ComponentDoc
       title="Tag"
-      intro={
-        <>
-          The mono label for plant data: an equipment tag, an instrument ID, a
-          reading, a duration. If a human wrote it, it is sans; if the plant assigned it, it is
-          mono.
-        </>
-      }
+      intro="The code of a machine or sensor, and other plant data such as readings and times, in the mono font."
       variants={variants}
       ignition={ignitionSpecs.tag}
       notes={{
         heading: 'Rules',
         items: [
-          <>
-            Mono means &ldquo;this is an identifier or a measurement&rdquo;. Never set a sentence in
-            mono, and never set a tag in sans.
-          </>,
-          <>
-            Everything mono is <code className="font-mono text-[12px]">tabular-nums</code>. A column
-            of tags or durations must align on the digit.
-          </>,
-          <>
-            The tag is subordinate to the name beside it, slate-400 or slate-500 against the
-            name&rsquo;s ink. An operator scans names first and confirms by tag.
-          </>,
-          <>
-            Note-type chips are a different component: sans, classifying, sometimes clickable. Do
-            not style them like equipment tags.
-          </>,
+          <>Names and sentences use Inter. Tags, readings and times use JetBrains Mono.</>,
+          <>Beside a name, the tag is quieter: slate-600, while the name is ink.</>,
+          <>Write the tag exactly as it is in the control system. Do not shorten it.</>,
         ],
       }}
     />

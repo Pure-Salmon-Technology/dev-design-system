@@ -26,7 +26,7 @@ export type TemplateSpecProps = {
 }
 
 /** Pages whose name differs from their address. */
-const NAMES: Record<string, string> = { 'filter-tabs': 'Tabs', 'toggle-switch': 'Switch', 'command-palette': 'Search', 'scada-symbols': 'SCADA symbols' }
+const NAMES: Record<string, string> = { 'filter-tabs': 'Tabs', 'kpi-card': 'KPI card', 'toggle-switch': 'Switch', 'command-palette': 'Search', 'scada-symbols': 'SCADA symbols' }
 
 export const pageName = (slug: string) =>
   NAMES[slug] ??

@@ -1,6 +1,8 @@
 import { Rules } from '../../../components/njord-shell'
 import { Mobile, ifMobile } from '../../../components/scope'
 
+export const metadata = { title: 'Responsive & reflow' }
+
 const rules = [
   { n: '1', t: 'No fixed page width', d: 'The page uses the whole window. Margins grow a little on wide screens.' },
   { n: '2', t: 'Cards keep their size, the number of columns changes', d: 'When there is less room, show fewer cards on each row. Do not make the cards or their text smaller.' },

@@ -8,6 +8,8 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { asset } from '../../../components/asset'
 import { inScope, mobileItems } from '../../../components/scope'
 
+export const metadata = { title: 'Ignition Perspective' }
+
 const styleClass = `{
   "base": {
     "style": {
@@ -75,8 +77,7 @@ const structure = `<IgnitionInstall>/data/
             ├── Components/             ← one embedded view per component
             └── Templates/              ← Dashboard, Alarms, Scada`
 
-const bindingExample = `# Severity → style class. One expression, used by every alarm row,
-# badge and rail so the mapping lives in exactly one place.
+const bindingExample = `# Priority → style class. Use it for every alarm row and badge.
 #
 # Binding type: Expression   ·   Target: props.style.classes
 
@@ -89,7 +90,7 @@ case(
               "njord/badge/diagnostic"
 )`
 
-const alarmQuery = `# The feed behind Alarm row / Alarm ribbon. Perspective has no alarm binding,
+const alarmQuery = `# Data for Alarm row and Alarm ribbon. Perspective has no alarm binding,
 # so use a script transform on a value that changes, such as now(5000).
 
 results = system.alarm.queryStatus(
@@ -128,29 +129,21 @@ export default function IgnitionPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Styles</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Ignition Perspective</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        How this design system is implemented in Ignition. One theme file carries every token, a
-        style-class library carries every component variant, and views reference classes rather
-        than inline styles; so a colour changes in one place and re-skins the whole HMI.
+        How to use this design system in Ignition. One theme file has all the tokens. Style classes use the tokens, and views use the style classes. To change a colour everywhere, change it once in the theme file.
       </p>
 
       <div className="mt-6 rounded-lg border border-[color-mix(in_srgb,var(--color-warning)_28%,transparent)] bg-warning-bg px-4 py-3 text-[12px] leading-relaxed text-warning-text">
-        Every component page carries its own <strong>Ignition Perspective</strong> block with the
-        style-class JSON and view JSON for that component. This page is the shared foundation they
-        all build on.
+        Each component page has its own <strong>Ignition Perspective</strong> section with JSON to copy. This page covers what they share.
       </div>
 
       {/* ── 1. Theme ── */}
       <h2 className="mt-10 text-base font-bold text-ink">1 · The theme file</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         Tokens become CSS custom properties on <code className="font-mono text-xs">:root</code>,
-        with an <code className="font-mono text-xs">--njord-</code>{' '}prefix so they never collide
-        with Ignition&rsquo;s own variables. This is the complete file; copy or download it, drop it
-        on the gateway, and every token in this system is available to every view.
+        with the prefix <code className="font-mono text-xs">--njord-</code>, so they do not mix with Ignition&rsquo;s own variables. Copy or download the complete file below and put it on the gateway.
       </p>
       <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
-        It is the <strong className="font-semibold text-ink">only</strong> place a value is allowed
-        to live. If you find yourself typing a hex into a style class, the token for it is missing,
-        raise it rather than inlining it.
+        Colours are written <strong className="font-semibold text-ink">only</strong> in this file. If you need a colour that has no token, ask for one instead of typing the colour into a style class.
       </p>
 
       <div className="mt-4 rounded-xl border border-warning-mid bg-warning-bg p-5">
@@ -161,8 +154,7 @@ export default function IgnitionPage() {
             <code className="font-mono text-[12px]">
               data/config/resources/core/com.inductiveautomation.perspective/themes/
             </code>
-            , holding three files: <code className="font-mono text-[12px]">index.css</code> (the
-            entry point; that is the file above),{' '}
+            , with three files: <code className="font-mono text-[12px]">index.css</code> (the file below),{' '}
             <code className="font-mono text-[12px]">config.json</code> and{' '}
             <code className="font-mono text-[12px]">resource.json</code>.
           </p>
@@ -171,9 +163,7 @@ export default function IgnitionPage() {
             {[
               <>
                 <strong>Not extending the base theme.</strong> A custom theme must{' '}
-                <code className="font-mono text-[12px]">@import</code> the light theme. Anything
-                light defines that yours does not is simply absent; the giveaway is buttons
-                rendering with no border.
+                <code className="font-mono text-[12px]">@import</code> the light theme. Otherwise some styles are missing. A typical sign is buttons without a border.
               </>,
               <>
                 <strong>Leaving <code className="font-mono text-[12px]">isPrivate</code> at its
@@ -200,7 +190,7 @@ export default function IgnitionPage() {
             <code className="font-mono text-[12px]">
               /data/api/v1/resources/com.inductiveautomation.perspective/themes/copy-base-themes
             </code>
-            , then confirm the relative import path resolves on your install, because sources disagree on it.
+            . Then check that the import path in the file works on your gateway.
           </p>
         </div>
       </div>
@@ -213,10 +203,7 @@ export default function IgnitionPage() {
 }`}
       />
       <p className="mt-2 text-[12px] leading-relaxed text-slate-500">
-        <code className="font-mono text-[11px]">resource.json</code> is deliberately not published
-        here; its schema is internal to the gateway, and the supported route is to copy it from a
-        theme your install already ships (<code className="font-mono text-[11px]">dark-cool</code> is
-        the usual one) rather than hand-write it.
+        <code className="font-mono text-[11px]">resource.json</code> is not here. Copy it from a theme that is already on your gateway, for example{' '} <code className="font-mono text-[11px]">dark-cool</code>.
       </p>
       <CodeBlock
         label="themes/njord/index.css"
@@ -228,16 +215,13 @@ export default function IgnitionPage() {
       {/* ── 1b. Fonts ── */}
       <h3 className="mt-8 text-sm font-bold text-ink">Fonts</h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Two families carry the whole system: <strong className="font-semibold text-ink">Inter</strong>{' '}
-        for language and <strong className="font-semibold text-ink">JetBrains Mono</strong> for every
-        number, tag, duration and setpoint. Both are open-licence (SIL OFL), so they can ship with
-        the gateway. The theme already declares the stacks; you only need to make the files
-        resolvable. Two ways, depending on whether the gateway can reach the internet:
+        There are two fonts: <strong className="font-semibold text-ink">Inter</strong>{' '}
+        for words and <strong className="font-semibold text-ink">JetBrains Mono</strong> for readings, tags and times. Both are free to use (SIL OFL licence). The theme already uses them; you only need to add the font files. There are two ways:
       </p>
       <CodeBlock
-        label="Option A; self-hosted (works air-gapped; preferred for a plant network)"
-        code={`/* Put the .woff2 files beside njord.css in the themes folder, then add
-   this to the TOP of njord.css. Download the families from
+        label="Option A · font files on the gateway (recommended, works without internet)"
+        code={`/* Put the .woff2 files in a fonts folder beside index.css, then add this
+   to index.css, right after the @import lines. Download the families from
    fonts.google.com/specimen/Inter and .../JetBrains+Mono. */
 
 @font-face {
@@ -262,18 +246,14 @@ export default function IgnitionPage() {
 }`}
       />
       <CodeBlock
-        label="Option B; Google Fonts (only if the client browser has internet)"
-        code={`/* First line of njord.css. Simpler, but it fails silently on an
-   isolated plant network and falls back to the system sans. */
+        label="Option B · Google Fonts (only if the users have internet)"
+        code={`/* At the top of index.css. Without internet there is no error, but the
+   text gets another font. */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');`}
       />
       <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
-        The exact folder a gateway serves static assets from varies with version and reverse-proxy
-        setup; confirm yours before committing to a path. What matters for the design is only that{' '}
-        <code className="font-mono text-xs">Inter</code> and{' '}
-        <code className="font-mono text-xs">JetBrains Mono</code> resolve; the fallback chain in the
-        theme keeps everything legible if they do not, but the fonts will not match the design.
+        The folder for font files can differ between gateways, so check that both fonts load. If they do not, the text is still readable but looks different from the design.
       </p>
 
       {/* ── 2. Structure ── */}
@@ -287,7 +267,7 @@ export default function IgnitionPage() {
         <code className="font-mono text-xs">variants</code>. Each variant names its state in{' '}
         <code className="font-mono text-xs">pseudo</code>: hover, active, focus or disabled. There
         is no &ldquo;selected&rdquo; state, so a selected look is its own class. Values are{' '}
-        <code className="font-mono text-xs">var()</code> references, never literals.
+        <code className="font-mono text-xs">var()</code> references, never typed-in colours.
       </p>
       <CodeBlock label="style-classes/njord/btn/primary/style.json" code={styleClass} />
 
@@ -296,17 +276,16 @@ export default function IgnitionPage() {
       <CodeBlock label="views/Njord/Components/Button/view.json · component fragment" code={perspectiveComponent} />
 
       {/* ── 5. Severity binding ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">5 · Severity in one expression</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">5 · Priority in one expression</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Severity drives badges, dots, rails and row tints. Bind the class name once and every
-        component that shows severity stays consistent, including when the ramp is re-tuned.
+        Badges, dots and alarm rows all show the priority. Use the same expression for all of them.
       </p>
       <CodeBlock label="Expression binding → props.style.classes" code={bindingExample} />
 
       {/* ── 6. Alarm data ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">6 · The alarm feed</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">6 · The alarm list</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Alarm row, alarm ribbon and the alarm table all read this shape. The order is
+        The alarm row, the alarm banner and the alarm table all use this data. The order is
         unacknowledged first, then priority, then newest first.
       </p>
       <CodeBlock label="Expression binding now(5000) → script transform" code={alarmQuery} />
@@ -314,9 +293,7 @@ export default function IgnitionPage() {
       {/* ── 7. Style-class index ── */}
       <h2 className="mt-10 text-base font-bold text-ink">7 · Every style class</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        The complete library, one row per component. Each links to the component page, where the
-        full style-class JSON, the view JSON and the implementation notes for that component live;
-        ready to copy. Build them in this order and nothing later is blocked.
+        One row for each component. Open the component page to copy the JSON and read the notes. Build them in this order.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {Object.entries(ignitionSpecs).filter(([slug]) => inScope(`/components/${slug}`)).map(([slug, spec], i) => (
@@ -344,25 +321,21 @@ export default function IgnitionPage() {
         <ul className="mt-3 space-y-2">
           {[
             <>
-              Never set a colour, radius or shadow inline on a component. Inline styles cannot be
-              re-skinned, and the legacy and dark themes both depend on re-pointing tokens.
+              Never set a colour, corner or shadow directly on a component. It would not change with the theme.
             </>,
             <>
-              Prefer Ignition&rsquo;s built-in{' '}
+              Use Ignition&rsquo;s own{' '}
               <code className="font-mono text-[12px]">ia.display.alarmstatustable</code> for the
-              full alarm register; then style it with the{' '}
-              <code className="font-mono text-[12px]">njord/table/*</code> classes rather than
-              rebuilding the table from flex containers.
+              full alarm list, and style it with the{' '}
+              <code className="font-mono text-[12px]">njord/table/*</code> classes.
             </>,
             <>
               Set <code className="font-mono text-[12px]">fontVariantNumeric: tabular-nums</code> on
-              every numeric readout. Without it a polling value shifts the layout on each update.
+              every reading. Otherwise the digits move when the value updates.
             </>,
             <>
-              Use <code className="font-mono text-[12px]">ia.container.flex</code> for everything
-              that reflows, and reserve{' '}
-              <code className="font-mono text-[12px]">ia.container.coord</code> for SCADA mimics,
-              where absolute geometry is the point.
+              Use <code className="font-mono text-[12px]">ia.container.flex</code> for everything that adapts to the width. Use{' '}
+              <code className="font-mono text-[12px]">ia.container.coord</code> only for process screens.
             </>,
             ...mobileItems(<>
               Perspective mobile sessions get the mobile variants. Do not scale the desktop view

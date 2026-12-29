@@ -24,7 +24,7 @@
 
 /** The fixed 2px scale; component-level spacing. */
 export const spacing = {
-  'sp-2':  { value: '2px',  use: 'Hairline gaps · segmented control track' },
+  'sp-2':  { value: '2px',  use: 'Very small gaps · segmented control track' },
   'sp-4':  { value: '4px',  use: 'Icon-to-label gaps, badge vertical padding' },
   'sp-6':  { value: '6px',  use: 'Chip gaps, tag padding, tab-bar inset' },
   'sp-8':  { value: '8px',  use: 'Tight button gaps, control vertical padding' },
@@ -61,11 +61,7 @@ export const clearance = {
   },
   'cl-close': {
     value: '56px',
-    use: 'Right padding in a drawer head · the floating close button’s lane',
-  },
-  'cl-palette-top': {
-    value: 'min(14vh, 120px)',
-    use: 'Top offset for the command palette (proportional, capped so it never drops too far)',
+    use: 'Right side of a drawer header, to leave room for the close button',
   },
 } as const
 
@@ -75,5 +71,5 @@ export const layoutSpacing = {
   'pad-y':  { value: 'clamp(18px, 1.5vw, 28px)',  use: 'Content vertical gutter' },
   gap:      { value: 'clamp(12px, 1.05vw, 16px)', use: 'Default grid gap' },
   'gap-lg': { value: 'clamp(14px, 1.35vw, 20px)', use: 'Dashboard-level grid gap' },
-  rail:     { value: 'clamp(276px, 23vw, 352px)', use: 'Side rail in two-pane workspaces' },
+  rail:     { value: 'clamp(276px, 23vw, 352px)', use: 'Side column beside the main content' },
 } as const
