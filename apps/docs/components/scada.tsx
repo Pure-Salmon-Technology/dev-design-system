@@ -7,6 +7,8 @@
  * Styling lives in app/scada.css under the app's own .rasm-* class names.
  */
 
+import { useId } from 'react'
+
 export type Alarm = {
   level: 'critical' | 'high' | 'medium' | 'low'
   /** Blocked and out-of-service alarms draw NOTHING: pass null, not a state. */
@@ -323,8 +325,19 @@ export const FLUIDS: Record<string, { label: string; gas: boolean }> = {
 }
 
 /** Auto / Manual. Outline and letter share ONE token; Manual is a mode, never --warning. */
-export function ModeChip({ x, y, mode, eqOos }: { x: number; y: number; mode: 'A' | 'M'; eqOos?: boolean }) {
+export function ModeChip({ x, y, mode, eqOos, comms }: { x: number; y: number; mode: 'A' | 'M'; eqOos?: boolean; comms?: boolean }) {
   const man = mode === 'M'
+  // The last reported mode may no longer be true, so the chip is grey.
+  if (comms && !eqOos)
+    return (
+      <g className="rasm-mode-nosig">
+        <title>Mode unknown (no signal)</title>
+        <rect x={x} y={y} width="17" height="17" rx="3" />
+        <text className="rasm-mode" x={x + 8.5} y={y + 12.5} textAnchor="middle">
+          {mode}
+        </text>
+      </g>
+    )
   // A locked-out machine has no meaningful Auto/Manual, so the chip becomes a lock.
   if (eqOos)
     return (
@@ -405,7 +418,7 @@ export function SuppMark({ at, supp }: { at: [number, number]; supp: Supp }) {
 }
 
 /**
- * "?" in a dashed square: we do not know the value or the state.
+ * "?" in a dashed square: the value is bad or no longer updating.
  * Neutral on purpose; it is not an alarm.
  */
 export function QualityMark({ at, small }: { at: [number, number]; small?: boolean }) {
@@ -416,6 +429,29 @@ export function QualityMark({ at, small }: { at: [number, number]; small?: boole
       <text y={small ? 3.6 : 4.2} textAnchor="middle">
         ?
       </text>
+    </g>
+  )
+}
+
+/**
+ * No signal from the machine: we do not know if it runs, so it is drawn neither
+ * running nor stopped. The outline of the symbol, hatched, in neutral grey.
+ */
+function SymNoSignal({ cx, cy, hw, hh, round }: { cx: number; cy: number; hw: number; hh: number; round: boolean }) {
+  const id = `nosig-${useId().replace(/[^A-Za-z0-9_-]/g, '')}`
+  return (
+    <g>
+      <defs>
+        <pattern id={id} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect className="sc-nosig-bg" width="5" height="5" />
+          <line className="sc-nosig-ln" x1="0" y1="0" x2="0" y2="5" />
+        </pattern>
+      </defs>
+      {round ? (
+        <circle className="sc-nosig-body" cx={cx} cy={cy} r={Math.min(hw, hh) - 0.9} fill={`url(#${id})`} />
+      ) : (
+        <rect className="sc-nosig-body" x={cx - hw + 0.6} y={cy - hh + 0.6} width={hw * 2 - 1.2} height={hh * 2 - 1.2} rx="3" fill={`url(#${id})`} />
+      )}
     </g>
   )
 }
@@ -456,7 +492,6 @@ export function Eq({
   const cls = [
     interactive ? 'rasm-eq' : '',
     eqOos ? 'eq-oos' : '',
-    comms && !eqOos ? 'eq-comms' : '',
     alarm ? `rasm-eq-abn ${tone(alarm)}${alarm.state === 'unack' ? ' unack' : ''}` : '',
     className,
   ]
@@ -464,7 +499,7 @@ export function Eq({
     .join(' ')
   const label = [
     title,
-    eqOos ? 'Equipment out of service' : comms ? 'Communication lost, state unknown' : state,
+    eqOos ? 'Equipment out of service' : comms ? 'No signal, state unknown' : state,
     alarm ? alarmTitle(alarm) : sp ? suppTitle(sp) : null,
   ]
     .filter(Boolean)
@@ -480,7 +515,6 @@ export function Eq({
       {children}
       {alarm && mark ? <AbnormalRing at={mark} alarm={alarm} /> : null}
       {sp && mark ? <SuppMark at={mark} supp={sp} /> : null}
-      {comms && !eqOos && !alarm && !sp && mark ? <QualityMark at={mark} /> : null}
     </g>
   )
 }
@@ -535,6 +569,7 @@ export function RD({
   alarm,
   supp,
   quality,
+  noSignal,
   trendable,
   trendOn,
   trX,
@@ -552,6 +587,8 @@ export function RD({
   supp?: Supp | null
   /** Bad: the sensor has failed. Stale: the value has stopped updating. */
   quality?: 'bad' | 'stale'
+  /** No contact with the machine: the box says "No signal" and shows no value. */
+  noSignal?: boolean
   trendable?: boolean
   trendOn?: boolean
   /** Trend icon position, when the readout sits inside a cabinet. */
@@ -561,7 +598,8 @@ export function RD({
   const w = wIn ?? rdWidth(value, unit)
   const sp = alarm ? null : supp
   const text = [
-    [name, value, unit].filter(Boolean).join(' '),
+    (noSignal ? [name] : [name, value, unit]).filter(Boolean).join(' '),
+    noSignal ? 'No signal' : null,
     quality === 'bad' ? 'Bad value' : quality === 'stale' ? 'Not updating' : null,
     alarm ? alarmTitle(alarm) : sp ? suppTitle(sp) : null,
   ]
@@ -569,20 +607,26 @@ export function RD({
     .join(' · ')
   return (
     <g
-      className={`rasm-rd${trendable ? ' t' : ''}${alarm ? ` abn ${tone(alarm)}` : ''}${sp ? ' sup' : ''}${quality ? ` q-${quality}` : ''}`}
+      className={`rasm-rd${trendable ? ' t' : ''}${alarm ? ` abn ${tone(alarm)}` : ''}${sp ? ' sup' : ''}${quality ? ` q-${quality}` : ''}${noSignal ? ' nosig' : ''}`}
     >
       <g className="rasm-rd-hit" role="button" tabIndex={0} aria-label={text}>
         <title>{text}</title>
         <rect className="rasm-rd-box" x={x} y={y} width={w} height={h} rx="4" />
-        <text
-          className={`rasm-rd-v${mono ? '' : ' s'}`}
-          x={x + w / 2 - (quality ? 5 : 0)}
-          y={y + h / 2 + 5}
-          textAnchor="middle"
-        >
-          {value}
-          {unit ? <tspan className="rasm-rd-u"> {unit}</tspan> : null}
-        </text>
+        {noSignal ? (
+          <text className="rasm-rd-nosig" x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle">
+            No signal
+          </text>
+        ) : (
+          <text
+            className={`rasm-rd-v${mono ? '' : ' s'}`}
+            x={x + w / 2 - (quality ? 5 : 0)}
+            y={y + h / 2 + 5}
+            textAnchor="middle"
+          >
+            {value}
+            {unit ? <tspan className="rasm-rd-u"> {unit}</tspan> : null}
+          </text>
+        )}
         {quality ? <QualityMark at={[x + w - 8, y + h / 2]} small /> : null}
       </g>
       {trendable ? (
@@ -850,7 +894,9 @@ export function Unit({
         className={className}
         interactive
       >
-        {kind === 'valve' ? (
+        {comms && !eqOos ? (
+          <SymNoSignal cx={cx} cy={cy} hw={hw} hh={hh} round={kind !== 'valve' && !box} />
+        ) : kind === 'valve' ? (
           <SymValve cx={cx} cy={cy} running={running} />
         ) : kind === 'drum' ? (
           <DrumFilterBox x={cx - hw} y={cy - hh} running={running} dir={dir} />
@@ -860,7 +906,7 @@ export function Unit({
           <S cx={cx} cy={cy} running={running} dir={dir} water={inWater} />
         )}
       </Eq>
-      <ModeChip x={m.chip[0]} y={m.chip[1]} mode={mode} eqOos={eqOos} />
+      <ModeChip x={m.chip[0]} y={m.chip[1]} mode={mode} eqOos={eqOos} comms={comms} />
       {kind !== 'valve' ? <SymTrend cx={trend[0]} cy={trend[1]} name={name} /> : null}
       {value != null ? (
         <RD
@@ -870,7 +916,7 @@ export function Unit({
           unit={unit}
           name={`${name}, speed`}
           alarm={valueAlarm ? alarm : null}
-          quality={comms ? 'stale' : undefined}
+          noSignal={comms && !eqOos}
           trendable
           trX={box ? cx + 55 : undefined}
         />

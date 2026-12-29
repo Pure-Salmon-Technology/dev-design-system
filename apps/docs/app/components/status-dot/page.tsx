@@ -68,7 +68,7 @@ bg-sev-crit  bg-sev-high  bg-sev-med  bg-sev-low  bg-sev-diag  bg-sev-ok`,
         {[
           { t: 'TK-04 · Dissolved oxygen low-low', c: 'shadow-[inset_3px_0_0_var(--color-critical)]', bg: 'bg-[color-mix(in_srgb,var(--color-critical)_7%,#fff)]' },
           { t: 'PU-11 · Pump vibration high', c: 'shadow-[inset_3px_0_0_var(--color-warning)]', bg: 'bg-[color-mix(in_srgb,var(--color-warning)_6%,#fff)]' },
-          { t: 'FT-220 · Flow deviation', c: 'shadow-[inset_3px_0_0_var(--color-medium)]', bg: '' },
+          { t: 'FT-0220 · Flow deviation', c: 'shadow-[inset_3px_0_0_var(--color-medium)]', bg: '' },
         ].map(({ t, c, bg }) => (
           <div key={t} className={`flex items-center gap-3 border-b border-slate-100 px-3.5 py-3 last:border-b-0 ${c} ${bg}`}>
             <span className="text-[13px] text-slate-600">{t}</span>

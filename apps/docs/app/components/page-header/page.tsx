@@ -1,15 +1,14 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
+import { Tabs, btn } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile } from '../../../components/scope'
-
-const seg = 'rounded-md px-4 py-1.5 text-[13px] font-semibold whitespace-nowrap'
 
 const variants: Variant[] = [
   {
     name: 'Page header',
     platform: 'Desktop',
     description:
-      'Subtitle on the left, controls on the right, tab strip below. There is no in-page h1; the top bar owns the title, which is why the tab strip keeps the same y from page to page.',
+      'A short summary on the left, buttons on the right and tabs below. The page title is in the top bar.',
     preview: (
       <div className="w-[760px]">
         <div className="mb-[18px]">
@@ -20,43 +19,36 @@ const variants: Variant[] = [
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-end gap-3">
-              <button className="inline-flex items-center gap-[7px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm hover:bg-slate-50">
+              <button className={btn.secondary}>
                 Export
               </button>
-              <button className="inline-flex items-center gap-[7px] rounded-md border border-ink bg-ink px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-slate-800">
+              <button className={btn.primary}>
                 Acknowledge all
               </button>
             </div>
           </div>
-          <div className="mt-4 inline-flex flex-wrap gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-[3px]">
-            {['Active', 'Shelved', 'Out of service', 'History'].map((l, i) => (
-              <button
-                key={l}
-                className={`${seg} ${i === 0 ? 'bg-white text-ink shadow-sm' : 'text-slate-600 hover:text-ink'}`}
-              >
-                {l}
-              </button>
-            ))}
+          <div className="mt-4">
+            <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Deactivated', n: 3 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} />
           </div>
         </div>
       </div>
     ),
     code: `<div className="mb-[18px]">
   <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-    {/* subtitle side — keeps a real minimum so the ROW breaks, never the sentence */}
+    {/* the minimum width moves the buttons down before the text gets too narrow */}
     <div className="flex min-h-[24px] min-w-[260px] flex-1 basis-[300px] items-center">
       <p className="text-[13px] leading-5 text-pretty text-slate-600">{summary}</p>
     </div>
     <div className="flex flex-wrap items-center justify-end gap-3">{actions}</div>
   </div>
-  <TabStrip />
+  <Tabs />
 </div>`,
   },
   {
     name: 'With breadcrumb line',
     platform: 'Desktop',
     description:
-      'Standalone screens that are not reached through the top bar carry their own crumb line above the summary: 13px slate-500, with the current page in ink at 600.',
+      'For screens that are not in the top bar. The path is above the summary, with the current page in bold.',
     preview: (
       <div className="w-[760px]">
         <div className="mb-3 flex items-center gap-2">
@@ -76,7 +68,7 @@ const variants: Variant[] = [
               Smolt · 42 400 fish · stocked 12 Feb
             </p>
           </div>
-          <button className="inline-flex items-center gap-[7px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm">
+          <button className={btn.secondary}>
             Open trend
           </button>
         </div>
@@ -162,22 +154,10 @@ export default function PageHeaderPage() {
         heading: 'Rules',
         items: [
           <>
-            Desktop screens carry <strong>no in-page h1</strong>. The top bar&rsquo;s title plus
-            crumb is the page title; duplicating it pushes the tab strip to a different y on every
-            screen and makes switching tabs jump.
+            <strong>Do not repeat the page title.</strong> It is in the top bar.
           </>,
           <>
-            The summary side keeps a real minimum width (basis 300px, min 260px) so it is the{' '}
-            <em>row</em> that wraps, never the sentence. Without it the text collapses to a sliver
-            and breaks one word per line.
-          </>,
-          <>
-            Controls never re-align on wrap. Once the row breaks they sit under the summary on the
-            same side they started.
-          </>,
-          <>
-            The subtitle uses <code className="font-mono text-[12px]">text-pretty</code> so a
-            one-line summary does not leave a single orphaned word.
+            The summary is at least 260px wide. If there is less room, the buttons move to a second line.
           </>,
         ],
       }}

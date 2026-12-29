@@ -15,7 +15,7 @@ export const durations = {
   'd-fade':   { value: '140ms', use: 'Dialog scrim fade in' },
   'd-rise':   { value: '160ms', use: 'Dialog panel rise (8px + fade)' },
   'd-settle': { value: '180ms', use: 'Mobile swipe row settling back' },
-  'd-travel': { value: '200ms', use: 'Toggle switch travel · mobile scrim fade' },
+  'd-travel': { value: '200ms', use: 'Switch travel · mobile scrim fade' },
   'd-slide':  { value: '220ms', use: 'Drawer slide in from the right' },
   'd-pop':    { value: '240ms', use: 'Mobile centred confirm pop (0.94 → 1)' },
   'd-sheet':  { value: '280ms', use: 'Bottom sheet rise · toast entry' },

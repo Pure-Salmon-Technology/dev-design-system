@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react'
+import { createElement, type ReactNode } from 'react'
+import { extraIcons } from './lucide-extra'
+import { iconGeometry } from './lucide-geometry'
 
 /**
  * The lucide glyphs the NJORD chrome actually uses, by their source names
@@ -44,7 +46,8 @@ export default function NjIcon({
   className?: string
   color?: string
 }) {
-  const d = paths[name]
+  const nodes = extraIcons[name] ?? iconGeometry[name]
+  const d = nodes ? nodes.map(([el, attrs], i) => createElement(el, { key: i, ...attrs })) : paths[name]
   if (!d) return null
   return (
     <svg

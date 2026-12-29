@@ -1,155 +1,255 @@
+import type { ReactNode } from 'react'
 import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
+import { btn, field, fieldLabel, icons, Svg } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
-const btnSecondary =
-  'inline-flex items-center gap-[7px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm hover:bg-slate-50'
-const btnPrimary =
-  'inline-flex items-center gap-[7px] rounded-md border border-ink bg-ink px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-slate-800'
-const btnDanger =
-  'inline-flex items-center gap-[7px] rounded-md border border-critical bg-critical px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#D8332E]'
-
-const Scrim = ({ children }: { children: React.ReactNode }) => (
+const Scrim = ({ children }: { children: ReactNode }) => (
   <div className="flex w-full justify-center rounded-lg bg-[rgba(15,24,43,0.46)] p-8">{children}</div>
 )
 
+const Panel = ({ w, children }: { w: number; children: ReactNode }) => (
+  <div style={{ width: w }} className="flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
+    {children}
+  </div>
+)
+
+const Head = ({ icon, title, tag }: { icon: ReactNode; title: string; tag: string }) => (
+  <div className="flex items-center gap-3 border-b border-slate-200 px-[18px] py-4">
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+      <Svg d={icon} size={18} />
+    </span>
+    <span className="text-base font-bold text-ink">{title}</span>
+    <span className="rounded-sm bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-600">{tag}</span>
+    <button aria-label="Close" className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-ink">
+      <Svg d={icons.x} />
+    </button>
+  </div>
+)
+
+const Foot = ({ children }: { children: ReactNode }) => (
+  <div className="flex items-center justify-end gap-2.5 border-t border-slate-200 bg-slate-50 px-[18px] py-3.5">{children}</div>
+)
+
+const Confirm = ({ icon, danger = false, title, text, detail, children }: { icon: ReactNode; danger?: boolean; title: string; text: string; detail?: string; children?: ReactNode }) => (
+  <div className="flex flex-col items-center gap-2.5 px-6 pt-[26px] pb-5 text-center">
+    <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${danger ? 'bg-critical-bg text-critical-text' : 'bg-slate-100 text-slate-600'}`}>
+      <Svg d={icon} size={24} />
+    </span>
+    <p className="text-lg font-bold text-ink">{title}</p>
+    <p className="max-w-[330px] text-sm leading-relaxed text-slate-600">{text}</p>
+    {detail && <span className="rounded-sm bg-slate-100 px-2.5 py-1 text-xs text-slate-600">{detail}</span>}
+    {children}
+  </div>
+)
+
+const Radio = ({ children, error = false }: { children: string; error?: boolean }) => (
+  <button className={`flex items-center gap-2.5 rounded-md border bg-white px-3 py-2.5 text-left text-sm text-ink hover:bg-slate-50 ${error ? 'border-critical' : 'border-input-border'}`}>
+    <span className="h-3.5 w-3.5 shrink-0 rounded-full border-[1.5px] border-input-border" />
+    {children}
+  </button>
+)
+
+const blockReasons = ['Nuisance: under investigation', 'Instrument fault: work order raised', 'Planned maintenance or CIP', 'Commissioning or testing']
+
 const variants: Variant[] = [
   {
-    name: 'Dialog',
+    name: 'Confirm',
     platform: 'Desktop',
     description:
-      'Icon tile, title and optional tag in the header; a slate-50 footer with actions right-aligned. The panel is anchored near the top of the scrim, not vertically centred.',
+      'The title is a question, the text says what will happen, and the button repeats the verb. Red is for deleting, Stop and Switch to manual.',
     preview: (
       <Scrim>
-        <div className="flex w-[440px] flex-col overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-[18px] py-4">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
-                </svg>
-              </span>
-              <div className="flex min-w-0 flex-col gap-[3px]">
-                <span className="text-base font-bold tracking-[-0.2px] text-ink">Shelve alarm</span>
-                <span className="self-start font-mono text-[11px] tracking-[0.3px] text-slate-400">
-                  DO-0403
-                </span>
-              </div>
+        <Panel w={420}>
+          <Confirm icon={icons.alert} danger title="Stop feeder 2?" text="Feeding stops at once in Tank 4. The feeder stays stopped until someone starts it." detail="HF-0412 · Tank 4" />
+          <Foot>
+            <button className={btn.secondary}>Cancel</button>
+            <button className={btn.danger}>Stop feeder</button>
+          </Foot>
+        </Panel>
+      </Scrim>
+    ),
+    code: `<div role="alertdialog" aria-modal="true" aria-labelledby="t" aria-describedby="m"
+  className="w-[420px] overflow-hidden rounded-xl bg-white shadow-lg">
+  <div className="flex flex-col items-center gap-2.5 px-6 pb-5 pt-[26px] text-center">
+    <span className="h-12 w-12 rounded-full bg-critical-bg text-critical-text"><AlertIcon /></span>
+    <h2 id="t" className="text-lg font-bold text-ink">Stop feeder 2?</h2>
+    <p id="m" className="text-sm leading-relaxed text-slate-600">{consequence}</p>
+    <span className="rounded-sm bg-slate-100 px-2.5 py-1 text-xs">HF-0412 · Tank 4</span>
+  </div>
+  <footer className="flex justify-end gap-2.5 border-t border-slate-200 bg-slate-50 px-[18px] py-3.5">
+    <button autoFocus>Cancel</button>
+    <button className="bg-critical-solid text-white">Stop feeder</button>
+  </footer>
+</div>`,
+  },
+  {
+    name: 'Confirm with a reason',
+    platform: 'Desktop',
+    description:
+      'The reason is required, up to 500 characters. The confirm button stays enabled, and a click without a reason marks the box.',
+    preview: (
+      <Scrim>
+        <Panel w={420}>
+          <Confirm icon={icons.wrench} title="Take this alarm out of service?" text="It stays deactivated until someone returns it. It does not come back by itself." detail="Pump vibration high · PU-11A">
+            <div className="mt-2 w-full text-left">
+              <span className={fieldLabel}>Reason or work order</span>
+              <textarea rows={2} defaultValue="" aria-label="Reason or work order" placeholder="For example: sensor swap, work order WO-4471" className={`${field} w-full resize-y`} />
             </div>
-            <button aria-label="Close" className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-ink">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-            </button>
-          </div>
+          </Confirm>
+          <Foot>
+            <button className={btn.secondary}>Cancel</button>
+            <button className={btn.primary}>Take out of service</button>
+          </Foot>
+        </Panel>
+      </Scrim>
+    ),
+    code: `<label>
+  Reason or work order
+  <textarea rows={2} maxLength={500} required aria-invalid={tried && !reason} />
+</label>
+{tried && !reason && <p className="text-xs font-semibold text-critical-text">Required</p>}
 
-          <div className="overflow-y-auto p-[18px]">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.8px] text-slate-400">
-              Duration
-            </span>
+<button className="bg-ink text-white">Take out of service</button>   {/* primary, not danger */}`,
+  },
+  {
+    name: 'Confirm changes',
+    platform: 'Desktop',
+    description:
+      'Every setpoint, alarm limit and sensor setting goes through this dialog before it is written to the plant. It shows the old value, the new value and the allowed range.',
+    preview: (
+      <Scrim>
+        <Panel w={560}>
+          <Head icon={icons.shield} title="Confirm changes" tag="DO-0403" />
+          <div className="p-[18px]">
+            <p className="text-sm text-slate-600">Check each change before it is written to the plant.</p>
+            <table className="mt-3 w-full border-collapse text-sm">
+              <thead>
+                <tr>
+                  {['Setting', 'Change', 'Allowed'].map((h) => (
+                    <th key={h} className="border-b border-slate-200 py-2 pr-3 text-left text-xs font-semibold text-slate-500">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['Oxygen setpoint', '8.0', '8.5 mg/L', '7.0–12.0 mg/L'],
+                  ['Low alarm limit', 'Off', '7.0 mg/L', '5.0–9.0 mg/L'],
+                ].map(([l, a, b, r]) => (
+                  <tr key={l}>
+                    <td className="border-b border-slate-100 py-2.5 pr-3 text-ink">{l}</td>
+                    <td className="border-b border-slate-100 py-2.5 pr-3 font-mono text-[13px] whitespace-nowrap text-slate-500">
+                      <span className="inline-flex items-center gap-1.5">{a} <Svg d={icons.arrow} size={12} /> <b className="text-ink">{b}</b></span>
+                    </td>
+                    <td className="border-b border-slate-100 py-2.5 font-mono text-[13px] whitespace-nowrap text-slate-500">{r}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="mt-4">
+              <span className={fieldLabel}>Comment <span className="font-normal text-slate-500">(optional, saved in Maneuver history)</span></span>
+              <textarea rows={2} defaultValue="" aria-label="Comment" placeholder="Why the change, for the next shift" className={`${field} w-full resize-y`} />
+            </div>
+          </div>
+          <Foot>
+            <button className={btn.secondary}>Cancel</button>
+            <button className={btn.primary}>Apply 2 changes</button>
+          </Foot>
+        </Panel>
+      </Scrim>
+    ),
+    code: `<header>Confirm changes <span className="font-mono text-xs">DO-0403</span></header>
+<p>Check each change before it is written to the plant.</p>
+<table>
+  <thead><tr><th>Setting</th><th>Change</th><th>Allowed</th></tr></thead>
+  <tbody>
+    {/* an empty old or new value reads "Off"; no range reads "—" */}
+    <tr><td>Oxygen setpoint</td><td>8.0 → <b>8.5 mg/L</b></td><td>7.0–12.0 mg/L</td></tr>
+  </tbody>
+</table>
+<textarea maxLength={500} placeholder="Why the change, for the next shift" />
+<button>{n === 1 ? "Apply change" : \`Apply \${n} changes\`}</button>`,
+  },
+  {
+    name: 'Block alarm, with missing choices marked',
+    platform: 'Desktop',
+    description:
+      'Duration and reason have no default. This shows the dialog after a click on Block with only the reason missing.',
+    preview: (
+      <Scrim>
+        <Panel w={560}>
+          <Head icon={icons.ban} title="Block alarm" tag="PU-11A" />
+          <div className="p-[18px]">
+            <span className={fieldLabel}>Block for</span>
             <div className="flex flex-wrap gap-2">
-              {['1h', '4h', '8h', '24h'].map((d, i) => (
-                <button
-                  key={d}
-                  className={`rounded-md border px-[13px] py-[7px] text-[13px] font-semibold transition-all ${
-                    i === 1 ? 'border-ink bg-ink text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
+              {['1 h', '8 h', '24 h'].map((d, i) => (
+                <button key={d} className={`rounded-md border px-3 py-2 text-sm font-semibold ${i === 1 ? 'border-ink bg-ink text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>
                   {d}
                 </button>
               ))}
             </div>
-            <div className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-px shrink-0">
-                <circle cx="12" cy="12" r="9" /><path d="M12 16v-4M12 8h.01" />
-              </svg>
-              The alarm returns automatically when the shelve period expires.
+            <span className={`${fieldLabel} mt-4`}>Reason</span>
+            <div className="flex flex-col gap-1.5">
+              {blockReasons.map((r) => <Radio key={r} error>{r}</Radio>)}
             </div>
-          </div>
-
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-200 bg-slate-50 px-[18px] py-3.5">
-            <button className={btnSecondary}>Cancel</button>
-            <button className={btnPrimary}>Shelve for 4h</button>
-          </div>
-        </div>
-      </Scrim>
-    ),
-    code: `<div className="fixed inset-0 z-[2000] flex items-start justify-center bg-[rgba(15,24,43,0.46)]
-  p-8 pt-[max(40px,9vh)]">
-  <div className="flex max-h-[calc(100vh-72px)] flex-col overflow-hidden rounded-xl bg-white shadow-lg">
-    <header className="flex items-center justify-between gap-3 border-b border-slate-200 px-[18px] py-4">…</header>
-    <div className="overflow-y-auto p-[18px]">…</div>
-    <footer className="flex items-center justify-end gap-2.5 border-t border-slate-200
-      bg-slate-50 px-[18px] py-3.5">…</footer>
-  </div>
-</div>`,
-  },
-  {
-    name: 'Confirm dialog',
-    platform: 'Desktop',
-    description:
-      'Centred, iconic and short. A destructive confirm uses the critical-bg icon well and a danger commit; the detail line repeats exactly what will be affected, in mono.',
-    preview: (
-      <Scrim>
-        <div className="flex w-[380px] flex-col overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
-          <div className="flex flex-col items-center gap-2.5 px-6 pt-[26px] pb-5 text-center">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-critical-bg text-critical-text">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 9v4M12 17h.01" />
-                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-              </svg>
-            </span>
-            <p className="text-[17px] font-bold text-ink">Take out of service?</p>
-            <p className="m-0 max-w-[320px] text-sm leading-relaxed text-slate-600">
-              This suppresses the alarm indefinitely and requires a work order to restore.
+            <p className="mt-1.5 text-xs font-semibold text-critical-text">Pick a reason</p>
+            <p className="mt-4 text-xs leading-relaxed text-slate-500">
+              A blocked alarm leaves the active list and gives no alert. It comes back when the time is up, or when someone
+              reactivates it.
             </p>
-            <span className="rounded-sm bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-500">
-              DO-0403 · RAS 2 · TK-04
-            </span>
           </div>
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-200 bg-slate-50 px-[18px] py-3.5">
-            <button className={btnSecondary}>Cancel</button>
-            <button className={btnDanger}>Take out of service</button>
-          </div>
-        </div>
+          <Foot>
+            <button className={btn.secondary}>Cancel</button>
+            <button className={btn.primary}>Block</button>
+          </Foot>
+        </Panel>
       </Scrim>
     ),
-    code: `<div className="flex flex-col items-center gap-2.5 px-6 pt-[26px] pb-5 text-center">
-  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full
-    bg-critical-bg text-critical-text"><AlertIcon /></span>
-  <p className="text-[17px] font-bold text-ink">Take out of service?</p>
-  <p className="max-w-[320px] text-sm leading-relaxed text-slate-600">{message}</p>
-  <span className="rounded-sm bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-500">{detail}</span>
-</div>`,
+    code: `<div role="radiogroup" aria-label="Block for" aria-required="true">
+  <button role="radio" aria-checked="true"
+    className="border-ink bg-ink text-white">8 h</button>
+</div>
+
+<div role="radiogroup" aria-label="Reason" aria-required="true" aria-invalid="true"
+  aria-describedby="reason-error">…</div>
+<p id="reason-error" className="text-xs font-semibold text-critical-text">Pick a reason</p>
+
+<button onClick={check}>Block</button>   {/* never disabled; marks what is missing */}`,
   },
   {
-    name: 'Split footer',
+    name: 'Discard changes',
     platform: 'Desktop',
     description:
-      'When the dialog carries metadata (who last changed a value, when it was rationalized) the footer splits: context on the left, actions on the right.',
+      'Shown when someone presses Esc, clicks × or clicks outside after typing something. Cancel in the first dialog closes it without asking.',
     preview: (
       <Scrim>
-        <div className="w-[460px] overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
-          <div className="px-[18px] py-6 text-center text-[13px] text-slate-400">dialog body</div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-[18px] py-3.5">
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
-              </svg>
-              Last changed 04 Mar by K. Berg
-            </span>
-            <span className="flex items-center gap-2.5">
-              <button className={btnSecondary}>Cancel</button>
-              <button className={btnPrimary}>Save</button>
-            </span>
-          </div>
-        </div>
+        <Panel w={420}>
+          <Confirm icon={icons.alert} danger title="Discard changes?" text="What you entered in this window has not been saved." />
+          <Foot>
+            <button className={btn.secondary}>Cancel</button>
+            <button className={btn.danger}>Discard changes</button>
+          </Foot>
+        </Panel>
       </Scrim>
     ),
-    code: `<footer className="flex flex-wrap items-center justify-between gap-3 border-t
-  border-slate-200 bg-slate-50 px-[18px] py-3.5">
-  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-    <ClockIcon /> Last changed 04 Mar by K. Berg
-  </span>
-  <span className="flex items-center gap-2.5"><Cancel /><Save /></span>
-</footer>`,
+    code: `function requestClose() {          // Esc, × and a click outside
+  if (dirty) openConfirm("Discard changes?")
+  else close()
+}
+function cancel() { close() }      // the Cancel button never asks`,
+  },
+  {
+    name: 'Information',
+    platform: 'Desktop',
+    description: 'When there is nothing to decide, there is one button: OK.',
+    preview: (
+      <Scrim>
+        <Panel w={420}>
+          <Confirm icon={icons.info} title="Not permitted" text="To change alarm limits you need the Change alarm limits permission." detail="Ask a supervisor, or see Settings · Roles." />
+          <Foot><button className={btn.primary}>OK</button></Foot>
+        </Panel>
+      </Scrim>
+    ),
+    code: `<footer><button autoFocus>OK</button></footer>`,
   },
 ]
 
@@ -157,43 +257,54 @@ export default function DialogPage() {
   return (
     <ComponentDoc
       title="Dialog"
-      intro={
-        <>
-          A window that asks the operator to decide something. Anchored near the top of the scrim rather
-          than vertically centred, so a dialog whose content changes height (switching tabs inside
-          it) grows downward and its header never jumps.
-        </>
-      }
+      intro="A window that asks for a decision or a few values before the user goes on."
       variants={variants}
       ignition={ignitionSpecs.dialog}
       notes={{
         heading: 'Rules',
         items: [
           <>
-            <strong className="font-semibold text-ink">Acknowledge all asks first.</strong>{' '}
-            Put the number in the title and the button: &ldquo;Acknowledge all 4 alarms?&rdquo; and
-            &ldquo;Acknowledge 4&rdquo;. Use the primary button, not the red one: it is routine, but it
-            cannot be undone.
+            <strong className="font-semibold text-ink">Four widths.</strong> Small 420px for confirmations, medium
+            560px, large 720px and extra large 960px. Below 700px the dialog takes the full width.
           </>,
           <>
-            Anchor with <code className="font-mono text-[12px]">align-items: flex-start</code> and a{' '}
-            <code className="font-mono text-[12px]">padding-top</code> of roughly 9vh. Vertical
-            centring makes the panel jump every time its content resizes.
+            The title names the task and a chip beside it names the object: &ldquo;Confirm changes&rdquo; and
+            &ldquo;DO-0403&rdquo;.
           </>,
           <>
-            The body scrolls; the header and footer do not. Actions must stay reachable in a long
-            dialog without scrolling to the bottom.
+            <strong className="font-semibold text-ink">Acknowledge all asks first.</strong>{' '}Put the number in the title
+            and the button: &ldquo;Acknowledge all 4 alarms?&rdquo; and &ldquo;Acknowledge 4&rdquo;. Use the primary
+            button: it cannot be undone, but it is routine.
           </>,
           <>
-            Destructive confirms name the object in mono. &ldquo;Are you sure?&rdquo; without
-            stating{' '}<em>what</em> is not a confirmation.
+            Required fields are marked after the first click on the main button, and focus goes to the first one.
+            Write &ldquo;(optional)&rdquo; on the optional ones.
           </>,
           <>
-            Below 700px the dialog goes full-width and the footer buttons stretch to share the row.
-            Fixed-column grids inside it reflow with auto-fit.
+            A critical alarm cannot be blocked. Offer to take it out of service instead.
+          </>,
+          <>
+            Open the dialog near the top of the screen, so it grows downward and the title stays in place. The body
+            scrolls; the title and buttons do not.
+          </>,
+          <>
+            Opening a dialog closes menus and the search. It may cover the alarm banner; drawers may not.
           </>,
         ],
       }}
+      a11y={[
+        <>
+          Focus starts in the first field. In a confirmation it starts on Cancel.
+        </>,
+        <>
+          The Equipment, Sensor and Feeder dialogs start on the first tab, never in a setpoint, so a stray key cannot
+          change a value.
+        </>,
+        <>Tab stays inside the dialog. Esc closes it. Focus then goes back to the button that opened it.</>,
+        <>
+          The dialog has <code className="font-mono text-[12px]">aria-modal</code> and takes its name from the title.
+        </>,
+      ]}
     />
   )
 }

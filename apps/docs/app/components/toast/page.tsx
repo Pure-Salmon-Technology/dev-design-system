@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Svg, icons } from '../../../components/demo'
 import { ifMobile } from '../../../components/scope'
 
 const Check = () => (
@@ -13,37 +14,32 @@ const variants: Variant[] = [
     name: 'Toast',
     platform: 'Desktop',
     description:
-      'A dark ink pill confirming a completed action, with Undo when the action can be reversed. It states what happened and to what; never a bare “Saved”.',
+      'Bottom right of the screen. A short line that says what was done, a link if there is something to do next, and × to close it.',
     preview: (
       <div className="flex flex-col gap-3">
-        <div className="flex w-[420px] items-center gap-2.5 rounded-[13px] bg-ink px-4 py-3 text-[13px] font-semibold text-white shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
-          <span className="text-success">
-            <Check />
-          </span>
-          4 alarms shelved
-          <button className="ml-auto shrink-0 rounded-lg border border-white/28 bg-white/[0.14] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-white/[0.26]">
-            Undo
-          </button>
-        </div>
-        <div className="flex w-[420px] items-center gap-2.5 rounded-[13px] bg-ink px-4 py-3 text-[13px] font-semibold text-white shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
-          <span className="text-critical">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-              <circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" />
-            </svg>
-          </span>
-          Could not reach the controller
-          <button className="ml-auto shrink-0 rounded-lg border border-white/28 bg-white/[0.14] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-white/[0.26]">
-            Retry
-          </button>
-        </div>
+        {[
+          { dot: 'bg-success', t: '4 alarms blocked', a: 'Undo' },
+          { dot: 'bg-success', t: 'Saved · Tank 2', a: '' },
+          { dot: 'bg-critical', t: 'Could not reach the controller', a: 'Try again' },
+        ].map(({ dot, t, a }) => (
+          <div key={t} className="flex w-[340px] items-center gap-3 rounded-md bg-ink py-3 pr-3 pl-3.5 text-sm text-white shadow-[0_12px_32px_rgba(15,24,43,0.18)]">
+            <span className={`h-[9px] w-[9px] shrink-0 rounded-full ${dot}`} />
+            <span className="flex-1">{t}</span>
+            {a && <button className="font-bold text-on-ink-link underline underline-offset-2 hover:text-white">{a}</button>}
+            <button aria-label="Close" className="inline-flex rounded-sm p-1 text-white/72 hover:bg-white/12 hover:text-white"><Svg d={icons.x} size={14} /></button>
+          </div>
+        ))}
       </div>
     ),
-    code: `<div className="flex items-center gap-2.5 rounded-[13px] bg-ink px-4 py-3
-  text-[13px] font-semibold text-white shadow-lg">
-  <CheckIcon className="text-success" />
-  4 alarms shelved
-  <button className="ml-auto rounded-lg border border-white/28 bg-white/[0.14]
-    px-2.5 py-1.5 text-xs font-bold text-white hover:bg-white/[0.26]">Undo</button>
+    code: `<div aria-live="polite" className="fixed bottom-5 right-5 flex flex-col items-end gap-2.5">
+  {/* this wrapper exists from page load; toasts are added inside it */}
+  <div className="flex min-w-[248px] max-w-[360px] items-center gap-3 rounded-md bg-ink
+    py-3 pl-3.5 pr-3 text-sm text-white shadow-lg">
+    <span className="h-[9px] w-[9px] rounded-full bg-success" />
+    <span className="flex-1">4 alarms blocked</span>
+    <button className="font-bold text-on-ink-link underline">Undo</button>
+    <button aria-label="Close" className="p-1 text-white/72"><XIcon /></button>
+  </div>
 </div>`,
   },
   {
@@ -132,38 +128,40 @@ export default function ToastPage() {
   return (
     <ComponentDoc
       title="Toast"
-      intro={
-        <>
-          Transient confirmation that an action completed, on a dark ink surface.
-          For a question, use a dialog{ifMobile(' or a bottom sheet', '')}.
-        </>
-      }
+      intro={<>A short message that something was done. It goes away by itself. For a question, use a dialog{ifMobile(' or a bottom sheet', '')}.</>}
       variants={variants}
       ignition={ignitionSpecs.toast}
       notes={{
         heading: 'Rules',
         items: [
           <>
-            Name the object and the count. &ldquo;4 alarms shelved&rdquo; is useful;
-            &ldquo;Saved&rdquo; is not, especially after a bulk action.
+            It stays for 4.2 seconds, or 6 seconds when it has a link. While the mouse is over it, it stays.
           </>,
           <>
-            Offer <strong>Undo</strong> only when the action can be reversed: block, reactivate, take
-            out of service and return to service.
+            Say what was changed: &ldquo;4 alarms blocked&rdquo;, &ldquo;Saved · Tank 2&rdquo;. No full stop.
           </>,
           <>
-            Acknowledge has no Undo, because Ignition cannot undo it. The toast only confirms it, for
-            example &ldquo;1 alarm acknowledged&rdquo;.
+            Offer <strong>Undo</strong> only when the action can be reversed: block, reactivate, take out of service and
+            return to service.
           </>,
           <>
-            A toast is wrapped in a live region so a screen reader announces it.
+            Acknowledge has no Undo, because Ignition cannot undo it. The toast only confirms it: &ldquo;1 alarm
+            acknowledged&rdquo;.
           </>,
           <>
-            Connection loss is <em>not</em> a toast. It is a persistent banner with a queued-write
-            count, because it does not resolve on its own.
+            A change written to the plant links to Maneuver history.
+          </>,
+          <>
+            Do not use a toast for a lost connection. That needs a banner that stays until the connection is back.
           </>,
         ],
       }}
+      a11y={[
+        <>
+          The toast is read out without moving focus (<code className="font-mono text-[12px]">aria-live=&quot;polite&quot;</code>).
+        </>,
+        <>The link and × can be reached with Tab. Never put the only way to do something in a toast.</>,
+      ]}
     />
   )
 }

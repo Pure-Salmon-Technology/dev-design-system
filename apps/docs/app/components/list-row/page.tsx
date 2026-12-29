@@ -140,7 +140,7 @@ const variants: Variant[] = [
     name: 'Desktop · drill-in row',
     platform: 'Desktop',
     description:
-      'The desktop counterpart, used for notes and search results. A bordered card row whose border turns cyan on hover, with a two-line clamp on the body text.',
+      'For notes. The border gets darker under the mouse. The text is cut after two lines.',
     preview: (
       <div className="flex w-[520px] flex-col gap-2">
         {[
@@ -149,14 +149,14 @@ const variants: Variant[] = [
         ].map(({ h, t, tag, by, isNew }) => (
           <button
             key={h}
-            className="flex w-full items-center gap-3 rounded-md border border-slate-200 bg-white px-3.5 py-3 text-left transition-colors hover:border-primary hover:bg-slate-50"
+            className="flex w-full items-center gap-3 rounded-md border border-slate-200 bg-white px-3.5 py-3 text-left transition-colors hover:border-slate-300 hover:bg-slate-50"
           >
             <span className="flex min-w-0 flex-1 flex-col gap-[5px]">
               <span className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] font-bold text-ink">{h}</span>
                 {isNew && (
-                  <span className="rounded-sm bg-primary px-1.5 py-px text-[9px] font-bold tracking-[0.5px] text-white">
-                    NEW
+                  <span className="rounded-sm bg-slate-100 px-1.5 py-px text-[10px] font-bold text-slate-700">
+                    New
                   </span>
                 )}
               </span>
@@ -171,7 +171,7 @@ const variants: Variant[] = [
       </div>
     ),
     code: `<button className="flex w-full items-center gap-3 rounded-md border border-slate-200
-  bg-white px-3.5 py-3 text-left hover:border-primary hover:bg-slate-50">
+  bg-white px-3.5 py-3 text-left hover:border-slate-300 hover:bg-slate-50">
   <span className="flex min-w-0 flex-1 flex-col gap-[5px]">
     <span className="text-[13px] font-bold text-ink">{header}</span>
     <span className="line-clamp-2 text-[12px] leading-snug text-slate-600">{text}</span>
@@ -191,8 +191,7 @@ export default function ListRowPage() {
       intro={
         <>
           For lists where a click opens more detail.
-          <Mobile> On mobile it replaces the table row.</Mobile> A row is a single target with a clear leading identity, a truncating
-          subtitle, and a trailing region that never competes with the title.
+          <Mobile> On mobile it replaces the table row.</Mobile> The whole row can be clicked. The title is always shown in full.
         </>
       }
       variants={variants}
@@ -201,18 +200,16 @@ export default function ListRowPage() {
         heading: 'Rules',
         items: [
           <>
-            The subtitle truncates; the title does not.
+            If there is no room, cut the subtitle, not the title.
           </>,
           <>
-            The last row drops its divider.
+            The last row has no line under it.
           </>,
           <>
-            Rows are 48px minimum, and the tappable region is the whole row; never just the
-            chevron.
+            Rows are at least 48px high.
           </>,
           <>
-            Values in the trailing region are mono and tabular so a column of readings aligns down
-            the list.
+            Values on the right use the mono font, so the digits line up.
           </>,
         ],
       }}

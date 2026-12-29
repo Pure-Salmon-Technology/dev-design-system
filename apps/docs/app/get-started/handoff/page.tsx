@@ -183,8 +183,8 @@ export default function Handoff() {
               colour-blind operators, monochrome print and a sun-washed screen.
             </>,
             <>
-              <strong className="font-semibold text-ink">Alarms sort by priority, then age.</strong>{' '}
-              Never newest-first. A three-hour-old critical outranks a one-minute-old low.
+              <strong className="font-semibold text-ink">Alarm order: unacknowledged first, then priority, then newest first.</strong>{' '}
+              Every alarm list and the banner use this order.
             </>,
             <>
               <strong className="font-semibold text-ink">Every number is mono and tabular.</strong>{' '}

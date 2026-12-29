@@ -136,6 +136,8 @@ const dark: Skin = {
     'color-info-bg':      '#1C2B45',
     'color-info-text':    '#97A5BC',
     'color-focus-ring':   '#00AEEE',
+    'color-input-border': '#66758E',
+    'color-placeholder':  '#8B99B2',
 
     // Status text needs a lighter hex to clear AA on a dark ground.
     'color-critical-text': '#FF6F66',
@@ -261,6 +263,9 @@ const legacy: Skin = {
     'color-medium':   '#1E6E8C',
     'color-focus-ring':        '#1B3D66',
     'color-focus-ring-chrome': '#1B3D66',
+    'color-input-border':      '#858E99',
+    'color-placeholder':       '#4B535E',
+    'color-on-ink-link':       '#9DB8DB',
 
     'color-success-bg':     '#DDF0E1',
     'color-success-mid':    '#8FCF9F',

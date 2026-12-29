@@ -177,7 +177,7 @@ export default function MobileAppTemplatePage() {
                 <div className="flex flex-col overflow-hidden rounded-[14px] border border-slate-200">
                   {[
                     ['Acknowledge', 'check'],
-                    ['Shelve for 4 hours', 'history'],
+                    ['Block for 8 h', 'history'],
                     ['Add a note', 'notebook-pen'],
                     ['Open trend', 'line-chart'],
                   ].map(([l, ic], i, a) => (

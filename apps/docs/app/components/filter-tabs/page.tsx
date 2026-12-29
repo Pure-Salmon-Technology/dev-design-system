@@ -1,90 +1,89 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
-import { Mobile } from '../../../components/scope'
+import { Svg, Tabs, icons } from '../../../components/demo'
+import { mobileItems } from '../../../components/scope'
 
-const seg = 'rounded-md px-4 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors'
+const seg = 'rounded-md px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors'
 
 const variants: Variant[] = [
   {
-    name: 'Segmented tabs',
+    name: 'Tabs',
     platform: 'Desktop',
     description:
-      'A slate-100 track inside a slate-200 border, 3px padding. The active segment lifts to the surface colour with a small shadow; the rest are slate-600 and darken on hover.',
+      'A 3px cyan line under the selected tab, with its label bold in primary-text. The space for the bold label is always reserved, so the other tabs do not move.',
     preview: (
-      <div className="inline-flex flex-wrap gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-[3px]">
-        {['Active', 'Shelved', 'Out of service', 'History'].map((l, i) => (
-          <button key={l} className={`${seg} ${i === 0 ? 'bg-white text-ink shadow-sm' : 'text-slate-600 hover:text-ink'}`}>
-            {l}
-          </button>
-        ))}
+      <div className="w-[640px] rounded-lg border border-slate-200 bg-white px-5 pt-3 pb-8">
+        <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Deactivated', n: 3 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} />
       </div>
     ),
-    code: `<div className="inline-flex flex-wrap gap-0.5 rounded-md border border-slate-200
-  bg-slate-100 p-[3px]">
-  <button className={\`rounded-md px-4 py-1.5 text-[13px] font-semibold whitespace-nowrap
-    \${on ? "bg-white text-ink shadow-sm" : "text-slate-600 hover:text-ink"}\`}>
-    Active
+    code: `<div role="tablist" aria-label="Alarms" className="flex items-end gap-0.5 border-b border-slate-200">
+  <button role="tab" id="alarms-tab-0" aria-selected="true" aria-controls="alarms-panel"
+    className="-mb-px inline-flex items-center gap-2 border-b-[3px] border-primary px-3.5
+      pb-2 pt-[9px] text-sm font-bold text-primary-text">
+    Active <span className="min-w-[18px] rounded-full bg-slate-100 px-[5px] text-[11px]
+      font-bold text-slate-600">7</span>
   </button>
-</div>`,
+  <button role="tab" aria-selected="false" tabIndex={-1}
+    className="… border-transparent font-medium text-slate-600 hover:bg-slate-50">Deactivated</button>
+</div>
+<div role="tabpanel" id="alarms-panel" aria-labelledby="alarms-tab-0">…</div>`,
   },
   {
-    name: 'With icons and counts',
+    name: 'Tabs that do not fit',
     platform: 'Desktop',
     description:
-      'Tabs may carry a leading icon or a trailing count pill. The count sits on slate-200 and inverts to a 25% white wash when its tab is active.',
+      'Tabs that do not fit go into a menu that says how many there are. The selected tab always stays visible.',
     preview: (
-      <div className="inline-flex flex-wrap gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-[3px]">
-        {[
-          { l: 'Active', n: 7, on: true },
-          { l: 'Shelved', n: 2, on: false },
-          { l: 'History', n: 0, on: false },
-        ].map(({ l, n, on }) => (
-          <button
-            key={l}
-            className={`inline-flex items-center justify-center gap-1.5 ${seg} ${
-              on ? 'bg-ink text-white shadow-sm' : 'text-slate-600 hover:text-ink'
-            }`}
-          >
-            {l}
-            {n > 0 && (
-              <span
-                className={`rounded-full px-1.5 font-mono text-[10px] font-bold ${
-                  on ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-600'
-                }`}
-              >
-                {n}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
-    ),
-    code: `<button className={on ? "bg-ink text-white shadow-sm" : "text-slate-600 hover:text-ink"}>
-  Active
-  <span className={\`rounded-full px-1.5 font-mono text-[10px] font-bold
-    \${on ? "bg-white/25 text-white" : "bg-slate-200 text-slate-600"}\`}>7</span>
-</button>`,
-  },
-  {
-    name: 'Wrapping',
-    platform: 'Desktop',
-    description:
-      'A six-tab strip can be wider than a narrow content pane even on a wide monitor: an expanded sidebar on a tablet is enough. The strip wraps fluidly rather than at a breakpoint.',
-    preview: (
-      <div className="w-[380px]">
-        <div className="inline-flex max-w-full flex-wrap gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-[3px]">
-          {['Active', 'Shelved', 'Out of service', 'Suppressed', 'History', 'Statistics'].map((l, i) => (
-            <button key={l} className={`${seg} ${i === 0 ? 'bg-white text-ink shadow-sm' : 'text-slate-600'}`}>
-              {l}
-            </button>
+      <div className="w-[420px] rounded-lg border border-slate-200 bg-white px-5 pt-3 pb-5">
+        <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Deactivated', n: 3 }]} more="3 more" />
+        <div className="mt-1 ml-auto w-[210px] rounded-md border border-slate-200 bg-white p-1 shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
+          {['All alarms', 'Historical', 'Statistics'].map((l) => (
+            <button key={l} className="block w-full rounded-sm px-2.5 py-2 text-left text-sm text-ink hover:bg-slate-50">{l}</button>
           ))}
         </div>
       </div>
     ),
-    code: `/* the strip wraps; the pane it lives in caps its width */
-.segmented       { flex-wrap: wrap }
-.pagehead-right  { min-width: 0; max-width: 100% }
-.pagehead-right > .segmented { max-width: 100% }`,
+    code: `<button aria-haspopup="menu" aria-expanded="true">3 more <ChevronDownIcon /></button>
+<div role="menu">
+  <button role="menuitem">All alarms</button>
+</div>`,
+  },
+  {
+    name: 'Tabs in a dialog or drawer',
+    platform: 'Desktop',
+    description: 'The tabs share the full width. In a drawer the labels are 13px, so four fit in 412px.',
+    preview: (
+      <div className="w-[412px] rounded-lg border border-slate-200 bg-white pb-8">
+        <Tabs fill small items={[{ l: 'Overview' }, { l: 'Setpoints' }, { l: 'Alarms', n: 2 }, { l: 'History' }]} />
+      </div>
+    ),
+    code: `<div role="tablist" className="flex items-end border-b border-slate-200">
+  <button role="tab" className="flex-1 justify-center px-2 pb-2 pt-[9px] text-[13px]">Overview</button>
+</div>`,
+  },
+  {
+    name: 'Segmented control',
+    platform: 'Desktop',
+    description:
+      'For choosing one value, such as a time range. The content stays the same kind; only the value changes.',
+    preview: (
+      <div className="inline-flex gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-[3px]">
+        {['1 h', '6 h', '24 h', '7 d'].map((l, i) => (
+          <button key={l} className={`${seg} ${i === 2 ? 'bg-white text-ink shadow-sm' : 'text-slate-600 hover:text-ink'}`}>
+            {l}
+          </button>
+        ))}
+        <button className={`${seg} inline-flex items-center gap-1.5 text-slate-600 hover:text-ink`}>
+          Custom <Svg d={icons.down} size={14} />
+        </button>
+      </div>
+    ),
+    code: `<div role="group" aria-label="Time range" className="inline-flex gap-0.5 rounded-md border
+  border-slate-200 bg-slate-100 p-[3px]">
+  <button aria-pressed="true" className="rounded-md bg-white px-4 py-1.5 text-sm font-semibold
+    text-ink shadow-sm">24 h</button>
+  <button aria-pressed="false" className="px-4 py-1.5 text-sm font-semibold text-slate-600">7 d</button>
+</div>`,
   },
   {
     name: 'Mobile · segmented control',
@@ -96,7 +95,7 @@ const variants: Variant[] = [
         <div className="flex gap-0.5 rounded-xl bg-slate-100 p-[3px]">
           {[
             { l: 'Active', on: true },
-            { l: 'Shelved', on: false },
+            { l: 'Deactivated', on: false },
             { l: 'History', on: false },
           ].map(({ l, on }) => (
             <button
@@ -137,39 +136,41 @@ const variants: Variant[] = [
   },
 ]
 
-export default function FilterTabsPage() {
+export default function TabsPage() {
   return (
     <ComponentDoc
-      title="Filter tabs"
-      intro={
-        <>
-          Switches which slice of the same dataset is shown. A bordered segmented strip.{' '}
-          <Mobile>Mobile uses a borderless track with equal-width segments. </Mobile> Tabs filter: they never
-          navigate to a different screen.
-        </>
-      }
+      title="Tabs"
+      intro="Tabs switch between different content in the same place. A segmented control changes one value and keeps the content."
       variants={variants}
       ignition={ignitionSpecs['filter-tabs']}
       notes={{
         heading: 'Rules',
         items: [
           <>
-            Tabs change the <em>filter</em>, not the destination. If the back button should undo it,
-            it is navigation, not a tab.
+            <strong className="font-semibold text-ink">Tabs or segmented control?</strong> If the area below shows
+            something different, use tabs. If it shows the same thing for another value, such as 6 h instead of
+            24 h, use a segmented control.
+          </>,
+          <>Use this one kind of tabs everywhere: pages, dialogs, drawers and cards.</>,
+          <>
+            A count is optional. When tabs are inside the menu, the menu button shows the sum of their counts.
           </>,
           <>
-            The strip wraps fluidly rather than at a breakpoint, because a pane can be narrow on a wide screen.
+            If a tab has unsaved changes, ask &ldquo;Discard changes?&rdquo; before switching.
           </>,
-          <>
-            An unavailable tab is disabled at 42% opacity, not removed. A disappearing tab makes
-            the strip jump and hides that the slice exists.
-          </>,
-          <>
-            In the legacy skin the track dissolves and each tab becomes a separate bordered button
-            with an inset cyan ring when active.
-          </>,
+          <>Do not make tab labels wrap to a second line.</>,
+          ...mobileItems(<>Mobile uses a track with equal-width segments.</>),
         ],
       }}
+      a11y={[
+        <>Tab goes to the selected tab, and the next Tab goes into the content.</>,
+        <>← and → move between tabs and open them. Home and End go to the first and last. Disabled tabs are skipped.</>,
+        <>In the &ldquo;more&rdquo; menu, Esc closes it and focus goes back to the button.</>,
+        <>
+          The strip is a <code className="font-mono text-[12px]">tablist</code>, and the content is a{' '}
+          <code className="font-mono text-[12px]">tabpanel</code> named after the selected tab.
+        </>,
+      ]}
     />
   )
 }

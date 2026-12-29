@@ -1,4 +1,5 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
+import { btn } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
 const variants: Variant[] = [
@@ -68,7 +69,7 @@ const variants: Variant[] = [
           <p className="max-w-[320px] text-[13px] leading-relaxed text-slate-500">
             Two filters are narrowing this list. There are 21 alarms in RAS 2 in total.
           </p>
-          <button className="mt-1 inline-flex items-center gap-[7px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm hover:bg-slate-50">
+          <button className={`mt-1 ${btn.secondary}`}>
             Clear all filters
           </button>
         </div>

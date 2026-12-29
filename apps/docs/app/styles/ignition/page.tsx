@@ -1,3 +1,4 @@
+import { pageName } from '../../../components/TemplateSpec'
 import { njordThemeCss } from '@njord/tokens/njord-theme'
 
 import Link from 'next/link'
@@ -114,9 +115,11 @@ for a in results:
         "value":    a.getActiveData().get("eventValue"),
     })
 
-# sort priority first, then age — never newest-first
+# unacknowledged first, then priority, then newest first
+groups = {"unack": 0, "ack": 1, "rtn": 2}
 order = {"critical": 0, "high": 1, "medium": 2, "low": 3, "diagnostic": 4}
-rows.sort(key=lambda r: (order.get(r["level"], 9), r["since"]))
+rows.sort(key=lambda r: r["since"], reverse=True)
+rows.sort(key=lambda r: (groups.get(r["state"], 9), order.get(r["level"], 9)))
 return rows`
 
 export default function IgnitionPage() {
@@ -303,9 +306,8 @@ export default function IgnitionPage() {
       {/* ── 6. Alarm data ── */}
       <h2 className="mt-10 text-base font-bold text-ink">6 · The alarm feed</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Alarm row, alarm ribbon and the alarm table all read this shape. Note the sort: priority
-        first, then age. Newest-first is wrong: a three-hour-old critical outranks a one-minute-old
-        low.
+        Alarm row, alarm ribbon and the alarm table all read this shape. The order is
+        unacknowledged first, then priority, then newest first.
       </p>
       <CodeBlock label="Expression binding now(5000) → script transform" code={alarmQuery} />
 
@@ -327,7 +329,7 @@ export default function IgnitionPage() {
           >
             <span className="w-6 shrink-0 font-mono text-[10px] text-slate-400">{i + 1}</span>
             <span className="w-40 shrink-0 text-[13px] font-semibold text-ink">
-              {slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}
+              {pageName(slug)}
             </span>
             <span className="font-mono text-[11px] text-primary-text">
               {spec.styles?.path ?? 'No style class: set in the component’s own props'}

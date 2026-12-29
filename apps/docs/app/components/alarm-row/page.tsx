@@ -1,5 +1,6 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { Svg, icons } from '../../../components/demo'
 import { alarmRowInk } from '@njord/tokens'
 import { Mobile } from '../../../components/scope'
 
@@ -8,7 +9,7 @@ const st =
 const glyph =
   'inline-flex h-[13px] w-[13px] items-center justify-center rounded-[3px] text-[9px] font-extrabold shadow-[inset_0_0_0_1px_currentColor]'
 const act =
-  'inline-flex items-center gap-[5px] rounded-sm border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold uppercase tracking-[0.3px] text-slate-500 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-ink'
+  'inline-flex min-h-6 items-center rounded-sm border border-slate-200 bg-white px-2 py-1 text-xs font-semibold whitespace-nowrap text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-ink'
 
 const rows = [
   {
@@ -21,7 +22,7 @@ const rows = [
     tag: 'DO-0403',
     alarm: 'Dissolved oxygen low-low',
     value: '6.2 mg/L',
-    age: '04:12:38',
+    age: '4 h 12 min',
     stale: false,
   },
   {
@@ -34,7 +35,7 @@ const rows = [
     tag: 'PU-11A',
     alarm: 'Pump vibration high',
     value: '7.8 mm/s',
-    age: '38:04:11',
+    age: '38 h 04 min',
     stale: true,
   },
   {
@@ -42,12 +43,12 @@ const rows = [
     rail: 'shadow-[inset_3px_0_0_var(--color-medium)]',
     tint: '',
     badge: 'bg-medium-bg text-medium-text',
-    state: { g: 'R', l: 'RTN', cls: 'bg-warning-bg text-warning-text border-[color-mix(in_srgb,var(--color-warning)_22%,transparent)]' },
+    state: { g: 'R', l: 'RTN', cls: 'bg-slate-100 text-slate-600 border-slate-300' },
     area: 'Water treatment',
-    tag: 'FT-220',
+    tag: 'FT-0220',
     alarm: 'Flow deviation from setpoint',
     value: '284 m³/h',
-    age: '00:21:04',
+    age: '21 min',
     stale: false,
   },
 ]
@@ -57,16 +58,16 @@ const variants: Variant[] = [
     name: 'Alarm table row',
     platform: 'Desktop',
     description:
-      'Severity is a 3px inset rail plus a faint priority tint: critical at 7%, high at 6%. The tint makes the most important rows easy to find in a long list.',
+      'Severity is a 3px inset rail plus a faint priority tint: critical at 7%, high at 6%. The buttons are Trend, Ack, Block and OOS. Below 1500px they are icons, as here.',
     preview: (
-      <div className="w-[820px] overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <div className="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full border-collapse">
           <thead>
             <tr>
               {['', 'Priority', 'State', 'Area / tag', 'Alarm', 'Value', 'Active for', ''].map((h, i) => (
                 <th
                   key={i}
-                  className="whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3.5 py-[11px] text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500"
+                  className="whitespace-nowrap border-b border-slate-200 bg-slate-50 px-2 py-[11px] text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500"
                 >
                   {h}
                 </th>
@@ -77,25 +78,25 @@ const variants: Variant[] = [
             {rows.map((r) => (
               <tr key={r.tag} className={r.tint}>
                 <td className={`border-b border-slate-100 py-3 pl-3.5 pr-0 ${r.rail}`}>
-                  <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-slate-300 bg-white" />
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-input-border bg-white" />
                 </td>
-                <td className="border-b border-slate-100 px-3.5 py-3">
+                <td className="border-b border-slate-100 px-2 py-3">
                   <span className={`inline-flex items-center rounded-sm px-2 py-[3px] text-[10px] font-bold uppercase tracking-[0.5px] ${r.badge}`}>
                     {r.sev}
                   </span>
                 </td>
-                <td className="border-b border-slate-100 px-3.5 py-3">
+                <td className="border-b border-slate-100 px-2 py-3">
                   <span className={`${st} ${r.state.cls}`}>
                     <span className={glyph}>{r.state.g}</span>
                     {r.state.l}
                   </span>
                 </td>
-                <td className="border-b border-slate-100 px-3.5 py-3">
+                <td className="border-b border-slate-100 px-2 py-3">
                   <span className="block whitespace-nowrap text-[13px] text-slate-600">{r.area}</span>
                   <span className="block font-mono text-[11px] tracking-[0.3px] text-slate-400">{r.tag}</span>
                 </td>
-                <td className="border-b border-slate-100 px-3.5 py-3">
-                  <button className="text-left text-[13px] font-medium text-ink hover:text-primary-text hover:underline hover:underline-offset-2">
+                <td className="border-b border-slate-100 px-2 py-3">
+                  <button className="whitespace-nowrap text-left text-[13px] font-medium text-ink hover:text-primary-text hover:underline hover:underline-offset-2">
                     {r.alarm}
                   </button>
                   {r.stale && (
@@ -104,16 +105,18 @@ const variants: Variant[] = [
                     </span>
                   )}
                 </td>
-                <td className="border-b border-slate-100 px-3.5 py-3 text-right font-mono text-xs text-ink tabular-nums">
+                <td className="border-b border-slate-100 px-2 py-3 whitespace-nowrap text-right font-mono text-xs text-ink tabular-nums">
                   {r.value}
                 </td>
-                <td className="border-b border-slate-100 px-3.5 py-3 font-mono text-xs text-slate-500 tabular-nums">
+                <td className="border-b border-slate-100 px-2 py-3 whitespace-nowrap font-mono text-xs text-slate-500 tabular-nums">
                   {r.age}
                 </td>
-                <td className="border-b border-slate-100 px-3.5 py-3">
-                  <div className="flex justify-end gap-1.5">
-                    <button className={act}>Ack</button>
-                    <button className={act}>Shelve</button>
+                <td className="border-b border-slate-100 px-2 py-3">
+                  <div className="flex justify-end gap-1">
+                    <button aria-label={`Trend ${r.alarm}`} className={`${act} px-[7px]`}><Svg d={icons.trend} size={14} /></button>
+                    {r.state.l === 'ACK' ? <button aria-disabled="true" aria-label="Acknowledge" className={`${act} px-[7px] cursor-not-allowed opacity-40`}><Svg d={icons.check} size={14} /></button> : <button aria-label="Acknowledge" className={`${act} px-[7px]`}><Svg d={icons.check} size={14} /></button>}
+                    <button aria-label="Block" aria-disabled={r.sev === 'Critical'} className={`${act} px-[7px] ${r.sev === 'Critical' ? 'cursor-not-allowed opacity-40' : ''}`}><Svg d={icons.ban} size={14} /></button>
+                    <button aria-label="Take out of service" className={`${act} px-[7px]`}><Svg d={icons.wrench} size={14} /></button>
                   </div>
                 </td>
               </tr>
@@ -137,11 +140,11 @@ const variants: Variant[] = [
     name: 'Selected and just-arrived',
     platform: 'Desktop',
     description:
-      'Selection paints primary-bg and out-specifies the priority tint. A row arrived at from a trend marker adds a cyan rail and a one-second highlight fade, so the operator can see which row was opened.',
+      'A selected row is light blue instead of its priority colour. A row opened from a trend also gets a cyan line on the left and a highlight that fades in one second.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-lg border border-slate-200 bg-white">
         <div className="flex items-center gap-3 border-b border-slate-100 bg-primary-bg px-3.5 py-3">
-          <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-primary bg-primary text-white">
+          <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-primary-text bg-primary-text text-white">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12" />
             </svg>
@@ -150,7 +153,7 @@ const variants: Variant[] = [
           <span className="ml-auto font-mono text-xs text-slate-500">selected</span>
         </div>
         <div className="flex items-center gap-3 bg-primary-bg px-3.5 py-3 shadow-[inset_3px_0_0_var(--color-primary)]">
-          <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-slate-300 bg-white" />
+          <span className="inline-flex h-4 w-4 items-center justify-center rounded border-[1.5px] border-input-border bg-white" />
           <span className="text-[13px] font-medium text-ink">Pump vibration high</span>
           <span className="ml-auto font-mono text-xs text-slate-500">arrived from trend</span>
         </div>
@@ -161,6 +164,27 @@ const variants: Variant[] = [
 
 {/* arrived from a trend marker */}
 <tr className="bg-primary-bg shadow-[inset_3px_0_0_var(--color-primary)] animate-[njRowHl_1s_ease]">`,
+  },
+  {
+    name: 'Row buttons',
+    platform: 'Desktop',
+    description:
+      'With text from 1500px, icons below. The alarm name keeps at least 250px. Below 1440px with the sidebar open, the tag moves under the area.',
+    preview: (
+      <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+        <span className="flex gap-1.5">
+          <button aria-label="Trend" className={act}><Svg d={icons.trend} size={14} /></button>
+          {['Ack', 'Block', 'OOS'].map((l) => <button key={l} className={act}>{l}</button>)}
+        </span>
+        <span className="flex gap-1.5">
+          {([['Trend', icons.trend], ['Acknowledge', icons.check], ['Block', icons.ban], ['Take out of service', icons.wrench]] as const).map(([l, d]) => (
+            <button key={l} aria-label={l} className={`${act} px-[7px]`}><Svg d={d} size={14} /></button>
+          ))}
+        </span>
+      </div>
+    ),
+    code: `@media (max-width: 1500px) { .row-actions .label { display: none } }   /* icons keep their names */
+@media (max-width: 1440px) { .col-tag { display: none } .area .tag { display: block } }`,
   },
   {
     name: 'Mobile · alarm row',
@@ -239,46 +263,40 @@ export default function AlarmRowPage() {
         heading: 'Rules',
         items: [
           <>
-            The priority tint is 6–7%, not a fill. Full saturated rows are the legacy skin, where
-            hue codes state and lightness codes priority across a twelve-cell matrix.
+            The priority colour is faint, 6–7%. Only the legacy skin fills the whole row.
           </>,
           <>
-            Selection and trend-arrival highlight both out-specify the priority tint, so a selected
-            critical row still reads as selected. In the legacy skin they switch to a left rail
-            instead, because repainting a coded row would destroy its meaning.
+            A selected critical row still looks selected. In the legacy skin, selection is a line on the left, because the row colour already has a meaning.
           </>,
           <>
-            Row actions are uppercase 11px outline buttons that tint on hover: ack goes green,
-            disable goes red, investigate goes cyan. Disabled actions stay visible at 40% rather
-            than disappearing.
+            Row buttons are Trend, Ack, Block and OOS. A button that cannot be used stays visible at 40%, and a tooltip
+            says why.
           </>,
           <>
-            Every row carries the severity three ways: badge, rail and tint. Colour is never the
-            only channel.
+            Critical alarms cannot be blocked. Take them out of service instead.
+          </>,
+          <>
+            A note is cut to one line in the list. The drawer shows all of it.
+          </>,
+          <>
+            The priority is shown by a badge with text, a line on the left and a faint colour. Never by colour alone.
           </>,
           <>
             <strong className="font-semibold text-ink">
-              A saturated legacy row re-points its own ink.
+              Filled legacy rows need their own text colour.
             </strong>{' '}
-            Nothing inside a filled row may use the ordinary text tokens:{' '}
-            <code className="font-mono text-[11px]">--fg</code>{' '}is dark ink and would vanish on a
-            red fill. Declare three custom properties on the row&rsquo;s cells and let every child
-            inherit them:{' '}
+            The normal dark text cannot be read on a red row. Set three properties on the cells of that row:{' '}
             <code className="font-mono text-[11px]">--alm-ink</code> for text and glyphs,{' '}
             <code className="font-mono text-[11px]">--alm-ink-line</code> (
-            {alarmRowInk.onSaturated.line}) for hairline borders and glyph rings, and{' '}
+            {alarmRowInk.onSaturated.line}) for borders, and{' '}
             <code className="font-mono text-[11px]">--alm-ink-wash</code> (
-            {alarmRowInk.onSaturated.wash}) for a chip fill sitting on the row. Set them on the
-            cells, never on <code className="font-mono text-[11px]">:root</code>: a global default
-            leaks the override onto every unfilled row.
+            {alarmRowInk.onSaturated.wash}) for chip backgrounds. Do not set them on <code className="font-mono text-[11px]">:root</code>, or every row changes.
           </>,
           <>
-            <strong className="font-semibold text-ink">Low severity inverts.</strong> Critical,
-            high and medium fills are dark enough to carry white (
-            <code className="font-mono text-[11px]">{alarmRowInk.onSaturated.ink}</code>). The low
-            fill is pale, so its row flips to slate ink (
-            <code className="font-mono text-[11px]">{alarmRowInk.onLow.ink}</code>) with matching
-            line and wash, or the row becomes unreadable. It is the only severity that does this.
+            <strong className="font-semibold text-ink">Low priority uses dark text.</strong> Critical,
+            high and medium rows have white text (
+            <code className="font-mono text-[11px]">{alarmRowInk.onSaturated.ink}</code>). The low row is pale, so its text is dark (
+            <code className="font-mono text-[11px]">{alarmRowInk.onLow.ink}</code>).
           </>,
         ],
       }}

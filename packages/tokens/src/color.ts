@@ -37,6 +37,10 @@ export const palette = {
   // Keyboard focus. Brand cyan is only 2.4:1 on white; this is 5.5:1.
   focusRing:       '#00719B',
   focusRingChrome: '#00AEEE', // focus inside the dark sidebar
+  // Edge of a field or checkbox. slate-300 is only 1.5:1 on white; this is 3.5:1.
+  inputBorder:     '#7D8A9B',
+  placeholder:     '#666F7D', // placeholder text, same as slate-400
+  onInkLink:       '#00AEEE', // a link on the dark toast
   success:  '#00C483', // indicator green: bright, never carries text
   warning:  '#FBA100',
   critical: '#F53E39',

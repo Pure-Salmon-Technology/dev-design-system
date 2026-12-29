@@ -72,14 +72,16 @@ export const ignitionSpecs: Record<string, Ignition> = {
     },
     notes: [
       <>
-        Desktop primary is <C>--njord-ink</C>, not brand cyan. Do not swap in{' '}
-        <C>--njord-primary</C> because it looks more like a button: cyan is
-        reserved for links, focus and selection.
+        The main button is <C>--njord-ink</C>, not cyan. A danger button is{' '}
+        <C>--njord-critical-solid</C>, because white text is hard to read on <C>--njord-critical</C>.
       </>,
       <>
-        A green action surface must use <C>--njord-success-solid</C>. The bare{' '}
-        <C>--njord-success</C> is a 2.3:1 indicator green and cannot carry a
-        white label.
+        A component with <C>enabled</C> set to false may leave the Tab order and hide its tooltip. When a user lacks a
+        permission, keep the button enabled, give it a faded style class and a tooltip with the reason, and let the
+        script stop the action. Test this in your version.
+      </>,
+      <>
+        Check the permission in the script too. A faded button is not protection.
       </>,
     ],
   },
@@ -101,7 +103,7 @@ export const ignitionSpecs: Record<string, Ignition> = {
       "color": "var(--njord-fg)",
       "backgroundColor": "var(--njord-surface)",
       "borderStyle": "solid", "borderWidth": "1px",
-      "borderColor": "var(--njord-slate-300)",
+      "borderColor": "var(--njord-input-border)",
       "borderRadius": "var(--njord-r-md)",
       "padding": "var(--njord-sp-8) var(--njord-sp-12)"
     }
@@ -109,8 +111,8 @@ export const ignitionSpecs: Record<string, Ignition> = {
   "variants": [
     { "pseudo": "focus",
       "style": {
-        "borderColor": "var(--njord-primary)",
-        "boxShadow": "0 0 0 3px var(--njord-primary-bg)",
+        "borderColor": "var(--njord-focus-ring)",
+        "boxShadow": "0 0 0 1px var(--njord-focus-ring)",
         "outline": "none"
       } }
   ]
@@ -141,7 +143,12 @@ export const ignitionSpecs: Record<string, Ignition> = {
       </>,
       <>
         A style class cannot style the placeholder. Set its colour in the project
-        stylesheet: <C>--njord-slate-400</C>, <C>opacity: 1</C>.
+        stylesheet: <C>--njord-placeholder</C>, <C>opacity: 1</C>.
+      </>,
+      <>
+        For a missing value, add a style class with a <C>--njord-critical</C>{' '}border and show a label
+        &ldquo;Required&rdquo; under the field. Bind both to &ldquo;the main button was clicked and the field is
+        empty&rdquo;.
       </>,
     ],
   },
@@ -163,7 +170,7 @@ export const ignitionSpecs: Record<string, Ignition> = {
       "color": "var(--njord-fg)",
       "backgroundColor": "var(--njord-surface)",
       "borderStyle": "solid", "borderWidth": "1px",
-      "borderColor": "var(--njord-slate-300)",
+      "borderColor": "var(--njord-input-border)",
       "borderRadius": "var(--njord-r-md)",
       "padding": "var(--njord-sp-6) var(--njord-sp-8) var(--njord-sp-6) var(--njord-sp-12)"
     }
@@ -179,8 +186,8 @@ export const ignitionSpecs: Record<string, Ignition> = {
   "base": {
     "style": {
       "backgroundColor": "var(--njord-primary-bg)",
-      "borderColor": "var(--njord-primary)",
-      "borderStyle": "solid", "borderWidth": "1px",
+      "borderColor": "var(--njord-primary-text)",
+      "borderStyle": "solid", "borderWidth": "2px",
       "borderRadius": "var(--njord-r-md)",
       "fontWeight": 600,
       "minHeight": "48px",
@@ -191,14 +198,12 @@ export const ignitionSpecs: Record<string, Ignition> = {
     },
     notes: [
       <>
-        Past roughly five options, or any option longer than a few words, build
-        the stacked list with a flex-repeater. A dropdown hides its options until
-        it is opened.
+        When options are longer than a few words, build the option list with a flex-repeater, so everything
+        can be read at once.
       </>,
       <>
         The dropdown popup is rendered by the browser, so the theme must set{' '}
-        <C>color-scheme</C> or the OS paints a light list under light text in the
-        dark skin.
+        <C>color-scheme</C> or the list has light text on white in the dark theme.
       </>,
     ],
   },
@@ -218,14 +223,14 @@ export const ignitionSpecs: Record<string, Ignition> = {
     "style": {
       "width": "16px", "height": "16px",
       "borderStyle": "solid", "borderWidth": "1.5px",
-      "borderColor": "var(--njord-slate-300)",
+      "borderColor": "var(--njord-input-border)",
       "borderRadius": "4px",
       "backgroundColor": "var(--njord-surface)",
       "cursor": "pointer"
     }
   },
   "variants": [
-    { "pseudo": "hover", "style": { "borderColor": "var(--njord-primary)" } }
+    { "pseudo": "hover", "style": { "borderColor": "var(--njord-primary-text)" } }
   ]
 }`,
     },
@@ -237,9 +242,9 @@ export const ignitionSpecs: Record<string, Ignition> = {
     "text": "",
     "triState": true,
     "selected": null,
-    "checkedIcon":       { "path": "material/check_box", "color": { "enabled": "var(--njord-primary)" } },
-    "indeterminateIcon": { "path": "material/indeterminate_check_box", "color": { "enabled": "var(--njord-primary)" } },
-    "uncheckedIcon":     { "path": "material/check_box_outline_blank", "color": { "enabled": "var(--njord-slate-300)" } }
+    "checkedIcon":       { "path": "material/check_box", "color": { "enabled": "var(--njord-primary-text)" } },
+    "indeterminateIcon": { "path": "material/indeterminate_check_box", "color": { "enabled": "var(--njord-primary-text)" } },
+    "uncheckedIcon":     { "path": "material/check_box_outline_blank", "color": { "enabled": "var(--njord-input-border)" } }
   }
 }`,
     },
@@ -258,8 +263,8 @@ export const ignitionSpecs: Record<string, Ignition> = {
   'toggle-switch': {
     maps: (
       <>
-        <C>ia.input.toggle-switch</C>. In the account menu, a styled{' '}
-        <C>ia.display.label</C> pill.
+        <C>ia.input.toggle-switch</C>, with its own <C>label</C>. The info tip is an{' '}
+        <C>ia.input.button</C> with an icon and a tooltip.
       </>
     ),
     view: {
@@ -268,6 +273,7 @@ export const ignitionSpecs: Record<string, Ignition> = {
   "type": "ia.input.toggle-switch",
   "props": {
     "selected": false,
+    "label": { "text": "Compare with previous", "position": "right" },
     "color": {
       "selected":   "var(--njord-primary-text)",
       "unselected": "var(--njord-slate-500)"
@@ -277,12 +283,16 @@ export const ignitionSpecs: Record<string, Ignition> = {
     },
     notes: [
       <>
-        A switch takes effect at once, so bind <C>props.selected</C> to the setting
-        itself. If the change needs a Save step, use a checkbox in a form.
+        Bind <C>props.selected</C> to the setting itself, because the switch works at once. If there is a Save button, use
+        a checkbox.
       </>,
       <>
-        On is <C>--njord-primary-text</C>. Green would read as a running or healthy
-        state, and brand cyan is too light on white.
+        The built-in switch has colour settings but no outline for the off state. Grey <C>--njord-slate-500</C> is close
+        enough. If you want the exact look, change it in the project stylesheet.
+      </>,
+      <>
+        A plain icon cannot be reached with Tab, so its tooltip is only for mouse users. That is why the info tip is a
+        button.
       </>,
     ],
   },
@@ -624,7 +634,7 @@ if({../rowCount} > 0, "",
 }`,
     },
     script: {
-      label: 'Expression: process state crossed with acknowledgement',
+      label: 'Expression: alarm state',
       code: `// Alarm events have isAcked() and isCleared(); active is "not cleared".
 // The four lifecycle states come from the two together.
 if({../alarm.active} && !{../alarm.acked}, "unack",
@@ -633,12 +643,11 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
     },
     notes: [
       <>
-        Suppression is a second, independent axis. A shelved alarm that is still
-        active is both; render the state tag and the suppression tag side by
-        side, never collapsed into one.
+        Blocked and out of service are separate from this state. Show their tag beside it. In Ignition, a blocked alarm
+        is a shelved or disabled alarm.
       </>,
       <>
-        Keep the letter glyph. About one in twelve men are colour-blind.
+        Always keep the letter, for people who cannot tell the colours apart.
       </>,
     ],
   },
@@ -668,14 +677,14 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
       json: `{
   "type": "ia.display.alarmstatustable",
   "props": {
-    "activeSortOrder": ["priority", "activeTime"],
+    "activeSortOrder": ["state", "priority", "activeTime"],
     "columns": {
       "active": {
         "priority":    { "enabled": true, "sort": "descending", "order": 0 },
-        "state":       { "enabled": true, "sort": "none",       "order": 1 },
+        "state":       { "enabled": true, "sort": "descending", "order": 1 },
         "label":       { "enabled": true, "sort": "none",       "order": 2 },
         "displayPath": { "enabled": true, "sort": "none",       "order": 3 },
-        "activeTime":  { "enabled": true, "sort": "ascending",  "order": 4 }
+        "activeTime":  { "enabled": true, "sort": "descending", "order": 4 }
       }
     },
     "rowStyles": {
@@ -693,8 +702,9 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
     },
     notes: [
       <>
-        Set the sort yourself: priority first, then oldest first. A three-hour-old
-        critical outranks a one-minute-old low.
+        Set the sort yourself: unacknowledged first, then priority, then newest first. Check the order of
+        the states in the Designer, because this has not been tested. If the table cannot put unacknowledged first, sort
+        the rows in a script and use the flex-repeater version.
       </>,
       <>
         Set <C>rowStyles</C> for the other states too (<C>activeAcked</C>,{' '}
@@ -741,13 +751,13 @@ if(!{../alarm.active} && !{../alarm.acked}, "rtn", "normal")))`,
     },
     script: {
       label: 'Property binding → the one alarm to annunciate',
-      code: `# The ribbon shows ONE alarm plus a count. Same sort as the table.
+      code: `# The ribbon shows ONE alarm plus a count: priority first, then newest.
 order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Diagnostic": 4}
 
 # queryStatus leaves out shelved alarms unless you ask for them.
-unacked = list(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))
-unacked.sort(key=lambda a: (order.get(str(a.getPriority()), 9),
-                            a.getActiveData().getTimestamp()))
+unacked = list(system.alarm.queryStatus(state=["ActiveUnacked"]))
+unacked.sort(key=lambda a: a.getActiveData().getTimestamp(), reverse=True)
+unacked.sort(key=lambda a: order.get(str(a.getPriority()), 9))
 
 if not unacked:
     return {"clear": True, "count": 0}
@@ -769,7 +779,7 @@ return {
         &ldquo;no alarms&rdquo; look identical to a broken binding.
       </>,
       <>
-        Shelved alarms stay out of the ribbon but still show in the register. An alarm
+        Blocked (shelved) alarms stay out of the ribbon but still show under Deactivated. An alarm
         that is disabled for service never becomes active, so it is not in the query
         either.
       </>,
@@ -866,9 +876,8 @@ system.perspective.sendMessage("njord.toast",
   'top-bar': {
     maps: (
       <>
-        <C>ia.container.flex</C> (row) holding the scope{' '}
-        <C>ia.input.dropdown</C> components, the page title, and the action
-        cluster.
+        <C>ia.container.flex</C> (row) with an{' '}
+        <C>ia.input.dropdown</C> for the area, the page title and the buttons.
       </>
     ),
     styles: {
@@ -888,7 +897,7 @@ system.perspective.sendMessage("njord.toast",
 }`,
     },
     view: {
-      path: 'Shrink weights · the actions never shrink',
+      path: 'Position · the buttons on the right never shrink',
       json: `{
   "children": [
     { "meta": { "name": "Scope" },   "position": { "grow": 0, "shrink": 2, "basis": "auto" } },
@@ -900,19 +909,17 @@ system.perspective.sendMessage("njord.toast",
   ]
 }`,
     },
+    script: {
+      label: 'Expression → text of the clock',
+      code: `dateFormat(now(10000), "dd MMM yyyy · HH:mm")`,
+    },
     notes: [
       <>
-        Do not set <C>overflow: hidden</C> on the bar. The scope dropdowns are
-        absolutely positioned inside it and clipping renders them invisible;
-        control the squeeze with shrink weights instead.
+        For the two counts, use <C>system.alarm.queryStatus</C> with the states <C>ActiveUnacked</C> and{' '}
+        <C>ActiveAcked</C>, and count critical and high separately.
       </>,
       <>
-        Right-side order is fixed: clock, search, critical pill, high pill, bell,
-        notes, maneuver history, help.
-      </>,
-      <>
-        Every icon button is drawn at 19px but occupies 40×40, well over the 24px
-        that WCAG 2.2 AA asks for (2.5.8).
+        From left to right: clock, search, critical count, high count, bell, notes.
       </>,
     ],
   },
@@ -1024,7 +1031,7 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
     maps: (
       <>
         <C>ia.container.flex</C> (column): a summary row above an{' '}
-        <C>ia.input.multi-state-button</C> tab strip.
+        <C>ia.container.tab</C>.
       </>
     ),
     styles: {
@@ -1043,7 +1050,7 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
 }`,
     },
     view: {
-      path: 'Position · the row breaks, never the sentence',
+      path: 'Position · the buttons move down when there is no room',
       json: `{
   "props": { "direction": "row", "wrap": "wrap", "justify": "space-between" },
   "children": [
@@ -1057,12 +1064,10 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
     },
     notes: [
       <>
-        Give the summary a real basis and minWidth. Without them the text side
-        collapses to a sliver and breaks one word per line.
+        Give the summary a <C>basis</C> and a <C>minWidth</C>, or the text gets one word per line on a narrow screen.
       </>,
       <>
-        Screens carry no in-page title; the top bar owns it. Adding one here makes
-        the tab strip sit at a different height on every screen.
+        Do not add a title here. It is in the top bar.
       </>,
     ],
   },
@@ -1108,18 +1113,17 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
   'command-palette': {
     maps: (
       <>
-        <C>system.perspective.openPopup</C> holding an{' '}
-        <C>ia.input.text-field</C> over an <C>ia.display.flex-repeater</C> of
-        results.
+        <C>system.perspective.openPopup</C> with an <C>ia.input.text-field</C> over an{' '}
+        <C>ia.display.flex-repeater</C> of results. The popup is not modal, so the page stays usable.
       </>
     ),
     styles: {
-      path: 'style-classes/njord/cmdk/row-selected/style.json',
+      path: 'style-classes/njord/search/row-selected/style.json',
       json: `{
   "base": {
     "style": {
       "backgroundColor": "var(--njord-primary-bg)",
-      "borderRadius": "8px",
+      "borderRadius": "var(--njord-r-md)",
       "padding": "var(--njord-sp-10) var(--njord-sp-10)"
     }
   }
@@ -1129,18 +1133,28 @@ return len(system.alarm.queryStatus(state=["ActiveUnacked", "ClearUnacked"]))`,
       label: 'Session events → Keystroke event for Ctrl+K',
       code: `# Add the key in the Designer under Perspective > Session Events.
 # It then works on every page.
-system.perspective.openPopup("cmdk", "Njord/CommandPalette",
-    modal=True, overlayDismiss=True,
-    position={"top": 120})`,
+# "bannerHeight" is a session custom property: the height of the alarm banner,
+# or 0 when there is none. The top bar is 64px.
+banner = self.session.custom.bannerHeight
+
+system.perspective.openPopup("search", "Njord/Search",
+    modal=False, showCloseIcon=False, draggable=False,
+    position={"top": 64 + banner + 6, "right": 28, "width": 560, "height": 480},
+    viewportBound=True)`,
     },
     notes: [
       <>
-        Selection is a fill plus a leading dot, never a border: a border shifts
-        the row by a pixel as you arrow through.
+        Keep <C>modal=False</C>. A modal popup would block Acknowledge in the alarm banner.
+      </>,
+      <>
+        A script that runs for every arrow key goes through the gateway and feels slow. Let users click a result or
+        press Enter for the first one. For arrow keys, a small custom component module is needed.
+      </>,
+      <>
+        Return only the results the user may open.
       </>,
       ...mobileItems(<>
-        There is no mobile counterpart. The phone uses the search bottom sheet,
-        where the keyboard already owns half the screen.
+        The phone uses the search bottom sheet instead.
       </>),
     ],
   },
@@ -1149,55 +1163,52 @@ system.perspective.openPopup("cmdk", "Njord/CommandPalette",
   'filter-tabs': {
     maps: (
       <>
-        <C>ia.input.multi-state-button</C>. Its values are numbers, and{' '}
-        <C>indicatorValue</C> decides which tab looks selected.
+        <C>ia.container.tab</C> for tabs, and <C>ia.input.multi-state-button</C> for the segmented control.
       </>
     ),
     styles: {
-      path: 'style-classes/njord/seg/track/style.json',
+      path: 'style-classes/njord/tabs/active/style.json',
       json: `{
   "base": {
     "style": {
-      "backgroundColor": "var(--njord-slate-100)",
-      "borderStyle": "solid", "borderWidth": "1px",
-      "borderColor": "var(--njord-slate-200)",
-      "borderRadius": "var(--njord-r-md)",
-      "padding": "var(--njord-sp-4)",
-      "gap": "var(--njord-sp-2)",
-      "flexWrap": "wrap"
+      "color": "var(--njord-primary-text)",
+      "fontSize": "var(--njord-text-body)", "fontWeight": 700,
+      "borderBottomStyle": "solid", "borderBottomWidth": "3px",
+      "borderBottomColor": "var(--njord-primary)"
     }
   }
 }`,
     },
     view: {
-      path: 'States',
+      path: 'Tab container',
       json: `{
-  "type": "ia.input.multi-state-button",
+  "type": "ia.container.tab",
   "props": {
-    "orientation": "row",
-    "controlValue": 0,
-    "indicatorValue": 0,
-    "defaultSelectedStyle":   { "classes": "njord/seg/active" },
-    "defaultUnselectedStyle": { "classes": "njord/seg/idle" },
-    "style": { "classes": "njord/seg/track" },
-    "states": [
-      { "text": "Active",         "value": 0, "selectedStyle": {}, "unselectedStyle": {} },
-      { "text": "Shelved",        "value": 1, "selectedStyle": {}, "unselectedStyle": {} },
-      { "text": "Out of service", "value": 2, "selectedStyle": {}, "unselectedStyle": {} },
-      { "text": "History",        "value": 3, "selectedStyle": {}, "unselectedStyle": {} }
-    ]
+    "tabs": ["Active", "Deactivated", "All alarms", "Historical", "Statistics"],
+    "currentTabIndex": 0,
+    "menuType": "modern",
+    "tabSize": { "width": 120, "height": 40 },
+    "tabStyle": {
+      "active":   { "classes": "njord/tabs/active" },
+      "inactive": { "classes": "njord/tabs/idle" }
+    }
   }
 }`,
     },
     notes: [
       <>
-        Tabs filter the same dataset; they never navigate. If the browser back
-        button should undo it, it is navigation.
+        The <C>modern</C> menu draws its own line under the selected tab. If you see two lines, remove the border from
+        the style class.
       </>,
       <>
-        This component can only be disabled as a whole. If one tab must be unavailable,
-        build the strip from <C>ia.input.button</C> components and disable that one. Do
-        not remove it, or the strip jumps.
+        The tab container has no &ldquo;more&rdquo; menu. On a narrow screen, use shorter labels or fewer tabs.
+      </>,
+      <>
+        To show a count, put a view in the tab instead of text.
+      </>,
+      <>
+        Style the segmented control with <C>defaultSelectedStyle</C> and <C>defaultUnselectedStyle</C>. Its values are
+        numbers.
       </>,
     ],
   },
@@ -1205,8 +1216,7 @@ system.perspective.openPopup("cmdk", "Njord/CommandPalette",
   'filter-chips': {
     maps: (
       <>
-        <C>ia.display.flex-repeater</C> over the active filter list, each row an{' '}
-        <C>ia.display.label</C> pair.
+        <C>ia.display.flex-repeater</C> with one <C>ia.input.button</C> per priority.
       </>
     ),
     styles: {
@@ -1246,8 +1256,7 @@ system.perspective.openPopup("cmdk", "Njord/CommandPalette",
         shrinks clips its own nowrap label.
       </>,
       <>
-        Every applied filter must be visible as a chip. An alarm list with a hidden
-        filter is a safety problem, not a UI preference.
+        Keep the picked priorities as a list in a view custom property. An empty list means all priorities.
       </>,
     ],
   },
@@ -1279,12 +1288,10 @@ system.perspective.openPopup("cmdk", "Njord/CommandPalette",
     },
     notes: [
       <>
-        The subtitle truncates; the title does not. If both can shrink the row
-        loses its identity at exactly the width where you need it.
+        If there is no room, cut the subtitle, not the title.
       </>,
       <>
-        Drop the bottom border on the repeater&rsquo;s last child so no hairline
-        floats against the card edge.
+        The last row has no line under it.
       </>,
     ],
   },
@@ -1308,30 +1315,31 @@ system.perspective.openPopup("cmdk", "Njord/CommandPalette",
 }`,
     },
     script: {
-      label: 'Governed write · reason required above a threshold',
-      code: `# Project library script. Pass self.session.props.auth.user.userName as user.
-def writeSetpoint(tagPath, newValue, reason, user):
-    old = system.tag.readBlocking([tagPath])[0].value
-    if newValue > 12.0 and not reason:
-        system.perspective.sendMessage("njord.toast",
-            {"text": "A rationalization record is required above 12.0."},
-            scope="session")
-        return False
+      label: 'Write · called by the button in Confirm changes',
+      code: `# Project library script. "changes" is a list of {"path": ..., "label": ..., "value": ...}.
+# Pass self.session.props.auth.user.userName as user.
+def writeChanges(changes, comment, user):
+    paths = [str(c["path"]) for c in changes]
+    old = [q.value for q in system.tag.readBlocking(paths)]
+    results = system.tag.writeBlocking(paths, [c["value"] for c in changes])
 
-    system.tag.writeBlocking([tagPath], [newValue])
-    system.db.runPrepUpdate(
-        "INSERT INTO param_audit (tag, old_val, new_val, reason, usr, ts) "
-        "VALUES (?,?,?,?,?,CURRENT_TIMESTAMP)",
-        [tagPath, old, newValue, reason, user])
-    return True`,
+    failed = []
+    for c, before, result in zip(changes, old, results):
+        if not result.isGood():
+            failed.append(c["label"])
+            continue
+        system.db.runPrepUpdate(
+            "INSERT INTO maneuver_history (tag, old_val, new_val, comment, usr, ts) "
+            "VALUES (?,?,?,?,?,CURRENT_TIMESTAMP)",
+            [str(c["path"]), before, c["value"], comment, user])
+    return failed          # show these to the user; the rest are written`,
     },
     notes: [
       <>
-        A pending edit reads <C>--njord-primary-text</C> until committed, so the
-        operator can see what they touched before saving.
+        Show a changed value in <C>--njord-primary-text</C> until it is sent.
       </>,
       <>
-        Write and audit in the same call.
+        Never write directly from the row. &ldquo;Apply…&rdquo; opens Confirm changes, and only that dialog writes.
       </>,
     ],
   },
@@ -1375,7 +1383,7 @@ def writeSetpoint(tagPath, newValue, reason, user):
       { "field": "state", "header": { "title": "State" },
         "render": "view", "viewPath": "Njord/Components/Badge" }
     ],
-    "pager": { "bottom": true, "activeOption": 50, "options": [25, 50, 100] },
+    "pager": { "bottom": true, "activeOption": 20, "options": [20, 50, 100] },
     "emptyMessage": {
       "noData":          { "text": "No instruments here yet." },
       "noFilterResults": { "text": "No instruments match these filters." }
@@ -1388,7 +1396,9 @@ def writeSetpoint(tagPath, newValue, reason, user):
         Set both texts in <C>emptyMessage</C>: no data, and no match for the filter.
         They are blank by default, which looks like a failed query.
       </>,
-      <>Compact density changes padding only; never a font size or a hit target.</>,
+      <>
+        Make two cell style classes: regular with 12px and 14px padding, compact with 6px and 12px.
+      </>,
       ...mobileItems(<>
         On a mobile session use the card layout instead. A horizontally scrolling
         table on a 393px screen is unusable in a plant.
@@ -1425,8 +1435,8 @@ def writeSetpoint(tagPath, newValue, reason, user):
     "pager": {
       "top": false,
       "bottom": true,
-      "options": [25, 50, 100, 200],
-      "activeOption": 50
+      "options": [20, 50, 100],
+      "activeOption": 20
     }
   }
 }`,
@@ -1435,7 +1445,11 @@ def writeSetpoint(tagPath, newValue, reason, user):
       <>
         Always show the range against the total. A page number with no total tells
         the operator nothing about how much is left. The table has no setting for
-        this, so add a label such as &ldquo;1 – 50 of 584&rdquo; beside it.
+        this, so add a label such as &ldquo;51–100 of 584&rdquo; beside it.
+      </>,
+      <>
+        The table has no &ldquo;Fit to screen&rdquo;. Work out the number of rows from the height of the view, and bind{' '}
+        <C>activeOption</C> to it.
       </>,
       <>
         The rows-per-page control is a native select, so the theme must set{' '}
@@ -1466,12 +1480,10 @@ def writeSetpoint(tagPath, newValue, reason, user):
     },
     notes: [
       <>
-        The row must also state the value in text. A sparkline has no scale and is
-        invisible to a screen reader; it can never be the only carrier.
+        Always show the number as text too.
       </>,
       <>
-        The moment you need an axis, a threshold or a tooltip, the component is a
-        Trend chart instead.
+        If you need a scale, a limit or a tooltip, use the Trend chart.
       </>,
     ],
   },
@@ -1561,8 +1573,12 @@ if({view.params.running}, 'var(--njord-sc-run)', 'var(--njord-sc-stop)')
 /* rotation: pumps, fans and motors turn 90 degrees when stopped */
 {view.params.flowAngle} + if({view.params.running}, 0, 90)
 
-/* show the "?" when the tag quality is not good */
-!isGood({view.params.value})`,
+/* show the "?" on a readout when the tag quality is not good */
+!isGood({view.params.value})
+
+/* no signal from the machine: hatched symbol, grey chip, "No signal" */
+if(!isGood({view.params.running}), 'nosignal',
+if({view.params.running}, 'running', 'stopped'))`,
     },
     notes: [
       <>
@@ -1606,33 +1622,41 @@ if({view.params.running}, 'var(--njord-sc-run)', 'var(--njord-sc-stop)')
 }`,
     },
     script: {
-      label: 'Open it anchored near the top, not centred',
-      code: `system.perspective.openPopup(
-    id="shelve-alarm",
-    view="Njord/Dialogs/ShelveAlarm",
-    params={"alarmId": alarmId},
-    title="Shelve alarm",
+      label: 'Open a dialog, and block an alarm from it',
+      code: `# Open. Widths: 420, 560, 720 or 960.
+system.perspective.openPopup(
+    id="block-alarm",
+    view="Njord/Dialogs/BlockAlarm",
+    params={"alarmPath": alarmPath},
     modal=True,
-    resizable=False,
     draggable=False,
-    # anchor near the top: a dialog whose content changes height then
-    # grows downward, and its header never jumps
-    position={"top": 90},            # pixels
-    overlayDismiss=True,
-)`,
+    showCloseIcon=False,             # use your own ×, so it can ask "Discard changes?"
+    position={"top": 90, "width": 560},
+)
+
+# Button "Block" in the dialog. Mark missing choices instead of disabling the button.
+if self.view.custom.minutes is None or not self.view.custom.reason:
+    self.view.custom.tried = True    # the "Required" labels are bound to this
+else:
+    system.alarm.shelve(path=[self.view.params.alarmPath],
+                        timeoutMinutes=self.view.custom.minutes)
+    system.perspective.closePopup("block-alarm")`,
     },
     notes: [
       <>
-        Anchor to the top rather than centring. A centred popup jumps every time
-        its content resizes: switching a tab inside it, for instance.
+        Always send <C>timeoutMinutes</C>. Without it, Ignition blocks the alarm for 15 minutes. 0 removes the block.
       </>,
       <>
-        The body scrolls; the header and footer do not. Actions must stay reachable
-        in a long dialog.
+        A block always ends. To turn an alarm off with no end time, use Take out of service.
       </>,
       <>
-        A destructive confirm names the object in mono. &ldquo;Are you sure?&rdquo;
-        without stating what is not a confirmation.
+        The function does not store a reason. Write the reason, the user and the time to your own log.
+      </>,
+      <>
+        Leave <C>overlayDismiss</C> off when the dialog has fields. Otherwise a click outside closes it without asking.
+      </>,
+      <>
+        Open near the top, not in the middle, so the title stays in place when the content grows.
       </>,
     ],
   },
@@ -1650,7 +1674,7 @@ if({view.params.running}, 'var(--njord-sc-run)', 'var(--njord-sc-stop)')
   "base": {
     "style": {
       "width": "min(440px, 94vw)",
-      "height": "100vh",
+      "height": "100%",
       "backgroundColor": "var(--njord-surface)",
       "borderLeftStyle": "solid", "borderLeftWidth": "1px",
       "borderLeftColor": "var(--njord-slate-200)",
@@ -1667,20 +1691,21 @@ if({view.params.running}, 'var(--njord-sc-run)', 'var(--njord-sc-stop)')
 sel = self.props.selection.data
 if sel:
     system.perspective.openPopup(
-        id="alarm-detail",                 # stable id = update, not stack
+        id="alarm-detail",                 # same id = the drawer is updated
         view="Njord/Drawers/AlarmDetail",
         params={"alarmId": sel[0]["id"]},
         modal=False,                       # the list stays usable
-        position={"right": 0, "top": 0},
+        # 64 = top bar. bannerHeight = height of the alarm banner, 0 when there is none
+        position={"right": 0, "bottom": 0, "width": 440,
+                  "top": 64 + self.session.custom.bannerHeight},
     )`,
     },
     notes: [
       <>
-        Keep <C>modal=False</C> so the list behind stays usable.
+        Keep <C>modal=False</C> so the list and the alarm banner stay usable.
       </>,
       <>
-        Reuse one popup id. A new id per row stacks popups and the operator ends up
-        closing five drawers.
+        Reuse one popup id. With a new id for each row, the drawers open on top of each other.
       </>,
     ],
   },
@@ -1746,9 +1771,9 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
     "style": {
       "backgroundColor": "var(--njord-ink)",
       "color": "var(--njord-white)",
-      "borderRadius": "13px",
+      "borderRadius": "var(--njord-r-md)",
       "padding": "var(--njord-sp-14) var(--njord-sp-16)",
-      "fontSize": "var(--njord-text-body)", "fontWeight": 600,
+      "fontSize": "var(--njord-text-body)", "fontWeight": 400,
       "boxShadow": "var(--njord-shadow-lg)",
       "display": "flex", "alignItems": "center", "gap": "var(--njord-sp-10)"
     }
@@ -1760,9 +1785,10 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
       code: `system.perspective.sendMessage(
     messageType="njord.toast",
     payload={
-        "text": "%d alarms unshelved" % len(ids),
+        "text": "%d alarms blocked" % len(ids),
         "tone": "success",
-        "undo": {"action": "shelve", "ids": ids},
+        "undo": {"action": "unshelve", "paths": paths},
+        "seconds": 6              # 4.2 when there is no link,
     },
     scope="session",
 )`,
@@ -1771,7 +1797,7 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
       <>Name the object and the count. &ldquo;Saved&rdquo; is useless after a bulk action.</>,
       <>
         Offer Undo when the action has a reverse in Ignition: shelve and unshelve, enable and
-        disable.
+        disable. Shelving needs the alarm paths, not the event ids.
       </>,
       <>
         Ignition cannot undo an acknowledge. Do not offer Undo for it.

@@ -12,13 +12,14 @@ const variants: Variant[] = [
     name: 'Bulk action bar',
     platform: 'Desktop',
     description:
-      'Appears above a table once rows are selected. Dark ink surface, mono count on the left, actions on the right. It wraps rather than pushing a button off the card.',
+      'The number of selected rows on the left, the buttons on the right. If there is no room, the buttons move to a second line.',
     preview: (
       <div className="flex w-[620px] flex-wrap items-center gap-3 gap-y-2.5 rounded-md bg-ink px-4 py-2.5 text-white">
         <span className="font-mono text-[13px] font-bold">4 selected</span>
         <span className="ml-auto flex flex-wrap items-center gap-2">
           <button className={bb}>Acknowledge</button>
-          <button className={bb}>Shelve</button>
+          <button className={bb}>Block</button>
+          <button className={bb}>Out of service</button>
           <button className={bbGhost}>Clear selection</button>
         </span>
       </div>
@@ -38,13 +39,13 @@ const variants: Variant[] = [
     name: 'Flush inside a card',
     platform: 'Desktop',
     description:
-      'When the bar is a direct child of a card it goes full-bleed: radius and bottom margin are dropped so it reads as a band, not a floating pill. As the first child it keeps the card’s top corners.',
+      'In a card, the bar fills the full width. Only its top corners are rounded, to match the card.',
     preview: (
       <div className="w-[620px] rounded-xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
         <div className="flex flex-wrap items-center gap-3 rounded-t-xl bg-ink px-4 py-2.5 text-white">
           <span className="font-mono text-[13px] font-bold">12 selected</span>
           <span className="ml-auto flex items-center gap-2">
-            <button className={bb}>Enable</button>
+            <button className={bb}>Reactivate</button>
             <button className={bbGhost}>Clear</button>
           </span>
         </div>
@@ -59,7 +60,7 @@ const variants: Variant[] = [
         </table>
       </div>
     ),
-    code: `{/* card > bulkbar : full-bleed band */}
+    code: `{/* inside a card */}
 <div className="rounded-t-xl bg-ink px-4 py-2.5 text-white">…</div>
 
 /* CSS equivalent
@@ -74,7 +75,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="relative p-0">
         <div className="space-y-2 p-3 pb-2">
-          {['DO-0403 · Dissolved oxygen low', 'PU-11A · Vibration high', 'FT-220 · Flow deviation'].map((t) => (
+          {['DO-0403 · Dissolved oxygen low', 'PU-11A · Vibration high', 'FT-0220 · Flow deviation'].map((t) => (
             <div key={t} className="rounded-[14px] border border-slate-200 bg-white px-3 py-2.5 text-[12px] text-slate-600">
               {t}
             </div>
@@ -86,7 +87,7 @@ const variants: Variant[] = [
             <b className="text-sm text-white">3</b> selected
           </span>
           <button className="inline-flex min-h-[36px] items-center rounded-full border border-white/28 bg-transparent px-3 text-xs font-semibold text-[#E6EBF3]">
-            Shelve
+            Block
           </button>
           <button className="inline-flex h-10 shrink-0 items-center rounded-[14px] bg-success px-3.5 text-[13px] font-bold text-white">
             Ack
@@ -115,7 +116,7 @@ const variants: Variant[] = [
     <b className="text-sm text-white">3</b> selected
   </span>
   <button className="min-h-[36px] rounded-full border border-white/28 px-3 text-xs
-    font-semibold text-[#E6EBF3]">Shelve</button>
+    font-semibold text-[#E6EBF3]">Block</button>
   <button className="h-10 rounded-[14px] bg-success px-3.5 text-[13px] font-bold text-white">Ack</button>
 </div>`,
   },
@@ -137,16 +138,17 @@ export default function BulkBarPage() {
         heading: 'Rules',
         items: [
           <>
-            The count is mono and states the number explicitly. &ldquo;Selected&rdquo; without a
-            number is not enough when the selection can span pages.
+            Always show the number: &ldquo;4 selected&rdquo;. The selection can include rows on other pages.
           </>,
           <>
-            There is always a visible way out: a ghost &ldquo;Clear selection&rdquo;.
+            Before acknowledging or blocking, the buttons check what is allowed. If some of the selected alarms cannot be
+            blocked, the dialog says how many.
           </>,
           <>
-            The bar wraps (<code className="font-mono text-[12px]">flex-wrap</code>, 10px row gap)
-            so no action is ever pushed outside the card. Do not solve overflow by hiding buttons
-            behind an overflow menu.
+            Always show &ldquo;Clear selection&rdquo;.
+          </>,
+          <>
+            Do not hide buttons in a &ldquo;more&rdquo; menu.
           </>,
           ...mobileItems(<>
             On mobile it sits above the tab bar using{' '}

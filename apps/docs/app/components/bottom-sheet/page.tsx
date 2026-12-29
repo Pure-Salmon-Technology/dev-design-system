@@ -23,7 +23,7 @@ const variants: Variant[] = [
               Quick actions
             </p>
             <div className="flex flex-col overflow-hidden rounded-[14px] border border-slate-200">
-              {['Acknowledge', 'Shelve for 4 hours', 'Add a note', 'Open trend'].map((l, i, a) => (
+              {['Acknowledge', 'Block for 8 h', 'Add a note', 'Open trend'].map((l, i, a) => (
                 <button
                   key={l}
                   className={`flex min-h-[48px] items-center gap-[9px] px-3.5 py-3 text-left text-sm text-ink ${

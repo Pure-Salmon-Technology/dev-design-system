@@ -1,4 +1,6 @@
 import ProcessDemo, { ProcessLegend } from '../../../components/process-demo'
+import NjIcon from '../../../components/NjIcon'
+import { Tabs, btn } from '../../../components/demo'
 import TemplateSpec from '../../../components/TemplateSpec'
 
 export default function ScadaTemplatePage() {
@@ -7,38 +9,25 @@ export default function ScadaTemplatePage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Templates</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">SCADA</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        A process screen: system tabs, a short toolbar and one full-width drawing. Details open in
+        A process screen: tabs, three buttons and one full-width drawing. Details open in
         popups, and parameters in a drawer.
       </p>
 
       <div className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5">
-          <div className="inline-flex flex-wrap gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-[3px]">
-            {['Fish Tank', 'RAS', 'Feeding', 'Energy Plant'].map((l, i) => (
-              <span
-                key={l}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${i === 1 ? 'bg-white text-ink shadow-sm' : 'text-slate-600'}`}
-              >
-                {l}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {['Parameters', 'Trends', 'SCADA view'].map((l) => (
-              <span
-                key={l}
-                className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-ink"
-              >
-                {l}
-              </span>
-            ))}
-          </div>
+        <Tabs on={1} items={[{ l: 'Fish Tank' }, { l: 'RAS' }, { l: 'Feeding' }, { l: 'Fish summary' }]} />
+        <div className="my-4 flex flex-wrap justify-end gap-3">
+          {[['sliders-horizontal', 'Parameters'], ['line-chart', 'Trends'], ['maximize-2', 'SCADA view']].map(([i, l]) => (
+            <button key={l} className={btn.secondary}><NjIcon name={i} size={16} /> {l}</button>
+          ))}
         </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <p className="mb-3 text-[13px] font-bold text-ink">RAS</p>
-          <ProcessDemo />
-          <ProcessLegend />
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <p className="flex items-center gap-2.5 border-b border-slate-200 px-5 py-4 text-base font-bold text-ink">
+            <NjIcon name="workflow" size={16} color="var(--color-slate-500)" /> RAS process · DPT1
+          </p>
+          <div className="bg-slate-50 p-3.5">
+            <ProcessDemo />
+            <ProcessLegend />
+          </div>
         </div>
       </div>
 
@@ -46,8 +35,8 @@ export default function ScadaTemplatePage() {
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Anatomy</p>
         <ul className="mt-3 space-y-2">
           {[
-            <><strong>System tabs</strong>: move between the systems of one department.</>,
-            <><strong>Toolbar</strong>: Parameters opens a drawer, Trends opens the trend window, and SCADA view shows the drawing full screen with zoom.</>,
+            <><strong>Tabs</strong>: the systems of one department. Building and department are changed in the top bar.</>,
+            <><strong>Buttons</strong>: Parameters opens a drawer, Trends opens the trend window, and SCADA view shows the drawing full screen with zoom.</>,
             <><strong>Drawing</strong>: equipment, pipes and readouts. Clicking one opens its popup.</>,
             <><strong>Legend</strong>: running, stopped, auto and manual. Fluids are listed only when the user has turned on colour by fluid.</>,
           ].map((item, i) => (
@@ -61,9 +50,10 @@ export default function ScadaTemplatePage() {
       <TemplateSpec
         uses={['filter-tabs', 'button', 'scada-symbols', 'card', 'param-row', 'trend-chart']}
         viewPath="views/Njord/Templates/Scada/view.json"
-        tree={`Scada (inside the Dashboard shell)
+        tree={`Scada (inside the same menu, top bar and banner)
 └── Flex column
-    ├── Flex row       SystemTabs · Parameters · Trends · SCADA view
+    ├── Tabs           Fish Tank · RAS · Feeding · Fish summary
+    ├── Flex row       Parameters · Trends · SCADA view, on the right
     └── Card
         ├── Drawing    ia.container.coord, percent mode, 1920 × 966
         │   ├── Pipes  one ia.shapes.svg, first in the list so it is at the back
@@ -71,7 +61,7 @@ export default function ScadaTemplatePage() {
         │   └── Symbols and readouts, one embedded view each
         └── Legend
 
-Parameters   docked view on the right, opened from the toolbar
+Parameters   docked view on the right, opened from the Parameters button
 Popups       one Equipment view and one Sensor view, given the tag path`}
         reflow={[
           ['Any width', 'The drawing keeps its aspect ratio and fills the card, until its text would be under 10px. Then it scrolls.'],

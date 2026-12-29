@@ -3,9 +3,10 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 
 const series = [8.4, 8.3, 8.5, 8.2, 7.9, 7.6, 7.4, 7.1, 6.9, 6.6, 6.4, 6.2]
 
-function path(data: number[], w: number, h: number) {
-  const min = Math.min(...data)
-  const max = Math.max(...data)
+function path(data: number[], w: number, h: number, zero = false) {
+  // zero: from 0 to at least twice the average, so an even series is a level line
+  const min = zero ? 0 : Math.min(...data)
+  const max = zero ? Math.max(...data, (2 * data.reduce((a, b) => a + b, 0)) / data.length) : Math.max(...data)
   const span = max - min || 1
   return data
     .map((v, i) => {
@@ -49,13 +50,13 @@ const variants: Variant[] = [
     name: 'Inline sparkline',
     platform: 'Desktop',
     description:
-      'A shape, not a chart: no axes, no gridlines, no tooltip. It answers one question: is this value rising or falling? The final point is marked so “now” is unambiguous.',
+      'Shows whether a value is rising or falling. No axes and no tooltip. A dot marks the latest value. The line is grey unless there is an alarm.',
     preview: (
       <div className="w-[480px] overflow-hidden rounded-lg border border-slate-200 bg-white">
         {[
           { l: 'Dissolved oxygen', v: '6.2', u: 'mg/L', d: series, tone: 'var(--color-critical)' },
           { l: 'Temperature', v: '12.4', u: '°C', d: [12.1, 12.2, 12.3, 12.2, 12.4, 12.3, 12.4, 12.4], tone: 'var(--color-slate-400)' },
-          { l: 'Flow', v: '284', u: 'm³/h', d: [240, 250, 262, 258, 270, 276, 280, 284], tone: 'var(--color-success)' },
+          { l: 'Flow', v: '284', u: 'm³/h', d: [240, 250, 262, 258, 270, 276, 280, 284], tone: 'var(--color-slate-400)' },
         ].map(({ l, v, u, d, tone }, i, a) => (
           <div
             key={l}
@@ -83,12 +84,12 @@ const variants: Variant[] = [
     name: 'Filled and toned',
     platform: 'Desktop',
     description:
-      'A filled variant for KPI cards. The tone follows the value’s status. Always state the status in words too.',
+      'For KPI cards. Grey when normal, in the alarm colour when not, with the state in words below.',
     preview: (
       <div className="grid w-[520px] grid-cols-2 gap-4">
         {[
           { l: 'Dissolved O₂', v: '6.2', u: 'mg/L', s: 'Below band', tone: 'var(--color-critical)', fill: 'color-mix(in srgb, var(--color-critical) 12%, transparent)', st: 'text-critical-text' },
-          { l: 'Flow', v: '284', u: 'm³/h', s: 'In band', tone: 'var(--color-success)', fill: 'color-mix(in srgb, var(--color-success) 14%, transparent)', st: 'text-slate-500' },
+          { l: 'Flow', v: '284', u: 'm³/h', s: 'In band', tone: 'var(--color-slate-400)', fill: 'color-mix(in srgb, var(--color-slate-400) 14%, transparent)', st: 'text-slate-500' },
         ].map(({ l, v, u, s, tone, fill, st }) => (
           <div key={l} className="rounded-xl border border-slate-200 bg-white px-[18px] py-4 shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
             <p className="text-[11px] font-bold uppercase tracking-[0.8px] text-slate-400">{l}</p>
@@ -114,6 +115,31 @@ const variants: Variant[] = [
   <path d={linePath} fill="none" stroke="var(--color-critical)" strokeWidth="1.6" />
 </svg>
 <p className="mt-2 text-xs font-semibold text-critical-text">Below band</p>`,
+  },
+  {
+    name: 'Feed curve',
+    platform: 'Desktop',
+    description:
+      'Feed per hour. The scale goes from zero to at least twice the average, so an even plan is a level line at half height and small differences do not look large.',
+    preview: (
+      <div className="flex w-[480px] gap-8 rounded-lg border border-slate-200 bg-white px-5 py-4">
+        {[
+          { l: 'Same amount every hour', d: Array(12).fill(8) as number[] },
+          { l: 'More in the morning', d: [4, 6, 10, 13, 13, 11, 9, 7, 6, 5, 4, 4] },
+        ].map(({ l, d }) => (
+          <div key={l}>
+            <svg width={190} height={44} viewBox="0 0 190 44" className="block" aria-hidden>
+              <path d="M0 43.5H190" stroke="var(--color-slate-200)" />
+              <path d={path(d, 190, 42, true)} fill="none" stroke="var(--color-slate-500)" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
+            <p className="mt-2 text-xs text-slate-600">{l}</p>
+          </div>
+        ))}
+      </div>
+    ),
+    code: `const average = total / hours
+const top     = Math.max(max(values), 2 * average)
+const y       = height - (value / top) * height`,
   },
   {
     name: 'Mobile · in a vitals tile',
@@ -165,8 +191,7 @@ export default function SparklinePage() {
       title="Sparkline"
       intro={
         <>
-          A word-sized trace of recent history, shown beside a value rather than instead of it. It
-          carries shape and direction only: for magnitude, thresholds or timestamps, use the{' '}
+          A small line of recent history beside a value. For a scale, limits or times, use the{' '}
           <strong>Trend chart</strong>.
         </>
       }
@@ -175,23 +200,11 @@ export default function SparklinePage() {
       notes={{
         heading: 'Rules',
         items: [
+          <>Always show the number too. The line has no scale.</>,
+          <>Do not make a normal value green. Colour is only for alarms.</>,
           <>
-            The number is always present in text. A sparkline is never the sole carrier of a value;
-            it has no scale, and it is invisible to a screen reader.
-          </>,
-          <>
-            Mark the final point. It shows which end is &ldquo;now&rdquo;.
-          </>,
-          <>
-            Tone may follow status, but always state the status in words underneath.
-          </>,
-          <>
-            No axes, no gridlines, no tooltip. The moment any of those are needed, the component is
-            a trend chart.
-          </>,
-          <>
-            Mark it <code className="font-mono text-[12px]">aria-hidden</code>; the row it sits in
-            already carries the accessible value.
+            Hide the line from screen readers with <code className="font-mono text-[12px]">aria-hidden</code>. The
+            number next to it says the same.
           </>,
         ],
       }}

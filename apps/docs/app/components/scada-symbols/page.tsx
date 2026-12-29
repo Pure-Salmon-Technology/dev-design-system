@@ -93,7 +93,7 @@ const COLS: Col[] = [
   { k: 'blk', l: 'Alarm blocked', sub: 'Running', running: true, supp: 'blocked' },
   { k: 'oos', l: 'Alarm out of service', sub: 'Running', running: true, supp: 'oos' },
   { k: 'eqoos', l: 'Equipment out of service', sub: 'Locked by the PLC', running: false, eqOos: true },
-  { k: 'comms', l: 'Communication lost', sub: 'State unknown', running: true, comms: true },
+  { k: 'comms', l: 'No signal', sub: 'State unknown', running: true, comms: true },
   { k: 'hover', l: 'Hover', sub: 'Mouse', running: true, cls: 'is-hover' },
   { k: 'focus', l: 'Focus', sub: 'Keyboard', running: true, cls: 'is-focus' },
 ]
@@ -185,7 +185,8 @@ const variants: Variant[] = [
      eqOos  = the MACHINE is locked by the PLC
    A locked machine can still have an alarm badge.
 
-   Only one mark is drawn: alarm first, then supp, then "?". */
+   Only one mark is drawn: the alarm first, then supp.
+   No signal (comms) is not a mark: the symbol itself is hatched. */
 
 <Unit kind="pump" cx={cx} cy={cy} dir="r"
       running={running} mode={mode}
@@ -314,9 +315,9 @@ stopped  var(--njord-sc-stop)`,
           </span>
           <span className="inline-flex items-center gap-2">
             <svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden>
-              <QualityMark at={[0, 0]} />
+              <QualityMark at={[0, 0]} small />
             </svg>
-            Communication lost
+            Bad or stale value
           </span>
         </div>
       </div>
@@ -359,6 +360,9 @@ stopped  var(--njord-sc-stop)`,
         </Cell>
         <Cell label="Bad or stale value" w={100} h={40}>
           <RD x={-36} y={-12.5} value="8.7" unit="°C" quality="stale" />
+        </Cell>
+        <Cell label="No signal" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="0" unit="Hz" noSignal />
         </Cell>
         <Cell label="On Trends" w={130} h={40}>
           <RD x={-46} y={-12.5} value="16" unit="cm" trendable trendOn />
@@ -613,9 +617,8 @@ export default function ScadaSymbolsPage() {
             The symbol drops to 40% and the chip becomes a lock. Its alarm badge keeps full strength.
           </>,
           <>
-            <strong className="font-semibold text-ink">Communication lost is not out of
-            service.</strong>{' '}The symbol gets a dashed grey outline and a &ldquo;?&rdquo;. Start and
-            mode changes are blocked, and the popup says why.
+            <strong className="font-semibold text-ink">No signal means the state is unknown.</strong>{' '}The symbol is hatched, so it looks neither running nor stopped. The chip is
+            grey and the readout says &ldquo;No signal&rdquo; instead of a number. Start and mode changes are blocked, and the popup says why.
           </>,
           <>
             <strong className="font-semibold text-ink">Cyan is for hover, selection and

@@ -1,84 +1,107 @@
+import type { ReactNode } from 'react'
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
+import { PrioMark, Svg, icons } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+
+const pill = 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-bold'
+
+const Counts = ({ crit, high }: { crit: number; high: number }) => (
+  <span className="flex items-center gap-1.5">
+    <button aria-label={`${crit} active critical ${crit === 1 ? 'alarm' : 'alarms'}`} className={`${pill} ${crit ? 'bg-critical-solid text-white' : 'bg-slate-100 text-slate-500'}`}>
+      <PrioMark level="critical" on={crit > 0} inverse /> {crit}
+    </button>
+    <button aria-label={`${high} active high ${high === 1 ? 'alarm' : 'alarms'}`} className={`${pill} ${high ? 'bg-warning-bg text-warning-text' : 'bg-slate-100 text-slate-500'}`}>
+      <PrioMark level="high" on={high > 0} /> {high}
+    </button>
+  </span>
+)
+
+const Icn = ({ d, label, dot = false }: { d: ReactNode; label: string; dot?: boolean }) => (
+  <button aria-label={label} className="relative inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-ink">
+    <Svg d={d} size={20} />
+    {dot && <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-critical-solid shadow-[0_0_0_2px_#fff]" />}
+  </button>
+)
+
+const Search = ({ label = true }: { label?: boolean }) => (
+  <button aria-label="Search" className="inline-flex h-[34px] items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-sm text-slate-500 hover:border-slate-300 hover:bg-white">
+    <Svg d={icons.search} />
+    {label && <span className="font-medium">Search</span>}
+    {label && <span className="rounded-[5px] border border-slate-200 bg-white px-[5px] font-mono text-[11px] font-semibold text-slate-500">Ctrl K</span>}
+  </button>
+)
+
+const Left = ({ scope }: { scope: string }) => (
+  <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap">
+    <button className="inline-flex min-w-0 items-center gap-1 rounded-sm px-[7px] py-[3px] text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-ink">
+      <span className="truncate">{scope}</span> <Svg d={icons.down} size={14} width={2.5} />
+    </button>
+    <span className="text-slate-300"><Svg d={icons.right} size={14} /></span>
+    <span className="min-w-[7ch] shrink truncate text-lg font-bold tracking-[-0.25px] text-ink">Alarms</span>
+  </div>
+)
 
 const variants: Variant[] = [
   {
     name: 'Top bar',
     platform: 'Desktop',
     description:
-      '64px tall on the surface colour with a hairline underneath. Left: live-status dot, scope breadcrumb and page title. Right: search trigger, notifications, site status pill and clock.',
+      '64px tall. On the left: the area and the page title. On the right: clock, search, active critical and high alarms, the bell and notes.',
     preview: (
       <div className="w-[820px] overflow-hidden rounded-lg border border-slate-200">
-        <div className="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-7">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 whitespace-nowrap">
-            <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-success" />
-            <button className="inline-flex min-w-0 items-center gap-1 rounded-sm border border-transparent px-[7px] py-[3px] text-[13px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-ink">
-              <span className="truncate">Bergen · RAS 2</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-            <span className="inline-flex shrink-0 text-slate-300">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m9 18 6-6-6-6" /></svg>
-            </span>
-            <h1 className="m-0 min-w-[7ch] shrink truncate text-[19px] font-bold tracking-[-0.25px] text-ink">
-              Alarms
-            </h1>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-[18px]">
-            <button className="inline-flex h-[34px] items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-[13px] text-slate-500 hover:border-slate-300 hover:bg-white">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <span className="font-medium">Search</span>
-              <span className="rounded-[5px] border border-slate-200 bg-white px-[5px] font-mono text-[11px] font-semibold text-slate-400">
-                ⌘K
-              </span>
-            </button>
-
-            <button aria-label="Notifications" className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm text-slate-600 hover:bg-slate-100 hover:text-ink">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 8a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6" /><path d="M10 20a2 2 0 0 0 4 0" />
-              </svg>
-              <span className="absolute top-1 right-1.5 inline-flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-critical-solid px-[3px] font-mono text-[9px] font-bold leading-[16px] text-white shadow-[0_0_0_2px_#fff]">
-                7
-              </span>
-            </button>
-
-            <button className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-[9px] py-1 font-mono text-xs font-bold text-success-text hover:brightness-[0.96]">
-              <span className="h-[7px] w-[7px] rounded-full bg-success" />
-              Live
-            </button>
-
-            <span className="whitespace-nowrap text-xs font-medium tracking-[0.2px] text-slate-500">
-              14:32:08
-            </span>
+        <div className="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-5">
+          <Left scope="RAS 2" />
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="whitespace-nowrap font-mono text-xs text-slate-500">21 Dec 2026 · 14:32</span>
+            <Search />
+            <Counts crit={1} high={3} />
+            <span className="flex"><Icn d={icons.bell} label="Alarm register, 2 unacknowledged" dot /><Icn d={icons.note} label="Notes" /></span>
           </div>
         </div>
       </div>
     ),
-    code: `<div className="flex h-16 items-center justify-between gap-4 border-b border-slate-200
-  bg-white px-7">
-  <div className="flex min-w-0 flex-1 items-center gap-2.5 whitespace-nowrap">
-    <span className="h-[9px] w-[9px] rounded-full bg-success" />
-    <ScopePicker />           {/* flex 0 2 auto — gives way first  */}
-    <Separator />
-    <h1 className="min-w-[7ch] shrink truncate text-[19px] font-bold
-      tracking-[-0.25px] text-ink">Alarms</h1>   {/* shrinks last */}
+    code: `<header className="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-7">
+  <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap">
+    <AreaPicker />
+    <h1 tabIndex={-1} className="min-w-[7ch] shrink truncate text-lg font-bold text-ink">Alarms</h1>
   </div>
-  <div className="flex shrink-0 items-center gap-[18px]">
-    <SearchTrigger /> <Bell /> <StatusPill /> <Clock />
+  <div className="flex shrink-0 items-center gap-3">
+    <Clock />            {/* 21 Dec 2026 · 14:32 */}
+    <Search />           {/* see Search */}
+    <AlarmCounts />      {/* Critical and High */}
+    <Bell /> <Notes />
   </div>
-</div>`,
+</header>`,
+  },
+  {
+    name: 'Alarm counts',
+    platform: 'Desktop',
+    description:
+      'Two pills with the number of active critical and high alarms. Each has the shape of its priority. At zero they turn grey. A click opens the Active list with that priority selected.',
+    preview: (
+      <div className="flex items-center gap-10">
+        <Counts crit={1} high={3} />
+        <Counts crit={0} high={3} />
+        <Counts crit={0} high={0} />
+      </div>
+    ),
+    code: `{/* critical */} <button aria-label="1 active critical alarm" className="bg-critical-solid text-white">
+  <PrioMark level="critical" inverse /> 1
+</button>
+{/* high */}     <button aria-label="3 active high alarms" className="bg-warning-bg text-warning-text">
+  <PrioMark level="high" /> 3
+</button>
+{/* zero */}     <button className="bg-slate-100 text-slate-500"><PrioMark level="critical" on={false} /> 0</button>`,
   },
   {
     name: 'Scope dropdown',
     platform: 'Desktop',
     description:
-      'The breadcrumb is interactive. Opening it lists buildings and departments; the active one takes primary-bg. The label ellipsises, the caret never does.',
+      'Click the area to choose another building or department. The selected one has a light blue background. A long name is cut off, but the arrow always stays.',
     preview: (
       <div className="relative w-[420px]">
         <button className="inline-flex items-center gap-1 rounded-sm border border-slate-200 bg-slate-100 px-[7px] py-[3px] text-[13px] font-semibold text-ink">
-          Bergen · RAS 2
+          RAS 2
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
         </button>
         <div className="mt-2 min-w-[290px] rounded-xl border border-slate-200 bg-white p-2 shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
@@ -114,42 +137,26 @@ const variants: Variant[] = [
 </div>`,
   },
   {
-    name: 'Narrow · shedding chrome',
+    name: 'Narrow screen',
     platform: 'Desktop',
     description:
-      'The bar sheds its least important pieces before anything can clip: search label and shortcut at 1240px, then the page title at 1180px, then the crumb trail and clock at 1080px. Scope goes last.',
+      'Less important parts go first: the clock below 1366px on process screens, the search label below 1240px, the page title below 1180px. The area stays.',
     preview: (
       <div className="w-[560px] overflow-hidden rounded-lg border border-slate-200">
         <div className="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
-            <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-success" />
-            <button className="inline-flex min-w-0 items-center gap-1 rounded-sm px-[7px] py-[3px] text-[13px] font-semibold text-slate-600">
-              <span className="truncate">RAS 2</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><polyline points="6 9 12 15 18 9" /></svg>
-            </button>
-            <h1 className="m-0 min-w-[7ch] shrink truncate text-[19px] font-bold tracking-[-0.25px] text-ink">
-              Alarms
-            </h1>
-          </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <button aria-label="Search" className="inline-flex h-[34px] items-center rounded-md border border-slate-200 bg-slate-50 px-2 text-slate-500">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            </button>
-            <button aria-label="Notifications" className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm text-slate-600">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
-              <span className="absolute top-1 right-1.5 inline-flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-critical-solid px-[3px] font-mono text-[9px] font-bold leading-[16px] text-white shadow-[0_0_0_2px_#fff]">7</span>
-            </button>
-            <button className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-[9px] py-1 font-mono text-xs font-bold text-success-text">
-              <span className="h-[7px] w-[7px] rounded-full bg-success" />
-              Live
-            </button>
+          <Left scope="RAS 2" />
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Search label={false} />
+            <Counts crit={1} high={3} />
+            <span className="flex"><Icn d={icons.bell} label="Alarm register, 2 unacknowledged" dot /><Icn d={icons.note} label="Notes" /></span>
           </div>
         </div>
       </div>
     ),
-    code: `@media (max-width: 1240px) { .tb-search-lbl, .tb-search-kbd { display: none } }
-@media (max-width: 1080px) { .tb-crumb, .tb-clock          { display: none } }
-@media (max-width:  820px) { .topbar { height: auto; flex-wrap: wrap } }`,
+    code: `@media (max-width: 1366px) { .process-screen .tb-clock { display: none } }
+@media (max-width: 1240px) { .tb-search-lbl, .tb-search-kbd { display: none } }
+@media (max-width: 1180px) { .tb-title, .tb-title-sep { display: none } }
+@media (max-width: 1080px) { .tb-crumb, .tb-clock { display: none } }`,
   },
   {
     name: 'Mobile · screen header',
@@ -205,51 +212,37 @@ export default function TopBarPage() {
   return (
     <ComponentDoc
       title="Top bar"
-      intro={
-        <>
-          The persistent chrome above every screen: where you are, what is live, and how to reach
-          search. Screens carry no in-page <code className="font-mono text-[13px]">h1</code>; this
-          bar owns the page title, which is why the tab strip below never shifts between pages.
-        </>
-      }
+      intro="The bar above every screen. It shows where you are, how many serious alarms are active, and holds the search."
       variants={variants}
       ignition={ignitionSpecs['top-bar']}
       notes={{
         heading: 'Rules',
         items: [
           <>
-            <strong className="font-semibold text-ink">One meaning per surface.</strong> The top
-            bar owns <em>standing</em> alarms: a labelled pair of counts by priority. It does
-            <em> not</em> also report unacknowledged, which belongs to the ribbon and the sidebar
-            badge.
+            The pills count <strong>active</strong> alarms. Unacknowledged alarms are counted on the sidebar badge and
+            in the alarm banner.
           </>,
           <>
-            <strong className="font-semibold text-ink">The bell carries a dot, never a count.</strong>{' '}
-            A number would repeat the sidebar badge. Every count on the bar states its
-            meaning in its own tooltip.
+            <strong className="font-semibold text-ink">The bell shows a dot, never a number.</strong> The dot has the
+            colour of the worst unacknowledged priority.
           </>,
+          <>The page title is only in this bar. Do not repeat it on the page.</>,
+          <>The clock shows date and time without seconds. There is no &ldquo;Live&rdquo; label.</>,
           <>
-            <strong className="font-semibold text-ink">Under squeeze the page title goes first,
-            not the scope.</strong> The title is already shown by the active sidebar item; the
-            scope is shown nowhere else. Below 1180px the title hides <em>with its separator</em>.
-            The scope has no minimum width of its own;{' '}
-            <code className="font-mono text-[12px]">min-width: 32px</code> on each picker keeps it usable.
-          </>,
-          <>
-            The bar must not clip its own dropdowns. Overflow is handled with flex-shrink weights,
-            never <code className="font-mono text-[12px]">overflow: hidden</code>; that clipped the
-            scope menus to a 24px sliver.
-          </>,
-          <>
-            Icon buttons are drawn at 19px but occupy 40×40 minimum, so every target in the bar
-            is well over the 24px that WCAG 2.2 AA asks for (2.5.8).
-          </>,
-          <>
-            The live-status dot pairs with a labelled pill on the right. The dot alone never
-            communicates connection state.
+            Do not set <code className="font-mono text-[12px]">overflow: hidden</code> on the bar. It cuts off the
+            area menu.
           </>,
         ],
       }}
+      a11y={[
+        <>
+          On every page change the browser title becomes &ldquo;Alarms · NJORD&rdquo; and focus moves to the page title.
+        </>,
+        <>
+          The pills have names in words, for example &ldquo;1 active critical alarm&rdquo;, and so does the bell.
+        </>,
+        <>Icon buttons are 40×40, with a 20px icon.</>,
+      ]}
     />
   )
 }

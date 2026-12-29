@@ -10,7 +10,7 @@ const Ic = ({ d, size = 18 }: { d: string; size?: number }) => (
 const links = [
   { l: 'SCADA user guide', s: 'Mimic navigation, symbols, controls', d: 'M6 3h9l5 5v13H6Z' },
   { l: 'Fish feeding guide', s: 'Feed tables, dosing, HyFlow', d: 'M4 12h16M12 4v16' },
-  { l: 'Alarm philosophy', s: 'Priorities, rationalization, shelving', d: 'M6 8a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6' },
+  { l: 'Alarm philosophy', s: 'Priorities, rationalization, blocking', d: 'M6 8a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6' },
 ]
 
 const variants: Variant[] = [

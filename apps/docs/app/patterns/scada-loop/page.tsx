@@ -1,12 +1,6 @@
 import ProcessDemo, { ProcessLegend } from '../../../components/process-demo'
+import { ControlStrip, EquipmentPopup, SensorPopup } from '../../../components/njord-popups'
 import { Mobile, mobileItems } from '../../../components/scope'
-
-const tiles = [
-  ['Speed', '0', 'Hz'],
-  ['Current', '0', 'A'],
-  ['Power', '0', 'kW'],
-  ['Runtime', '4 128', 'h'],
-]
 
 export default function ScadaLoopPage() {
   return (
@@ -34,65 +28,32 @@ export default function ScadaLoopPage() {
         screen from its alarm.
       </p>
 
-      <h2 className="mt-10 text-base font-bold text-ink">The popups</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Equipment popup</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Equipment opens the Equipment popup. A readout opens the Sensor popup.
+        Opens from a pump, blower, valve or other machine. State, speed, mode and Stop are at the
+        top on every tab. Maintenance and Admin are under &ldquo;2 more&rdquo;.
       </p>
-      <div className="mt-5 grid grid-cols-1 items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[minmax(0,1fr)_260px]">
-        <div className="rounded-xl border border-slate-200 bg-white shadow-lg">
-          <div className="border-b border-slate-200 px-4 py-3">
-            <p className="text-[15px] font-bold text-ink">Lift pump 1</p>
-            <p className="mt-0.5 font-mono text-[11px] text-slate-500">DPT1-SMP0-PU1</p>
-          </div>
-          <div className="flex items-center justify-between px-4 py-3">
-            <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-600">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-sc-stop" />
-              Stopped · Auto
-            </span>
-            <span className="rounded-md bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-ink">
-              Start
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-x-4 border-b border-slate-200 px-4 text-[13px] text-slate-600">
-            {['Overview', 'Trend', 'Alarms', 'Log', 'Notes', 'Maintenance', 'Admin'].map((t, i) => (
-              <span
-                key={t}
-                className={i === 0 ? 'border-b-[3px] border-primary py-2 font-bold text-primary-text' : 'py-2'}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 gap-2 p-4">
-            {tiles.map(([l, v, u]) => (
-              <div key={l} className="rounded-md bg-slate-50 px-3 py-2">
-                <p className="text-xs text-slate-600">{l}</p>
-                <p className="font-mono text-sm font-bold text-ink tabular-nums">
-                  {v} <span className="text-[11px] font-normal text-slate-500">{u}</span>
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="mt-5 rounded-xl border border-slate-200 bg-slate-100 p-3 sm:p-6">
+        <EquipmentPopup />
+      </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white shadow-lg">
-          <div className="border-b border-slate-200 px-4 py-3">
-            <p className="text-[15px] font-bold text-ink">Pump sump temperature</p>
-            <p className="mt-0.5 font-mono text-[11px] text-slate-500">DPT1-SMP0-TT1</p>
-          </div>
-          <div className="px-4 py-3">
-            <p className="inline-flex items-center gap-2 rounded border border-dashed border-slate-400 px-2 py-0.5 font-mono text-lg font-bold text-slate-500">
-              8.7 °C
-              <span
-                aria-hidden
-                className="inline-flex h-4 w-4 items-center justify-center rounded-[3px] border border-dashed border-slate-500 font-sans text-[11px]"
-              >
-                ?
-              </span>
-            </p>
-            <p className="mt-2 text-xs text-slate-600">Not updating · Last good value 14:09</p>
-          </div>
-        </div>
+      <h3 className="mt-8 text-sm font-bold text-ink">Stop and Start</h3>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        The button shows what a click will do. Stop is white with red text. Start is dark, like
+        other main buttons. A stopped unit shows 0 Hz, 0.0 A and 0.0 kW.
+      </p>
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="overflow-hidden rounded-xl border border-slate-200"><ControlStrip running /></div>
+        <div className="overflow-hidden rounded-xl border border-slate-200"><ControlStrip running={false} /></div>
+      </div>
+
+      <h2 className="mt-10 text-base font-bold text-ink">Sensor popup</h2>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        Opens from a readout. It shows the value, the alarm limits and a short trend. The Trend
+        button opens the full trend window.
+      </p>
+      <div className="mt-5 rounded-xl border border-slate-200 bg-slate-100 p-3 sm:p-6">
+        <SensorPopup />
       </div>
 
       <Mobile>
@@ -134,6 +95,18 @@ export default function ScadaLoopPage() {
             <>
               The drawing, the overview and the popup read the same tags. A pump stopped in the popup
               shows as stopped on the drawing at once, with 0 Hz.
+            </>,
+            <>
+              Apply… is faded until something is changed. If nothing can be edited, the only button is
+              Close.
+            </>,
+            <>
+              Start and Stop ask for confirmation. &ldquo;Stop unit&rdquo; is a red button. Manual also asks
+              for a reason.
+            </>,
+            <>
+              With no signal, show &ldquo;No signal · state unknown&rdquo; instead of the last state. For a
+              unit out of service, show a lock and &ldquo;Out of service&rdquo;.
             </>,
             <>
               Every change to the process is confirmed before it is written, and is then listed in

@@ -50,6 +50,7 @@ export default function ComponentDoc({
   variants,
   ignition,
   notes,
+  a11y,
 }: {
   section?: string
   title: string
@@ -58,6 +59,8 @@ export default function ComponentDoc({
   ignition?: Ignition
   /** Optional closing rules: anatomy, accessibility, do-not list. */
   notes?: { heading: string; items: ReactNode[] }
+  /** Keys, focus and what a screen reader says. */
+  a11y?: ReactNode[]
 }) {
   return (
     <div className="max-w-[900px]">
@@ -153,24 +156,29 @@ export default function ComponentDoc({
         </section>
       )}
 
-      {notes && (
-        <div className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
-            {notes.heading}
-          </p>
-          <ul className="mt-3 space-y-2">
-            {notes.items.map((item, i) => (
-              <li
-                key={i}
-                className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600"
-              >
-                <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {notes && <Rules heading={notes.heading} items={notes.items} />}
+      {a11y && <Rules heading="Keyboard and screen reader" items={a11y} />}
+    </div>
+  )
+}
+
+function Rules({ heading, items }: { heading: string; items: ReactNode[] }) {
+  return (
+    <div className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+      <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+        {heading}
+      </p>
+      <ul className="mt-3 space-y-2">
+        {items.map((item, i) => (
+          <li
+            key={i}
+            className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600"
+          >
+            <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

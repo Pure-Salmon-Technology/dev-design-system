@@ -1,3 +1,8 @@
+import Link from 'next/link'
+
+import NjIcon from '../../../components/NjIcon'
+import { AlarmFilterBar } from '../../../components/njord-alarms'
+import { Rules, Zoom } from '../../../components/njord-shell'
 import { Mobile } from '../../../components/scope'
 
 export default function SearchAndFilterPage() {
@@ -6,59 +11,34 @@ export default function SearchAndFilterPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Search &amp; filter</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Narrowing a list down to what matters. The filter bar groups a label with its control, keeps
-        applied filters visible as chips, and wraps rather than clipping, because the bar grows
-        every time a new facet is added.
+        How to filter a list. The filters are above the list, and every filter that is on can be seen.
       </p>
 
-      {/* Filter bar */}
       <h2 className="mt-10 text-base font-bold text-ink">Filter bar</h2>
-      <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3 border-b border-slate-200 px-5 py-4">
-          <label className="flex min-w-[150px] flex-1 basis-[200px] items-center gap-[9px] rounded-md border border-slate-300 bg-white px-3 py-2">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#666F7D" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            <input defaultValue="" placeholder="Search alarms, tags or areas" className="w-full border-none bg-transparent text-[13px] outline-none placeholder:text-slate-400" />
-          </label>
-
-          <span className="h-[22px] w-px shrink-0 self-stretch bg-slate-200" />
-
-          <div className="flex min-w-0 flex-wrap items-center gap-[9px]">
-            <span className="whitespace-nowrap text-[13px] font-semibold text-ink">Priority</span>
-            <button className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white py-1.5 pl-3 pr-2 text-[13px] text-ink">
-              All
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#666F7D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-            </button>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        The filter bar of the Active alarm list, first with no filter and then with Critical selected.
+        A selected chip is dark, and Clear appears after the group.
+      </p>
+      {([undefined, 'critical'] as const).map((on) => (
+        <Zoom key={on ?? 'none'} width={1000}>
+          <div className="bg-white">
+            <AlarmFilterBar on={on} />
+            <div className="flex items-center justify-between px-5 py-3 text-xs text-slate-600">
+              <span>Unacknowledged first, then priority, newest first</span>
+              <span>{on ? '2 of 18 active · critical' : '18 active'}</span>
+            </div>
           </div>
+        </Zoom>
+      ))}
 
-          <div className="flex min-w-0 flex-wrap items-center gap-[9px]">
-            <span className="whitespace-nowrap text-[13px] font-semibold text-ink">Time</span>
-            <span className="inline-flex shrink-0 flex-nowrap items-center gap-2">
-              <span className="inline-flex items-center rounded-md border border-slate-300 bg-white px-3 py-[7px] font-mono text-[13px] text-ink">06:00</span>
-              <span className="text-slate-400">&rarr;</span>
-              <span className="inline-flex items-center rounded-md border border-slate-300 bg-white px-3 py-[7px] font-mono text-[13px] text-ink">18:00</span>
-            </span>
-          </div>
-        </div>
-
-        {/* applied chips */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-200 px-5 py-3">
-          <span className="mr-1 text-xs font-semibold text-slate-500">Applied</span>
-          {[['Critical', 'bg-sev-crit'], ['High', 'bg-sev-high'], ['RAS 2', '']].map(([l, dot]) => (
-            <span key={l} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 py-1 pl-[11px] pr-1.5 text-xs font-semibold text-ink">
-              {dot && <span className={`h-[7px] w-[7px] rounded-full ${dot}`} />}
-              {l}
-              <button aria-label={`Remove ${l}`} className="inline-flex text-slate-400 hover:text-slate-600">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-              </button>
-            </span>
-          ))}
-          <button className="ml-1 text-xs font-semibold text-primary-text hover:underline">Clear all</button>
-        </div>
-
-        <div className="flex items-center justify-between px-5 py-3 text-[13px] text-slate-600">
-          <span>Showing 12 of 584</span>
-          <span className="font-mono text-xs text-slate-400">sorted by priority, then age</span>
-        </div>
+      <h2 className="mt-10 text-base font-bold text-ink">No results</h2>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        Say that the filter hides everything, and offer to clear it. See{' '}
+        <Link href="/patterns/empty-state" className="font-semibold text-primary-text hover:underline">Empty &amp; loading states</Link>.
+      </p>
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-8 text-sm text-ink">
+        <NjIcon name="search" size={16} color="var(--color-slate-500)" /> No alarms match these filters
+        <button className="font-semibold text-primary-text">Clear filters</button>
       </div>
 
       <Mobile>
@@ -106,62 +86,22 @@ export default function SearchAndFilterPage() {
       </div>
       </Mobile>
 
-      <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
-        <ul className="mt-3 space-y-2">
-          {[
-            <>
-              <strong className="font-semibold text-ink">Make instant and delayed filters look different.</strong> Presets and chips apply on click; anything that issues a query
-              reveals its fields and waits for Apply.
-            </>,
-            <>
-              <strong className="font-semibold text-ink">Separate what QUERIES from what
-              SLICES.</strong> A control that changes the data fetched (a date range hitting the
-              historian) needs an explicit Search. A control that narrows the set already returned
-              applies live. Put them in two separate rows.
-            </>,
-            <>
-              <strong className="font-semibold text-ink">A count on a chip must never contradict
-              the click.</strong> Read each chip&rsquo;s count from the set the <em>other</em>{' '}
-              filters allow, not from the unfiltered total. Otherwise a chip that says 12 can return 3.
-            </>,
-            <>
-              <strong className="font-semibold text-ink">Warn before a slow query runs.</strong> Above
-              the button, show how many points will be fetched and offer a download instead.
-              Calculate it from the chosen range, interval and number of series, before the operator
-              presses Apply.
-            </>,
-            <>
-              A label binds to its control with a 9px gap; the 18px bar gap separates whole groups.
-              That is what makes a long bar readable.
-            </>,
-            <>
-              A from &rarr; to pair is{' '}<em>one</em> control and never splits across rows; a split
-              range reads as two unrelated times.
-            </>,
-            <>
-              The search field is elastic (flex 1 1 200px, min 150px) so it shrinks to keep the
-              range group on the same row, but it never wraps internally.
-            </>,
-            <>
-              Chips keep their intrinsic width; the strip wraps. A shrunk chip clips its own nowrap
-              label.
-            </>,
-            <>
-              Group dividers disappear once the bar wraps.
-            </>,
-            <>
-              Always show the result count against the total, and always offer &ldquo;Clear
-              all&rdquo;.
-            </>,
-          ].map((item, i) => (
-            <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
-              <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Rules
+        items={[
+          <><strong className="font-semibold text-ink">Show every filter that is on.</strong> A hidden filter can hide an alarm.</>,
+          <>
+            Priority has five{' '}
+            <Link href="/components/filter-chips" className="font-semibold text-primary-text hover:underline">filter chips</Link>:
+            Critical, High, Medium, Low and Diagnostic. More than one can be selected.
+          </>,
+          <>The number on a chip is the number of rows a click will show, with the other filters counted in.</>,
+          <>Filters on rows that are already loaded work at once. A new date range needs a new query, so it waits for a button.</>,
+          <>Before a slow query, show how many points it will load and offer a download instead.</>,
+          <>Keep &ldquo;From&rdquo; and &ldquo;To&rdquo; together on one line.</>,
+          <>Always show how many rows there are, for example &ldquo;2 of 18 active&rdquo;.</>,
+          <>Show the sort order under the list.</>,
+        ]}
+      />
     </div>
   )
 }

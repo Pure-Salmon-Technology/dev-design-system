@@ -3,26 +3,28 @@ import { ignitionSpecs } from '../../../components/ignition-specs'
 import { Mobile, mobileItems } from '../../../components/scope'
 
 const pg =
-  'inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-md border border-transparent px-2 text-[13px] font-semibold text-slate-600 hover:bg-slate-100'
+  'inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-md border border-transparent px-2 text-sm font-semibold text-slate-600 hover:bg-slate-100'
 
 const variants: Variant[] = [
   {
     name: 'Table footer',
     platform: 'Desktop',
     description:
-      'Rows-per-page on the left, pager on the right, separated from the table by a slate-200 rule. The active page is a solid ink chip; First / Last are lighter link-weight buttons.',
+      'On the left: how many rows to show, and which rows these are out of how many. On the right: the pages.',
     preview: (
       <div className="w-[680px] overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="px-5 py-8 text-center text-[13px] text-slate-400">table body</div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-[18px] py-3">
-          <span className="inline-flex items-center gap-2 text-[13px] text-slate-600">
-            Rows per page
+          <span className="inline-flex items-center gap-2 text-sm text-slate-600">
+            Show
             <select
-              defaultValue="50"
-              className="cursor-pointer appearance-none rounded-md border border-slate-300 bg-white py-1.5 pl-3 pr-7 text-[13px] text-ink outline-none [background-image:linear-gradient(45deg,transparent_50%,#666F7D_50%),linear-gradient(135deg,#666F7D_50%,transparent_50%)] [background-position:calc(100%-14px)_calc(50%+1px),calc(100%-9px)_calc(50%+1px)] [background-repeat:no-repeat] [background-size:5px_5px,5px_5px]"
+              aria-label="Rows per page"
+              defaultValue="50 rows"
+              className="cursor-pointer appearance-none rounded-md border border-input-border bg-white py-1.5 pl-3 pr-7 text-sm text-ink outline-none [background-image:linear-gradient(45deg,transparent_50%,#666F7D_50%),linear-gradient(135deg,#666F7D_50%,transparent_50%)] [background-position:calc(100%-14px)_calc(50%+1px),calc(100%-9px)_calc(50%+1px)] [background-repeat:no-repeat] [background-size:5px_5px,5px_5px]"
             >
-              <option>25</option><option>50</option><option>100</option>
+              <option>Fit to screen</option><option>20 rows</option><option>50 rows</option><option>100 rows</option>
             </select>
+            <span className="ml-1">51–100 of 584</span>
           </span>
 
           <div className="flex min-w-0 flex-wrap items-center gap-1">
@@ -50,7 +52,7 @@ const variants: Variant[] = [
     ),
     code: `<div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200
   px-[18px] py-3">
-  <RowsPerPage />
+  <span>Show <RowsSelect /> 51–100 of 584</span>
   <div className="flex min-w-0 flex-wrap items-center gap-1">
     <button className="h-[30px] min-w-[30px] rounded-md px-2 text-[13px] font-semibold
       text-slate-600 hover:bg-slate-100">1</button>
@@ -59,35 +61,10 @@ const variants: Variant[] = [
 </div>`,
   },
   {
-    name: 'Jump to page',
+    name: 'Narrow table',
     platform: 'Desktop',
     description:
-      'For long registers. A 48px mono input beside the pager; typing a page number is faster than clicking through twelve pages of alarms.',
-    preview: (
-      <div className="flex w-[680px] flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-[18px] py-3">
-        <span className="text-[13px] text-slate-600">1 – 50 of 584</span>
-        <span className="inline-flex items-center gap-2 text-[13px] text-slate-600">
-          Go to page
-          <input
-            defaultValue="2"
-            className="w-12 rounded-md border border-slate-300 bg-white px-1 py-1.5 text-center font-mono text-[13px] text-ink outline-none tabular-nums"
-          />
-          <span className="text-slate-400">of 12</span>
-        </span>
-      </div>
-    ),
-    code: `<span className="inline-flex items-center gap-2 text-[13px] text-slate-600">
-  Go to page
-  <input className="w-12 rounded-md border border-slate-300 bg-white px-1 py-1.5
-    text-center font-mono text-[13px] tabular-nums text-ink outline-none" />
-  <span className="text-slate-400">of 12</span>
-</span>`,
-  },
-  {
-    name: 'Wrapping',
-    platform: 'Desktop',
-    description:
-      'The pager is a nowrap flex row whose First / Last buttons keep their full label width. The strip breaks to a second line rather than shrinking a button below its own text.',
+      'The page buttons move to a second line. They never shrink or disappear.',
     preview: (
       <div className="w-[380px] rounded-xl border border-slate-200 bg-white px-4 py-3">
         <div className="flex min-w-0 flex-wrap items-center gap-1">
@@ -144,7 +121,7 @@ export default function PaginationPage() {
       title="Pagination"
       intro={
         <>
-          Moves through a long register. A numbered pager in the table footer, with a rows-per-page control.
+          Moves through a long register. It sits in the footer of the table.
           <Mobile> Mobile loads more rows instead, so the operator keeps their place in the list.</Mobile>
         </>
       }
@@ -154,18 +131,12 @@ export default function PaginationPage() {
         heading: 'Rules',
         items: [
           <>
-            Always state the range and the total; &ldquo;1 – 50 of 584&rdquo;. A page number
-            without a total tells the operator nothing about how much is left.
+            <strong className="font-semibold text-ink">Fit to screen is the default.</strong> It shows as many rows as
+            fit, so the table header and the page buttons are always visible.
           </>,
-          <>
-            The pager wraps to a second line rather than shrinking its buttons or hiding page
-            numbers. Buttons keep their intrinsic width.
-          </>,
-          <>
-            The rows-per-page control is a native select, so it needs{' '}
-            <code className="font-mono text-[12px]">color-scheme</code> set by the theme or the OS
-            paints a light popup under light text.
-          </>,
+          <>Always show the rows and the total: &ldquo;51–100 of 584&rdquo;.</>,
+          <>There is no field for typing a page number. Filtering or searching is faster.</>,
+          <>Go back to page 1 when a filter changes.</>,
           ...mobileItems(<>
             On mobile, load-more appends. It never replaces the list or resets the scroll.
           </>),

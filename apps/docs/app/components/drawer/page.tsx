@@ -1,4 +1,5 @@
 import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
+import { Svg, Tabs, btn, icons } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 
 const variants: Variant[] = [
@@ -6,19 +7,24 @@ const variants: Variant[] = [
     name: 'Alarm detail drawer',
     platform: 'Desktop',
     description:
-      'Slides in from the right at min(440px, 94vw) over a lighter scrim than a dialog uses, so the list behind stays readable.',
+      'Slides in from the right, 440px wide. It starts below the alarm banner, so Acknowledge stays within reach. The list behind stays readable.',
     preview: (
       <div className="relative w-[700px] overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
-        <div className="p-5">
+        <div className="flex h-11 items-center gap-3 border-b border-l-4 border-slate-200 border-l-critical bg-critical-bg pr-3 pl-4 text-[13px] font-semibold text-ink">
+          Oxygen generator fault
+          <span className="font-mono text-xs font-normal text-slate-500">OX-0101</span>
+          <button className="ml-auto rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-ink">Acknowledge</button>
+        </div>
+        <div className="min-h-[600px] p-5">
           {['DO-0403 · Dissolved oxygen low-low', 'PU-11A · Vibration high', 'FT-0220 · Flow deviation'].map((t) => (
             <div key={t} className="mb-2 rounded-md border border-slate-200 bg-white px-3.5 py-3 text-[13px] text-slate-600">
               {t}
             </div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-[rgba(15,24,43,0.32)]" />
+        <div className="absolute inset-x-0 top-11 bottom-0 bg-[rgba(15,24,43,0.32)]" />
 
-        <div className="absolute inset-y-0 right-0 flex w-[420px] flex-col border-l border-slate-200 bg-white shadow-[-12px_0_40px_rgba(0,0,0,0.18)]">
+        <div className="absolute top-11 right-0 bottom-0 flex w-[440px] flex-col border-l border-slate-200 bg-white shadow-[-12px_0_40px_rgba(0,0,0,0.18)]">
           <div className="flex items-start gap-3 border-b border-slate-200 px-5 pt-5 pb-4">
             <div className="min-w-0 flex-1">
               <div className="mb-2.5 flex flex-wrap gap-1.5">
@@ -33,7 +39,7 @@ const variants: Variant[] = [
                 </span>
               </div>
               <p className="text-[17px] font-bold leading-snug text-ink">Dissolved oxygen low-low</p>
-              <p className="mt-1.5 text-[13px] text-slate-500">RAS 2 · Tank 04 · DO-0403</p>
+              <p className="mt-1.5 text-[13px] text-slate-500">RAS 2 · Tank 4 · DO-0403</p>
             </div>
             <button aria-label="Close" className="rounded-md p-0.5 text-slate-500 hover:bg-slate-100 hover:text-ink">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
@@ -45,7 +51,7 @@ const variants: Variant[] = [
               {[
                 ['Value', '6.2 mg/L'],
                 ['Limit', '7.0 mg/L'],
-                ['Active for', '04:12:38'],
+                ['Active for', '4 h 12 min'],
                 ['Priority', 'Critical'],
               ].map(([l, v]) => (
                 <div key={l} className="flex min-w-0 flex-col gap-[3px]">
@@ -79,26 +85,53 @@ const variants: Variant[] = [
           </div>
 
           <div className="flex gap-2.5 border-t border-slate-200 px-5 py-4">
-            <button className="inline-flex flex-1 items-center justify-center gap-[7px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm hover:bg-slate-50">
-              Shelve
-            </button>
-            <button className="inline-flex flex-1 items-center justify-center gap-[7px] rounded-md border border-ink bg-ink px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-slate-800">
-              Acknowledge
-            </button>
+            <button className={`${btn.secondary} flex-1`}>Take out of service</button>
+            <button className={`${btn.primary} flex-1`}>Acknowledge</button>
           </div>
         </div>
       </div>
     ),
-    code: `<div className="fixed inset-0 z-[150] bg-[rgba(15,24,43,0.32)]" />
-<aside className="fixed inset-y-0 right-0 z-[151] flex w-[min(440px,94vw)] flex-col
-  border-l border-slate-200 bg-white shadow-[-12px_0_40px_rgba(0,0,0,0.18)]
-  translate-x-full transition-transform duration-[220ms] data-[open]:translate-x-0">
-  <header className="border-b border-slate-200 px-5 pt-5 pb-4">…</header>
+    code: `/* --banner-bottom = the lower edge of the alarm banner */
+<div className="fixed inset-x-0 bottom-0 top-[var(--banner-bottom)] z-[150] bg-[rgba(15,24,43,0.32)]" />
+<aside role="dialog" aria-labelledby="alarm-title" inert={!open}
+  className="fixed bottom-0 right-0 top-[var(--banner-bottom)] z-[151] flex w-[min(440px,94vw)]
+    flex-col border-l border-slate-200 bg-white shadow-[-12px_0_40px_rgba(0,0,0,0.18)]
+    translate-x-full transition-transform duration-[220ms] data-[open]:translate-x-0">
+  <header className="border-b border-slate-200 px-5 pb-4 pt-5">…</header>
   <div className="flex-1 overflow-y-auto px-5 py-[18px]">…</div>
   <footer className="flex gap-2.5 border-t border-slate-200 px-5 py-4">
-    <button className="flex-1 justify-center">Shelve</button>
-    <button className="flex-1 justify-center">Acknowledge</button>
+    {/* a critical alarm cannot be blocked */}
+    <button className="flex-1">{critical ? "Take out of service" : "Block"}</button>
+    <button className="flex-1">Acknowledge</button>
   </footer>
+</aside>`,
+  },
+  {
+    name: 'Parameter drawer',
+    platform: 'Desktop',
+    description:
+      'On process screens, 412px wide, with tabs for the groups of values.',
+    preview: (
+      <div className="w-[412px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[-12px_0_40px_rgba(0,0,0,0.12)]">
+        <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3">
+          <span className="text-base font-bold text-ink">Tank 4</span>
+          <button aria-label="Close" className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100"><Svg d={icons.x} /></button>
+        </div>
+        <Tabs small fill items={[{ l: 'Oxygen' }, { l: 'Water' }, { l: 'Feeding' }, { l: 'Alarms', n: 1 }]} />
+        <div className="px-4 py-2">
+          {[['Oxygen', '8.4 mg/L'], ['Oxygen setpoint', '8.5 mg/L'], ['Low alarm limit', '7.0 mg/L']].map(([l, v]) => (
+            <div key={l} className="flex items-center justify-between border-b border-slate-100 py-2.5 text-sm text-slate-600 last:border-b-0">
+              {l} <span className="font-mono text-[13px] text-ink">{v}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+    code: `<aside className="fixed bottom-0 right-0 top-[var(--banner-bottom)] w-[412px] border-l
+  border-slate-200 bg-white">
+  <header>Tank 4</header>
+  <Tabs fill small items={sections} />
+  <div className="overflow-y-auto px-4 py-2"><ParamRow /></div>
 </aside>`,
   },
   {
@@ -142,36 +175,36 @@ export default function DrawerPage() {
   return (
     <ComponentDoc
       title="Drawer"
-      intro={
-        <>
-          A right-hand panel for the detail of a selected row. Unlike a dialog it does not demand a
-          decision; the list stays visible behind it, and selecting another row swaps the contents
-          without closing.
-        </>
-      }
+      intro="A panel on the right with the details of one row or one piece of equipment. The page behind stays visible."
       variants={variants}
       ignition={ignitionSpecs.drawer}
       notes={{
         heading: 'Rules',
         items: [
           <>
-            The scrim is lighter than a dialog&rsquo;s (32% against 46%). The list behind it must stay readable.
+            Start the drawer and its dimmed background below the alarm banner. Never cover Acknowledge.
+          </>,
+          <>Only one drawer is open at a time. Choosing another row changes the content of the same drawer.</>,
+          <>
+            Going to another page closes the drawer. If something typed in it is not saved, ask &ldquo;Discard
+            changes?&rdquo; first.
           </>,
           <>
-            It slides on <code className="font-mono text-[12px]">transform</code>, not width or
-            right offset, which keeps the animation smooth.
+            A critical alarm shows &ldquo;Take out of service&rdquo; instead of &ldquo;Block&rdquo;, because critical
+            alarms cannot be blocked.
           </>,
           <>
-            The timeline is a two-column grid with a fixed 62px time gutter, so timestamps align
-            regardless of how long the event text is. The last item&rsquo;s connecting line goes
-            transparent so the thread does not dangle.
+            In the timeline, times have a fixed 62px column, so they line up.
           </>,
-          <>
-            Footer actions stretch to share the width equally; in a 440px panel a right-aligned
-            pair leaves an awkward gap.
-          </>,
+          <>Buttons in the footer share the full width.</>,
         ],
       }}
+      a11y={[
+        <>Focus moves into the drawer when it opens and back to the row when it closes. Esc closes it.</>,
+        <>
+          A closed drawer is <code className="font-mono text-[12px]">inert</code>, so Tab cannot reach it.
+        </>,
+      ]}
     />
   )
 }

@@ -78,7 +78,7 @@ const variants: Variant[] = [
             <span className="text-[13px] text-slate-600">{label}</span>
             <div
               className={`flex items-center gap-0.5 rounded-md border bg-white p-[3px] ${
-                focus ? 'border-primary shadow-[0_0_0_3px_var(--color-primary-bg)]' : 'border-slate-300'
+                focus ? 'border-focus-ring shadow-[0_0_0_1px_var(--color-focus-ring)]' : 'border-input-border'
               }`}
             >
               <button className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink">
@@ -97,8 +97,8 @@ const variants: Variant[] = [
         ))}
       </div>
     ),
-    code: `<div className="flex items-center gap-0.5 rounded-md border border-slate-300 bg-white p-[3px]
-  focus-within:border-primary focus-within:shadow-[0_0_0_3px_var(--color-primary-bg)]">
+    code: `<div className="flex items-center gap-0.5 rounded-md border border-input-border bg-white p-[3px]
+  focus-within:border-focus-ring focus-within:shadow-[0_0_0_1px_var(--color-focus-ring)]">
   <button className="h-[30px] w-[30px] rounded-sm text-slate-500 hover:bg-slate-100"><MinusIcon /></button>
   <input className="w-[58px] bg-transparent text-center text-[15px] font-bold outline-none" />
   <button className="h-[30px] w-[30px] …"><PlusIcon /></button>

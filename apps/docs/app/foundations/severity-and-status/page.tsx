@@ -42,13 +42,13 @@ const levels = [
 const states = [
   ['U', 'Unack', 'Active, not yet acknowledged', 'bg-critical-bg text-critical-text'],
   ['A', 'Ack', 'Active, acknowledged by an operator', 'bg-slate-100 text-slate-600'],
-  ['R', 'RTN', 'Returned to normal, not yet acknowledged', 'bg-warning-bg text-warning-text'],
+  ['R', 'RTN', 'Back to normal, not yet acknowledged', 'bg-slate-100 text-slate-600'],
   ['N', 'Normal', 'Inactive and acknowledged', 'bg-success-bg text-success-text'],
 ]
 
 const suppression = [
-  ['S', 'Shelved', 'Operator-suppressed with an expiry', 'bg-warning-bg text-warning-text'],
-  ['O', 'Out of service', 'Maintenance-suppressed, needs a work order', 'bg-slate-100 text-slate-600'],
+  ['B', 'Blocked', 'Turned off by an operator for a set time', 'bg-slate-100 text-slate-600'],
+  ['M', 'OOS', 'Out of service for maintenance, until someone returns it', 'bg-slate-100 text-slate-600'],
 ]
 
 export default function SeverityAndStatusPage() {
@@ -169,10 +169,9 @@ export default function SeverityAndStatusPage() {
       </div>
 
       {/* ── Suppression ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Suppression</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Blocked and out of service</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Separate from the state. A shelved alarm that is still active is <em>both</em> shelved
-        and unacknowledged; showing only the suppression hides a live process condition.
+        Shown beside the state. A blocked alarm can still be active, so show both tags.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {suppression.map(([g, l, d, cls]) => (

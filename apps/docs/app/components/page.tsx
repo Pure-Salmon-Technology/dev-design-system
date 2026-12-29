@@ -12,11 +12,11 @@ const allGroups: { group: string; items: Entry[] }[] = [
   {
     group: 'Actions & input',
     items: [
-      { name: 'Button', href: '/components/button', description: 'Primary, secondary, ghost and danger.', platform: 'Both' },
-      { name: 'Input', href: '/components/input', description: 'Text fields, search and textareas.', platform: 'Both' },
+      { name: 'Button', href: '/components/button', description: 'Primary, secondary, danger, busy and blocked.', platform: 'Both' },
+      { name: 'Input', href: '/components/input', description: 'Text, numbers, dates and search.', platform: 'Both' },
       { name: 'Select', href: '/components/select', description: ifMobile('Dropdowns, stacked lists and the mobile option sheet.', 'Dropdowns and stacked lists.'), platform: 'Both' },
-      { name: 'Checkbox & radio', href: '/components/checkbox', description: 'Multi- and single-select, including indeterminate.', platform: 'Both' },
-      { name: 'Toggle switch', href: '/components/toggle-switch', description: 'Settings that apply immediately.', platform: 'Both' },
+      { name: 'Checkbox & radio', href: '/components/checkbox', description: 'Pick any number, or exactly one.', platform: 'Both' },
+      { name: 'Switch', href: '/components/toggle-switch', description: 'Settings that change at once, and the info tip.', platform: 'Both' },
       { name: 'Stepper', href: '/components/stepper', description: 'Setpoints and alarm limits, with range and history.', platform: 'Both' },
     ],
   },
@@ -34,7 +34,7 @@ const allGroups: { group: string; items: Entry[] }[] = [
       { name: 'Badge', href: '/components/badge', description: 'Severity, status and count badges.', platform: 'Both' },
       { name: 'Status dot', href: '/components/status-dot', description: '9px marks, connection pills and row rails.', platform: 'Both' },
       { name: 'Tag', href: '/components/tag', description: 'Mono equipment tags, readings and durations.', platform: 'Both' },
-      { name: 'State tag', href: '/components/state-tag', description: 'ISA-18.2 lifecycle and suppression states.', platform: 'Both' },
+      { name: 'State tag', href: '/components/state-tag', description: 'Unacknowledged, acknowledged, blocked and more.', platform: 'Both' },
     ],
   },
   {
@@ -49,22 +49,22 @@ const allGroups: { group: string; items: Entry[] }[] = [
   {
     group: 'Navigation',
     items: [
-      { name: 'Top bar', href: '/components/top-bar', description: 'Scope, page title, search and site status.', platform: 'Both' },
+      { name: 'Top bar', href: '/components/top-bar', description: 'Area, page title, search and alarm counts.', platform: 'Both' },
       { name: 'Sidebar', href: '/components/sidebar', description: 'The dark navigation rail, expanded and collapsed.', platform: 'Desktop' },
       { name: 'Tab bar', href: '/components/tab-bar', description: 'Bottom destinations and segmented controls.', platform: 'Mobile' },
       { name: 'Page header', href: '/components/page-header', description: 'Summary, controls and tab strip.', platform: 'Both' },
       { name: 'Quick links', href: '/components/quick-links', description: 'Signposts with a subtitle.', platform: 'Both' },
-      { name: 'Command palette', href: '/components/command-palette', description: 'Keyboard-first navigation, ⌘K.', platform: 'Desktop' },
+      { name: 'Search', href: '/components/command-palette', description: 'Find a screen, tank or tag. Ctrl K.', platform: 'Desktop' },
     ],
   },
   {
     group: 'Data',
     items: [
-      { name: 'Filter tabs', href: '/components/filter-tabs', description: 'Switch which slice of a dataset is shown.', platform: 'Both' },
-      { name: 'Filter chips', href: '/components/filter-chips', description: 'Applied filters, visible and dismissible.', platform: 'Both' },
+      { name: 'Tabs', href: '/components/filter-tabs', description: 'Tabs and the segmented control.', platform: 'Both' },
+      { name: 'Filter chips', href: '/components/filter-chips', description: 'The priority filter, and filters that can be removed.', platform: 'Both' },
       { name: 'List row', href: '/components/list-row', description: ifMobile('The mobile equivalent of a table row.', 'A row that opens more detail.'), platform: 'Both' },
       { name: 'Param row', href: '/components/param-row', description: 'One editable process value.', platform: 'Both' },
-      { name: 'Data table', href: '/components/data-table', description: 'Dense tabular data with density and overflow rules.', platform: 'Desktop' },
+      { name: 'Data table', href: '/components/data-table', description: 'Regular, compact and striped tables.', platform: 'Desktop' },
       { name: 'Pagination', href: '/components/pagination', description: ifMobile('Pager on desktop, load-more on mobile.', 'Page numbers and rows per page.'), platform: 'Both' },
       { name: 'Sparkline', href: '/components/sparkline', description: 'A word-sized trace beside a value.', platform: 'Both' },
       { name: 'Trend chart', href: '/components/trend-chart', description: 'History with a scale and thresholds.', platform: 'Both' },
@@ -74,7 +74,7 @@ const allGroups: { group: string; items: Entry[] }[] = [
   {
     group: 'Overlays',
     items: [
-      { name: 'Dialog', href: '/components/dialog', description: 'Modal that collects a decision.', platform: 'Desktop' },
+      { name: 'Dialog', href: '/components/dialog', description: 'Confirmations, Confirm changes and Block alarm.', platform: 'Desktop' },
       { name: 'Drawer', href: '/components/drawer', description: 'Right-hand detail panel.', platform: 'Desktop' },
       { name: 'Bottom sheet', href: '/components/bottom-sheet', description: 'The mobile dialog, plus centred confirms.', platform: 'Mobile' },
       { name: 'Toast', href: '/components/toast', description: 'Short confirmation, with Undo where possible.', platform: 'Both' },

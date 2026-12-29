@@ -25,7 +25,11 @@ export type TemplateSpecProps = {
   watchFor: ReactNode[]
 }
 
-const label = (slug: string) =>
+/** Pages whose name differs from their address. */
+const NAMES: Record<string, string> = { 'filter-tabs': 'Tabs', 'toggle-switch': 'Switch', 'command-palette': 'Search', 'scada-symbols': 'SCADA symbols' }
+
+export const pageName = (slug: string) =>
+  NAMES[slug] ??
   slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
 
 export default function TemplateSpec({
@@ -59,7 +63,7 @@ export default function TemplateSpec({
           Components it is built from
         </p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
-          Build these first; each page carries its style-class JSON and view JSON.
+          Build these first. Each page has the code to copy into Ignition.
         </p>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {uses.map((slug) => (
@@ -68,7 +72,7 @@ export default function TemplateSpec({
               href={`/components/${slug}`}
               className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-ink"
             >
-              {label(slug)}
+              {pageName(slug)}
             </Link>
           ))}
         </div>
@@ -99,14 +103,13 @@ export default function TemplateSpec({
           ))}
         </div>
         <p className="mt-2 text-[12px] leading-relaxed text-slate-500">
-          The full ladder, and the five rules behind it, are on{' '}
+          All widths are on{' '}
           <Link
             href="/patterns/responsive-and-reflow"
             className="font-semibold text-primary-text hover:underline"
           >
             Responsive &amp; reflow
-          </Link>
-          . Breakpoints are shared across the console; never invent a per-screen one.
+          </Link>. Use the same widths on every screen.
         </p>
 
         {/* ── Watch for ── */}

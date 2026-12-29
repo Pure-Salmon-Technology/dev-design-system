@@ -1,23 +1,28 @@
+import { Rules } from '../../../components/njord-shell'
 import { Mobile, ifMobile } from '../../../components/scope'
 
 const rules = [
-  { n: '1', t: 'The shell is fluid', d: 'No fixed app width. Gutters and gaps scale with the viewport via clamp(), so the layout grows continuously rather than jumping at breakpoints.' },
-  { n: '2', t: 'Card fields add and drop columns', d: 'auto-fit + minmax() with a real minimum. A grid re-columns instead of shrinking its contents.' },
-  { n: '3', t: 'Workspaces keep an asymmetric 2-pane grid', d: 'Chart + pens: a flexible main pane and a clamped side rail, stacking at one shared breakpoint (1180px) rather than each screen picking its own.' },
-  { n: '4', t: 'Divider borders become 1px gaps', d: 'Inside wrapping grids the hairlines are gaps with a ring on each cell, so a wrapped row never shows an orphaned rule and an empty track still reads as card surface.' },
-  { n: '5', t: 'Overflow is contained by the card that owns it', d: 'A wide table scrolls inside its own wrapper. The page never scrolls sideways, and no column is ever hidden.' },
+  { n: '1', t: 'No fixed page width', d: 'The page uses the whole window. Margins grow a little on wide screens.' },
+  { n: '2', t: 'Cards keep their size, the number of columns changes', d: 'When there is less room, show fewer cards on each row. Do not make the cards or their text smaller.' },
+  { n: '3', t: 'Two columns become one', d: 'Screens with two columns stack below 1180px. All screens use the same limit.' },
+  { n: '4', t: 'A wide table scrolls inside its card', d: 'The page itself never scrolls sideways. Filters and buttons stay still when the table scrolls.' },
 ]
 
 const breakpoints = [
-  ['1400 / 1100', 'Consumption card grids step 4 → 3 → 2 columns'],
-  ['1240', 'Top bar drops the search label and ⌘K keycap'],
-  ['1180', 'Two-pane workspaces stack · 4-up KPI rows split 2×2 · filter-group dividers hide'],
-  ['1120', 'Data entry stacks; the location tree flows at full height'],
-  ['1080', 'Top bar drops the crumb trail and the clock'],
-  ['980', 'Alarm ribbon actions move to their own row'],
-  ['900', 'Floating windows dock to full screen'],
-  ['820', 'Top bar wraps to two rows'],
-  ['700', 'Dialogs go full width; footer buttons stretch'],
+  ['1760', 'Alarm register numbers are in one row from this width, otherwise 3 + 3'],
+  ['1500', 'Alarm row buttons show only icons'],
+  ['1440', 'With the menu open, the tag in alarm tables moves under the area'],
+  ['1400 / 1100', 'Consumption cards go to 3, then 2 columns'],
+  ['1366', 'The clock is hidden on process screens'],
+  ['1240', 'Search in the top bar becomes an icon'],
+  ['1200', 'The tag in alarm tables is always under the area'],
+  ['1180', 'Two columns stack. Four number cards go 2 × 2. The page title is hidden on process screens'],
+  ['1120', 'Data entry stacks, with the list of places on top'],
+  ['1080', 'The menu closes to 72px. The clock and the tab name in the top bar are hidden'],
+  ['980', 'The banner buttons move to their own row'],
+  ['900', 'The trend and report windows fill the screen, below the alarm banner'],
+  ['820', 'The top bar can use two rows'],
+  ['700', 'Dialogs use the full width'],
 ]
 
 export default function ResponsiveAndReflowPage() {
@@ -32,8 +37,8 @@ export default function ResponsiveAndReflowPage() {
         )}
       </p>
 
-      {/* Five rules */}
-      <h2 className="mt-10 text-base font-bold text-ink">The five rules</h2>
+      {/* Rules */}
+      <h2 className="mt-10 text-base font-bold text-ink">Four rules</h2>
       <div className="mt-5 space-y-3">
         {rules.map(({ n, t, d }) => (
           <div key={n} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5">
@@ -49,25 +54,23 @@ export default function ResponsiveAndReflowPage() {
       </div>
 
       {/* Reflow demo */}
-      <h2 className="mt-10 text-base font-bold text-ink">Columns, not squeeze</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Fewer columns, same card size</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        The same KPI row at three pane widths. Cards keep their density and the grid changes how
-        many fit.
+        The same number cards at two widths.
       </p>
       <div className="mt-5 space-y-4">
         {[
-          { w: 'w-full', label: '4 columns' },
-          { w: 'w-[68%]', label: '2 columns (4-up splits 2×2)' },
-          { w: 'w-[36%]', label: '1 column' },
-        ].map(({ w, label }) => (
+          { w: 'w-full', cols: 'grid-cols-4', label: '1180px and wider: 4 columns' },
+          { w: 'w-[60%]', cols: 'grid-cols-2', label: 'Below 1180px: 2 columns' },
+        ].map(({ w, cols, label }) => (
           <div key={label}>
             <p className="mb-1.5 font-mono text-[11px] text-slate-400">{label}</p>
             <div className={`${w} rounded-lg border border-slate-200 bg-slate-50 p-2.5`}>
-              <div className="grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))]">
-                {['Active', 'Unacked', 'Flow', 'Feed'].map((l) => (
+              <div className={`grid gap-2 ${cols}`}>
+                {[['Min O₂ sat', '80.7', '%'], ['Tanks in operation', '29', 'of 30'], ['Max TAN', '0.62', 'mg/L'], ['Max turbidity', '0.45', 'NTU']].map(([l, v, u]) => (
                   <div key={l} className="rounded-lg border border-slate-200 bg-white px-3 py-2.5">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.8px] text-slate-400">{l}</p>
-                    <p className="mt-1.5 font-mono text-base text-ink tabular-nums">284</p>
+                    <p className="truncate text-[10px] font-bold uppercase tracking-[0.6px] text-primary-text">{l}</p>
+                    <p className="mt-1.5 font-mono text-base text-ink tabular-nums">{v} <span className="font-sans text-xs text-slate-600">{u}</span></p>
                   </div>
                 ))}
               </div>
@@ -77,10 +80,9 @@ export default function ResponsiveAndReflowPage() {
       </div>
 
       {/* Breakpoints */}
-      <h2 className="mt-10 text-base font-bold text-ink">Where things actually change</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">What changes at each width</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        Breakpoints exist, but only for things a clamp cannot express: shedding chrome, stacking a
-        workspace, reordering a grid.
+        Window width in px. Each change happens below the number, unless it says otherwise.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {breakpoints.map(([px, what]) => (
@@ -115,7 +117,7 @@ export default function ResponsiveAndReflowPage() {
               ['Data table', 'One card per row'],
               ['Dialog', 'Bottom sheet (centred pop for confirms)'],
               ['Right drawer', 'Pushed detail screen'],
-              ['Command palette (⌘K)', 'Search bottom sheet'],
+              ['Search (Ctrl K)', 'Search bottom sheet'],
               ['SCADA mimic', 'Status line + list of readings'],
               ['Row action buttons', 'Swipe-to-acknowledge + detail actions'],
               ['Numbered pagination', 'Load more'],
@@ -130,45 +132,30 @@ export default function ResponsiveAndReflowPage() {
       </div>
       </Mobile>
 
-      <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Traps</p>
-        <ul className="mt-3 space-y-2">
-          {[
-            <>
-              <strong className="font-semibold text-ink">Draw a process diagram once.</strong> A phone shows the same diagram as the control room.
-              <Mobile> The phone opens its own equipment screen instead of the desktop control dialog.</Mobile>
-            </>,
-            <>
-              <strong className="font-semibold text-ink">Do not use a Pan / Inspect switch on touch screens.</strong> Drag moves the diagram; a tap that moves less than ~8px picks the
-              nearest target within ~26px. Do not use enlarged hit areas: they overlap when zoomed
-              out and select the wrong machine.
-            </>,
-            <>
-              The scroll owner must not also hold the card&rsquo;s controls. Making the card scroll
-              takes the filter chips and bulk bar sideways with the table.
-            </>,
-            <>
-              Never solve table overflow with{' '}
-              <code className="font-mono text-[12px]">display: block</code>; it makes the inner
-              table box shrink-to-fit, so a fixed-width table stops short of the card edge.
-            </>,
-            <>
-              Bars with a title and actions must wrap, and the label side needs a real{' '}
-              <code className="font-mono text-[12px]">flex-basis</code>. Otherwise the text side
-              collapses to a sliver and breaks one word per line.
-            </>,
-            <>
-              A tab strip can overflow a narrow <em>pane</em> on a wide <em>viewport</em>: an
-              expanded sidebar on a tablet is enough. Fluid wrapping, not a media query.
-            </>,
-          ].map((item, i) => (
-            <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
-              <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Rules
+        title="Common mistakes"
+        items={[
+          <>
+            Making a separate process drawing for small screens. Use the same drawing everywhere, and let
+            it scroll.
+            <Mobile> The phone opens its own equipment screen instead of the desktop control dialog.</Mobile>
+          </>,
+          <>
+            Adding a switch between moving and selecting on touch screens. Dragging moves the drawing, and a
+            tap opens the nearest equipment.
+          </>,
+          <>
+            Making large invisible click areas on a drawing. They overlap when it is zoomed out, and the
+            wrong machine opens.
+          </>,
+          <>Hiding a column in a table without showing its value somewhere else in the row.</>,
+          <>Letting a title shrink to one word on each line. Move the buttons to the next row instead.</>,
+          <>
+            Checking only the window width. An open menu takes 240px, so a card can be narrow on a wide
+            screen.
+          </>,
+        ]}
+      />
     </div>
   )
 }

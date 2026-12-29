@@ -20,6 +20,8 @@ const toneClass: Record<Tone, string> = {
   warn: 'bg-warning-bg text-warning-text',
 }
 
+const toneName: Record<Tone, string> = { info: 'blue', neutral: 'grey', good: 'green', warn: 'orange' }
+
 const reasons: {
   key: string
   when: string
@@ -33,23 +35,23 @@ const reasons: {
     when: 'Nothing exists yet',
     icon: 'inbox',
     tone: 'info',
-    action: 'The primary action that creates the first one',
+    action: 'A button that creates the first one',
     glyph: <path d="M4 13h4l1 3h6l1-3h4M4 13 6 5h12l2 8v6H4v-6Z" />,
   },
   {
     key: 'filtered',
-    when: 'A filter excludes everything',
+    when: 'A filter hides everything',
     icon: 'filter-x',
     tone: 'neutral',
-    action: 'Clear filters · never a create action',
+    action: 'Clear filters. Never a button that creates something',
     glyph: <path d="M3 4h18l-7 8v6l-4 2v-8L3 4ZM17 15l4 4M21 15l-4 4" />,
   },
   {
     key: 'search',
-    when: 'A query excludes everything',
+    when: 'A search finds nothing',
     icon: 'search-x',
     tone: 'neutral',
-    action: 'Echo the query in the title, offer Clear search',
+    action: 'Show the search text in the title, and offer Clear search',
     glyph: <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM21 21l-4.35-4.35M9 9l4 4M13 9l-4 4" />,
   },
   {
@@ -57,7 +59,7 @@ const reasons: {
     when: 'Nothing is wrong',
     icon: 'check-circle-2',
     tone: 'good',
-    action: 'None · this is good news',
+    action: 'None. This is good news',
     glyph: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -67,10 +69,10 @@ const reasons: {
   },
   {
     key: 'blocked',
-    when: 'Not permitted, or switched off',
+    when: 'No permission, or turned off',
     icon: 'lock',
     tone: 'warn',
-    action: 'None · say who can change it',
+    action: 'None. Say who can change it',
     glyph: (
       <>
         <rect x="4" y="10" width="16" height="10" rx="2" />
@@ -80,7 +82,7 @@ const reasons: {
   },
   {
     key: 'error',
-    when: 'The fetch failed',
+    when: 'The data could not be loaded',
     icon: 'alert-triangle',
     tone: 'warn',
     action: 'Retry',
@@ -97,24 +99,24 @@ const sizes = [
 
 const loading = [
   {
-    band: 'Under ~1s',
+    band: 'Under 1 s',
     show: 'Nothing',
-    why: 'Too short to need an indicator.',
+    why: 'It is too short to notice.',
   },
   {
-    band: '1–2s',
-    show: 'Spinner in the pressed control',
-    why: 'The feedback belongs where the click happened. The button keeps its label, gains aria-busy, and its leading icon is swapped for the spinner; so it never changes width under the cursor.',
+    band: '1–2 s',
+    show: 'A spinner in the button that was clicked',
+    why: 'The button keeps its text and width.',
   },
   {
-    band: 'Over ~2s, total unknown',
-    show: 'Skeleton in the shape of the content',
-    why: 'The operator can start reading the layout before the data lands.',
+    band: 'Over 2 s, total unknown',
+    show: 'Grey shapes where the content will be',
+    why: 'The page does not jump when the data arrives.',
   },
   {
-    band: 'Over ~2s, total known',
-    show: 'Determinate bar + Cancel',
-    why: 'A long job must be interruptible, and the percentage must be the true ratio of work completed.',
+    band: 'Over 2 s, total known',
+    show: 'A progress bar with a percentage, and Cancel',
+    why: 'The user can see how long is left, and can stop it.',
   },
 ]
 
@@ -147,26 +149,15 @@ export default function StatesPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Empty &amp; loading states</h1>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-slate-500">
-        Every surface that can hold data can also be empty, and there are six different reasons for
-        it. One &ldquo;No data&rdquo; message for all of them would hide the difference between a
-        quiet plant and a broken query. Use one component, in four sizes.
+        What to show when there is nothing to show, or when data is still loading. Always say why it is
+        empty, because what the user should do next depends on it.
       </p>
 
-      <div className="mt-6 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
-        These are <strong className="font-semibold text-ink">behavioural</strong> rules: which
-        state to show, when, and what it may offer. Geometry and colour come from the tokens. For
-        the markup of a single instance see{' '}
-        <Link href="/components/empty-state" className="font-semibold text-primary-text hover:underline">
-          Components → Empty state
-        </Link>
-        .
-      </div>
-
       {/* ── Anatomy ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">One anatomy</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">What it looks like</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Vertical and centred: icon tile → title → one line of body → optional actions. Body copy is
-        capped at 360px with <C>text-wrap: pretty</C>; the icon tile takes <C>radius-lg</C>.
+        An icon, a title, one line of text and, when it helps, a button. For the code, see{' '}
+        <Link href="/components/empty-state" className="font-semibold text-primary-text hover:underline">Empty state</Link>.
       </p>
       <div className="mt-5 rounded-xl border border-slate-200 bg-white p-8">
         <div className="flex flex-col items-center gap-[14px] text-center">
@@ -184,9 +175,7 @@ export default function StatesPage() {
       {/* ── Sizes ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Four sizes</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Picked by the container. Note that{' '}
-        <C>row</C> is the odd one: no tile, and laid out <strong>horizontally</strong> so it sits
-        inside a table body without breaking the grid.
+        Choose by the space it fills. The row size is one line, without a tile, so it fits in a table.
       </p>
       <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full min-w-[600px] border-collapse">
@@ -228,27 +217,15 @@ export default function StatesPage() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-[12px] leading-relaxed text-slate-500">
-        Every number here is on the spacing scale: <C>sp-72</C>, <C>sp-56</C>, <C>sp-48</C>,{' '}
-        <C>sp-24</C>, <C>sp-20</C>, <C>sp-14</C>, <C>sp-12</C>, <C>sp-10</C>. See{' '}
-        <Link href="/foundations/spacing" className="font-semibold text-primary-text hover:underline">
-          Spacing
-        </Link>
-        .
-      </p>
-
       {/* ── Inline tier ── */}
-      <h3 className="mt-8 text-sm font-bold text-ink">Below the four: the inline tier</h3>
+      <h3 className="mt-8 text-sm font-bold text-ink">In menus and small panels</h3>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        A single muted line (no tile, no title, no action) for a dropdown, popover or sub-panel
-        where a full empty state would dominate its container. It is a{' '}
-        <strong>separate component</strong>, not a fifth size: nothing about it is configurable
-        except alignment.
+        Use one grey line, without icon, title or button.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.8px] text-slate-400">
-            Centred: default
+            Centred, normal
           </p>
           <div className="rounded-lg border border-slate-200 px-[14px] py-3 text-center text-xs text-slate-500">
             No matching parameters
@@ -256,7 +233,7 @@ export default function StatesPage() {
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.8px] text-slate-400">
-            Left; for left-aligned lists
+            Left, in lists
           </p>
           <div className="rounded-lg border border-slate-200 px-[2px] py-2.5 pl-3 text-xs text-slate-500">
             No one assigned
@@ -267,9 +244,8 @@ export default function StatesPage() {
       {/* ── Reasons ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Six reasons</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        The reason decides the icon, the tone and the action offered. Tone
-        paints <strong>only the icon tile</strong>; the title and body stay neutral, so an empty
-        state can never be mistaken for an alarm.
+        The reason decides the icon, the colour of the icon tile and the button. Title and text are always
+        grey and black, so they do not look like an alarm.
       </p>
       <div className="mt-5 space-y-3">
         {reasons.map(({ key, when, icon, tone, action, glyph }) => (
@@ -284,7 +260,7 @@ export default function StatesPage() {
                 <p className="text-sm font-semibold text-ink">{when}</p>
               </div>
               <p className="mt-1 text-[12px] text-slate-500">
-                <span className="font-mono">{icon}</span> · tone {tone}
+                <span className="font-mono">{icon}</span> · {toneName[tone]}
               </p>
               <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
                 <span className="font-semibold text-ink">Action: </span>
@@ -298,29 +274,19 @@ export default function StatesPage() {
       {/* ── The resolved rule ── */}
       <div className="mt-5 rounded-xl border border-critical-mid bg-critical-bg p-5">
         <p className="text-sm font-semibold text-critical-text">
-          The <code className="font-mono">resolved</code> rule, safety-relevant
+          Never say &ldquo;No active alarms&rdquo; when a filter is on
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-critical-text">
-          <strong className="font-semibold">
-            <code className="font-mono">resolved</code> is only legal when nothing is narrowing the
-            list.
-          </strong>{' '}
-          On any view with a search box or filter chips the reason must be computed, never
-          hard-coded:
+          The alarms may only be hidden by the filter. On any list with a search field or filters, work out the
+          reason in code:
         </p>
         <CodeBlock code={`reason = q ? "search" : filter ? "filtered" : "resolved"`} />
-        <p className="mt-3 text-[13px] leading-relaxed text-critical-text">
-          Otherwise a search with no matches can show &ldquo;No standing alarms&rdquo; while alarms
-          are active. A view may only hard-code{' '}<code className="font-mono">resolved</code> if it has no filter
-          input at all.
-        </p>
       </div>
 
       {/* ── Loading ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Loading, by duration</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Loading</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Which indicator to show is decided by how long the work takes, not by preference. Measure
-        first.
+        How long it takes decides what to show. Measure it first.
       </p>
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {loading.map(({ band, show, why }, i) => (
@@ -336,12 +302,12 @@ export default function StatesPage() {
         ))}
       </div>
 
-      <h3 className="mt-8 text-sm font-bold text-ink">How each one is drawn</h3>
+      <h3 className="mt-8 text-sm font-bold text-ink">Measurements</h3>
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {[
-          ['Skeleton', 'slate-100 fill, radius-sm, a 1.4s sweep of surface at 70% alpha. Disabled under prefers-reduced-motion. Variants: text (lines of varied width, 12px tall, 10px apart), block, chart (bar silhouette on a hairline baseline), table (rows on hairlines).'],
-          ['Spinner', '2px ring in currentColor over a 25%-alpha track, 700ms linear; 2.4s under reduced motion.'],
-          ['Progress', 'Label (body-strong) and percentage (mono 12px, tabular) on one row; 6px track in slate-100 with a primary fill; a sub-line (small, slate-500) stating the real counts; Cancel right-aligned. The indeterminate variant is a 32% band sliding on 1.1s.'],
+          ['Skeleton', 'slate-100 shapes with a light sweep every 1.4 s. No sweep when the user has turned off animations. Shapes for text, block, chart and table.'],
+          ['Spinner', 'A 2px ring in the text colour, one turn in 700 ms. With animations turned off, one turn in 2.4 s.'],
+          ['Progress', 'Label and percentage on one line, a 6px bar under it, then a line with the real numbers and Cancel on the right.'],
         ].map(([name, spec], i) => (
           <div key={name} className={`px-5 py-4 ${i > 0 ? 'border-t border-slate-100' : ''}`}>
             <p className="text-[13px] font-semibold text-ink">{name}</p>
@@ -350,45 +316,44 @@ export default function StatesPage() {
         ))}
       </div>
       <p className="mt-3 text-[12px] leading-relaxed text-slate-500">
-        The loop durations are tokens: <C>d-shimmer</C>, <C>d-spin</C>, <C>d-spin-reduced</C>,{' '}
+        The times are tokens: <C>d-shimmer</C>, <C>d-spin</C>, <C>d-spin-reduced</C>,{' '}
         <C>d-indeterminate</C>; see{' '}
         <Link href="/styles/motion" className="font-semibold text-primary-text hover:underline">
           Motion
         </Link>
-        . The ~1s and ~2s thresholds are perception boundaries, not token values.
+        .
       </p>
 
       <div className="mt-4 rounded-xl border border-critical-mid bg-critical-bg p-5">
-        <p className="text-sm font-semibold text-critical-text">Progress is never faked</p>
+        <p className="text-sm font-semibold text-critical-text">Never fake progress</p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-critical-text">
-          A determinate bar must be driven by real work done in real chunks, so the percentage is the
-          true ratio of work completed and Cancel genuinely stops it. Never animate a bar that does not follow real progress. <strong className="font-semibold">If the total is unknown, use a
-          skeleton, not a bar.</strong> Cancelling must leave nothing written, and say so.
+          The percentage must show how much is really done, and Cancel must really stop the work. If the total
+          is not known, use grey shapes instead of a bar. After Cancel, save nothing, and say so.
         </p>
       </div>
 
       {/* ── Copy ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">Copy</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Text</h2>
       <div className="mt-4 rounded-xl border border-slate-200 bg-white p-5">
         <ul className="space-y-2">
           {[
             <>
-              Titles state the condition. Sentence case, no full stop:{' '}
+              The title says what the state is. No full stop:{' '}
               <em>&ldquo;No trend groups yet&rdquo;</em>.
             </>,
             <>
-              Body is one line, imperative where an action follows:{' '}
+              The text is one line and says what to do:{' '}
               <em>
-                &ldquo;Plot the parameters you analyse together, then save them as a group&rdquo;
+                &ldquo;Plot parameters together, then save them as a group&rdquo;
               </em>
               .
             </>,
             <>
-              Loading copy names the work and its size:{' '}
-              <em>&ldquo;Sampling 3 signals over the last 7 d&rdquo;</em>. Never a bare
+              Say what is loading and how much:{' '}
+              <em>&ldquo;Loading 3 signals for the last 7 days&rdquo;</em>. Do not write only
               &ldquo;Loading…&rdquo;.
             </>,
-            <>No exclamation marks, no apology, no emoji.</>,
+            <>No exclamation marks, apologies or emoji.</>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
               <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
@@ -403,31 +368,18 @@ export default function StatesPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
         <ul className="mt-3 space-y-2">
           {[
+            <>Put instructions in the empty state, not above the finished screen. They go away when there is data.</>,
+            <>Use the same component everywhere.</>,
             <>
-              <strong className="font-semibold text-ink">Instructions belong in the empty state,
-              not above the working screen.</strong> They then disappear when there is data to show.
+              &ldquo;No trend groups yet&rdquo; and &ldquo;No trend groups match&rdquo; are different. Do not use one
+              text for both.
             </>,
             <>
-              One shared implementation. Nothing else may define its own empty-state or loading
-              shape.
+              Offer a create button only when nothing exists yet. On a filtered list, the user could create
+              something that is already there.
             </>,
-            <>
-              Never merge <C>empty</C> and <C>filtered</C>{' '}into one message. &ldquo;No trend
-              groups&rdquo; and &ldquo;No trend groups match&rdquo; need different copy and different
-              actions, and merging them strands whoever filtered too hard.
-            </>,
-            <>
-              Only <C>empty</C> offers a create action. Offering one on a filtered list invites a
-              duplicate record.
-            </>,
-            <>
-              An em-dash in an empty table <em>cell</em> is not an empty state; that is a missing
-              value, not a missing set. Leave it alone.
-            </>,
-            <>
-              A table&rsquo;s empty state is the{' '}<C>row</C> size, spanning all columns; never a
-              floating block that detaches from the header.
-            </>,
+            <>In a table, use the row size across all columns, and keep the header.</>,
+            <>A dash in one table cell means that one value is missing. That is not an empty state.</>,
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
               <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />

@@ -1,48 +1,48 @@
 import ComponentDoc, { type Variant } from '../../../components/ComponentDoc'
 import { ignitionSpecs } from '../../../components/ignition-specs'
+import { btn } from '../../../components/demo'
 import { Mobile, ifMobile, mobileItems } from '../../../components/scope'
+
+const Spinner = () => (
+  <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white motion-reduce:animate-none" />
+)
+const Tip = ({ children }: { children: string }) => (
+  <span className="rounded-md bg-ink px-2.5 py-1.5 text-xs font-medium text-white">{children}</span>
+)
 
 const variants: Variant[] = [
   {
     name: 'Primary',
     platform: 'Desktop',
-    description:
-      'The committing action. Dark ink, not brand cyan: cyan is reserved for links, focus and selection. One per view.',
-    preview: (
-      <button className="inline-flex items-center gap-[7px] rounded-md border border-ink bg-ink px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-slate-800">
-        Acknowledge
-      </button>
-    ),
-    code: `<button className="inline-flex items-center gap-[7px] rounded-md border border-ink
-  bg-ink px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-slate-800">
-  Acknowledge
+    description: 'The main action. Use one per view or dialog. The label is a verb, and there is no icon.',
+    preview: <button className={btn.primary}>Save note</button>,
+    code: `<button className="inline-flex items-center gap-2 rounded-md border border-ink bg-ink px-3.5 py-2
+  text-sm font-semibold text-white hover:bg-slate-800">
+  Save note
 </button>`,
   },
   {
     name: 'Secondary',
     platform: 'Desktop',
-    description: 'Supporting actions beside a primary. White surface, strong border, 1px lift.',
+    description: 'Everything else that needs a visible button, such as Cancel beside a primary.',
     preview: (
-      <button className="inline-flex items-center gap-[7px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm transition-colors hover:bg-slate-50">
-        Export
-      </button>
+      <div className="flex gap-2.5">
+        <button className={btn.secondary}>Cancel</button>
+        <button className={btn.secondary}>Export</button>
+      </div>
     ),
-    code: `<button className="inline-flex items-center gap-[7px] rounded-md border border-slate-300
-  bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm hover:bg-slate-50">
+    code: `<button className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5
+  py-2 text-sm font-semibold text-ink shadow-sm hover:bg-slate-50">
   Export
 </button>`,
   },
   {
     name: 'Ghost',
     platform: 'Desktop',
-    description: 'Low-emphasis actions in toolbars and dense chrome. No border until hover.',
-    preview: (
-      <button className="inline-flex items-center gap-[7px] rounded-md border border-transparent px-3.5 py-2 text-[13px] font-semibold text-slate-600 transition-colors hover:bg-slate-100">
-        Columns
-      </button>
-    ),
-    code: `<button className="inline-flex items-center gap-[7px] rounded-md border border-transparent
-  px-3.5 py-2 text-[13px] font-semibold text-slate-600 hover:bg-slate-100">
+    description: 'For less important actions in toolbars. No border.',
+    preview: <button className={btn.ghost}>Columns</button>,
+    code: `<button className="inline-flex items-center gap-2 rounded-md border border-transparent px-3.5 py-2
+  text-sm font-semibold text-slate-600 hover:bg-slate-100">
   Columns
 </button>`,
   },
@@ -50,59 +50,80 @@ const variants: Variant[] = [
     name: 'Danger',
     platform: 'Desktop',
     description:
-      'Destructive or irreversible actions: disabling an alarm, taking equipment out of service.',
+      'Used in confirmation dialogs: for deleting, and for Stop and Switch to manual, which affect the process at once.',
     preview: (
-      <button className="inline-flex items-center gap-[7px] rounded-md border border-critical bg-critical px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#D8332E]">
-        Take out of service
-      </button>
+      <div className="flex gap-2.5">
+        <button className={btn.danger}>Delete note</button>
+        <button className={btn.danger}>Stop feeder</button>
+      </div>
     ),
-    code: `<button className="inline-flex items-center gap-[7px] rounded-md border border-critical
-  bg-critical px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#D8332E]">
-  Take out of service
+    code: `<button className="inline-flex items-center gap-2 rounded-md border border-critical-solid
+  bg-critical-solid px-3.5 py-2 text-sm font-semibold text-white hover:brightness-90">
+  Stop feeder
 </button>`,
   },
   {
-    name: 'Small / icon / link',
+    name: 'Stop',
     platform: 'Desktop',
-    description:
-      'Compact row-level actions. The link button carries an invisible 24px tall hit area (WCAG 2.5.8) without changing its ink.',
+    description: 'The button that opens the stop confirmation. It has a red outline, so the filled red button is only in the dialog.',
+    preview: <button className={btn.stop}>Stop</button>,
+    code: `<button className="inline-flex items-center gap-2 rounded-md border bg-white px-3.5 py-2 text-sm
+  font-semibold text-critical-text shadow-sm hover:bg-critical-bg
+  border-[color-mix(in_srgb,var(--color-critical)_45%,var(--color-slate-200))]">
+  Stop
+</button>`,
+  },
+  {
+    name: 'Small, icon and link',
+    platform: 'Desktop',
+    description: 'Small buttons are for table rows. Icon buttons are 32px, or 24px in tight rows, with a 16px icon.',
     preview: (
-      <div className="flex items-center gap-3">
-        <button className="inline-flex items-center gap-[5px] rounded-md border border-slate-300 bg-white px-2.5 py-[5px] text-xs font-semibold text-ink shadow-sm">
-          Shelve
+      <div className="flex items-center gap-4">
+        <button className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-ink shadow-sm">
+          Block
         </button>
-        <button
-          aria-label="More"
-          className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-sm border-none bg-transparent text-slate-400 transition-colors hover:bg-slate-100 hover:text-ink"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <button aria-label="More" className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-ink">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
             <circle cx="12" cy="5" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="12" cy="19" r="1" />
           </svg>
         </button>
-        <button className="relative inline-flex items-center gap-1 text-[13px] font-semibold text-primary-text hover:text-[#006A93]">
-          View details
-        </button>
+        <button className="inline-flex min-h-6 items-center text-sm font-semibold text-primary-text hover:underline">View details</button>
       </div>
     ),
-    code: `{/* small */}   <button className="… px-2.5 py-[5px] text-xs …">Shelve</button>
-{/* icon */}    <button className="h-[30px] w-[30px] … text-slate-400 hover:bg-slate-100" />
-{/* link */}    <button className="text-[13px] font-semibold text-primary-text">View details</button>`,
+    code: `{/* small */} <button className="… px-2.5 py-1.5 text-xs">Block</button>
+{/* icon */}  <button aria-label="More" className="h-8 w-8 text-slate-500 hover:bg-slate-100"><MoreIcon size={16} /></button>
+{/* link */}  <button className="min-h-6 text-sm font-semibold text-primary-text hover:underline">View details</button>`,
   },
   {
-    name: 'Disabled',
+    name: 'Busy',
     platform: 'Desktop',
-    description: 'Opacity 0.45, shadow removed, not-allowed cursor. Never hide an action: disable it.',
-    preview: (
-      <button
-        disabled
-        className="inline-flex cursor-not-allowed items-center gap-[7px] rounded-md border border-ink bg-ink px-3.5 py-2 text-[13px] font-semibold text-white opacity-45 shadow-none"
-      >
-        Acknowledge
-      </button>
-    ),
-    code: `<button disabled className="… opacity-45 shadow-none cursor-not-allowed">
-  Acknowledge
+    description:
+      'If the action takes more than a second, show a spinner and say what is happening. The button ignores clicks until it is done.',
+    preview: <button aria-busy="true" className={`${btn.primary} cursor-progress`}><Spinner /> Signing in…</button>,
+    code: `<button aria-busy="true" className="… cursor-progress">
+  <Spinner /> Signing in…
 </button>`,
+  },
+  {
+    name: 'Blocked',
+    platform: 'Desktop',
+    description:
+      'When the action is not allowed, the button stays visible at 45% and a tooltip says why, on hover and on keyboard focus.',
+    preview: (
+      <div className="flex items-end gap-8">
+        {[['Needs the Acknowledge alarms permission', 'Acknowledge'], ['No changes yet', 'Save']].map(([why, l]) => (
+          <div key={l} className="flex flex-col items-center gap-2">
+            <Tip>{why}</Tip>
+            <button aria-disabled="true" className={`${btn.primary} cursor-not-allowed opacity-45 hover:bg-ink`}>{l}</button>
+          </div>
+        ))}
+      </div>
+    ),
+    code: `{/* aria-disabled, not disabled: the button stays reachable with Tab, so the reason can be read */}
+<button aria-disabled="true" aria-describedby="why" className="… cursor-not-allowed opacity-45">
+  Acknowledge
+</button>
+<span id="why" role="tooltip">Needs the Acknowledge alarms permission</span>`,
   },
   {
     name: 'Mobile · full-width actions',
@@ -190,9 +211,8 @@ export default function ButtonPage() {
       title="Button"
       intro={
         <>
-          Triggers an action. Emphasis runs primary &rarr; secondary &rarr; ghost; danger is
-          reserved for destructive intent. Buttons are 13px and compact.
-          <Mobile> Mobile buttons are a 50px tall bar so they clear a gloved thumb.</Mobile>
+          Starts an action. Button text is 14px.
+          <Mobile> Mobile buttons are a 50px tall bar.</Mobile>
         </>
       }
       variants={variants}
@@ -202,23 +222,37 @@ export default function ButtonPage() {
         items: [
           <>
             The{ifMobile(' desktop', '')} primary is <strong>ink</strong>, not brand cyan. Cyan is reserved for
-            links, focus rings and selection: an action painted cyan competes with them.
+            links and selection.
           </>,
           ...mobileItems(<>
             Mobile primary <em>is</em> cyan, because on the phone there is no dense chrome for it
             to compete with and the bar needs to read as the one committing action.
           </>),
           <>
-            Never put text on bare <code className="font-mono text-[12px]">success</code>; it is a
-            2.3:1 indicator green. Use <code className="font-mono text-[12px]">success-solid</code>{' '}
-            (#00734C) when a green surface must carry a white label.
+            Labels say what happens: &ldquo;Save note&rdquo;, &ldquo;Take out of service&rdquo;. &ldquo;Apply&rdquo;
+            sends a value to the process. &ldquo;Save&rdquo; stores a record or a setting.
           </>,
           <>
-            Compact controls (link buttons, chips) keep their small ink but get an invisible 24px
-            / 44px hit area. Do not &ldquo;fix&rdquo; a small target by raising its line-height.
+            Keep the primary button enabled when a required field is empty. A click marks what is missing. Block it
+            only when nothing has changed or the user lacks the permission.
+          </>,
+          <>
+            Not everything serious is red. Take out of service, Acknowledge all and Sign out are not danger buttons.
+          </>,
+          <>
+            If a button opens another step, end the label with &ldquo;…&rdquo;, for example &ldquo;Apply…&rdquo;.
           </>,
         ],
       }}
+      a11y={[
+        <>Enter and Space press the button. The focus ring is always visible.</>,
+        <>
+          A blocked button uses <code className="font-mono text-[12px]">aria-disabled</code> and ignores clicks,
+          Enter and Space. Its reason is linked with{' '}
+          <code className="font-mono text-[12px]">aria-describedby</code>.
+        </>,
+        <>An icon button needs a name in <code className="font-mono text-[12px]">aria-label</code>.</>,
+      ]}
     />
   )
 }

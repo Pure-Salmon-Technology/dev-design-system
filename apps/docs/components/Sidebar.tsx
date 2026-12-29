@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useRef } from 'react'
 import { asset } from './asset'
 import { inScope } from './scope'
 
@@ -39,11 +40,12 @@ const nav = [
   {
     section: 'Components',
     links: [
+      { label: 'All components', href: '/components' },
       { label: 'Button', href: '/components/button' },
       { label: 'Input', href: '/components/input' },
       { label: 'Select', href: '/components/select' },
       { label: 'Checkbox & radio', href: '/components/checkbox' },
-      { label: 'Toggle switch', href: '/components/toggle-switch' },
+      { label: 'Switch', href: '/components/toggle-switch' },
       { label: 'Stepper', href: '/components/stepper' },
       { label: 'Card', href: '/components/card' },
       { label: 'KPI card', href: '/components/kpi-card' },
@@ -59,7 +61,7 @@ const nav = [
       { label: 'Tab bar', href: '/components/tab-bar' },
       { label: 'Page header', href: '/components/page-header' },
       { label: 'Quick links', href: '/components/quick-links' },
-      { label: 'Filter tabs', href: '/components/filter-tabs' },
+      { label: 'Tabs', href: '/components/filter-tabs' },
       { label: 'Filter chips', href: '/components/filter-chips' },
       { label: 'List row', href: '/components/list-row' },
       { label: 'Param row', href: '/components/param-row' },
@@ -70,7 +72,7 @@ const nav = [
       { label: 'Bottom sheet', href: '/components/bottom-sheet' },
       { label: 'Toast', href: '/components/toast' },
       { label: 'Swipe row', href: '/components/swipe-row' },
-      { label: 'Command palette', href: '/components/command-palette' },
+      { label: 'Search', href: '/components/command-palette' },
       { label: 'Sparkline', href: '/components/sparkline' },
       { label: 'Trend chart', href: '/components/trend-chart' },
       { label: 'SCADA symbols', href: '/components/scada-symbols' },
@@ -103,10 +105,22 @@ const nav = [
 ]
 
 export default function Sidebar() {
-  const pathname = usePathname()
+  // Addresses end with a slash (trailingSlash in next.config.js); the links above do not.
+  const pathname = usePathname().replace(/(.)\/$/, '$1')
+  const aside = useRef<HTMLElement>(null)
+
+  // The menu is longer than the screen: scroll the current page into view.
+  useEffect(() => {
+    const menu = aside.current
+    const link = menu?.querySelector('[aria-current="page"]')
+    if (!menu || !link) return
+    const m = menu.getBoundingClientRect()
+    const l = link.getBoundingClientRect()
+    if (l.top < m.top || l.bottom > m.bottom) menu.scrollTop += l.top - m.top - m.height / 2
+  }, [pathname])
 
   return (
-    <aside className="w-[260px] shrink-0 sticky top-0 h-screen overflow-y-auto border-r border-slate-200 bg-white flex flex-col">
+    <aside ref={aside} className="w-[260px] shrink-0 sticky top-0 h-screen overflow-y-auto border-r border-slate-200 bg-white flex flex-col">
       {/* Logo: the way back to the overview from anywhere */}
       <Link
         href="/"
@@ -137,9 +151,10 @@ export default function Sidebar() {
                   <li key={href}>
                     <Link
                       href={href}
+                      aria-current={active ? 'page' : undefined}
                       className={`flex items-center px-2 py-1.5 rounded-md text-sm transition-colors ${
                         active
-                          ? 'bg-slate-100 text-ink font-medium'
+                          ? 'bg-primary-bg text-primary-text font-semibold'
                           : 'text-slate-500 hover:bg-slate-50 hover:text-ink'
                       }`}
                     >

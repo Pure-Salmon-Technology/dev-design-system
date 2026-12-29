@@ -114,12 +114,13 @@ export default function ElevationAndRadiiPage() {
       <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {[
           ['Base content', '—', 'Cards, tables, mimics'],
-          ['Drawer scrim', '150', 'rgba(15,24,43,0.32) · lighter, list stays readable'],
-          ['Drawer', '151', 'Right panel, min(440px, 94vw)'],
-          ['Dialog scrim', '2000', 'rgba(15,24,43,0.46) · heavier, demands a decision'],
-          ['Command palette', '200', 'rgba(15,24,43,0.45)'],
-          ...mobileItems(['Mobile sheet', '90', 'rgba(15,24,43,0.40)']),
-          ['Toast', '80', 'Above content, below any scrim'],
+          ['Alarm drawer', '151', 'With a dimmed background, rgba(15,24,43,0.32). Starts below the alarm banner'],
+          ['Parameter drawer', '1401', 'The same, on process screens'],
+          ['Trends window', '2800', 'Can be moved. Starts below the alarm banner'],
+          ...mobileItems(['Mobile sheet', '1400', 'rgba(15,24,43,0.40)']),
+          ['Dialog', '2900', 'With a dimmed background, rgba(15,24,43,0.46). May cover the alarm banner'],
+          ['Search', '2960', 'No dimmed background. Below the alarm banner'],
+          ['Toast', '3000', 'Above everything'],
         ].map(([l, z, note]) => (
           <div key={l} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-slate-100 px-5 py-3 last:border-b-0">
             <span className="w-[124px] shrink-0 text-[13px] font-semibold text-ink">{l}</span>

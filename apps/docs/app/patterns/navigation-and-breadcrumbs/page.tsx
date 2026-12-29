@@ -1,4 +1,15 @@
+import { NavList, Rules, TopBar, type Crumb } from '../../../components/njord-shell'
 import { Mobile, mobileItems } from '../../../components/scope'
+
+const process: Crumb[] = [{ l: 'Building 1', menu: true }, { l: 'DPT1', menu: true }]
+const ras: Crumb[] = [...process, { l: 'RAS', title: true }]
+
+const bars: { w: string; note: string; px: number; crumbs: Crumb[]; clock?: boolean; search?: 'full' | 'icon' }[] = [
+  { w: '1366px and wider', note: 'Everything is shown', px: 1200, crumbs: ras, clock: true, search: 'full' },
+  { w: 'Below 1366px', note: 'The clock is hidden on process screens', px: 1060, crumbs: ras, search: 'full' },
+  { w: 'Below 1240px', note: 'Search is only an icon', px: 960, crumbs: ras, search: 'icon' },
+  { w: 'Below 1180px', note: 'The page title is hidden. The tabs already show which system is open', px: 830, crumbs: process, search: 'icon' },
+]
 
 export default function NavigationAndBreadcrumbsPage() {
   return (
@@ -6,53 +17,46 @@ export default function NavigationAndBreadcrumbsPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">Navigation &amp; breadcrumbs</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        Two ways to move around. The sidebar chooses <em>what kind</em> of screen you are on; the
-        breadcrumb scope chooses <em>which part of the plant</em> it applies to. Changing scope
-        keeps you on the same screen.
+        The menu on the left opens a page. The top bar shows where you are, and on process screens it
+        also changes building and department.
       </p>
 
-      {/* Two axes */}
-      <h2 className="mt-10 text-base font-bold text-ink">Two axes</h2>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      <h2 className="mt-10 text-base font-bold text-ink">Menu</h2>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        Nine pages, always in this order. Process screens are opened from Site plan. The number on
+        Alarms is how many are unacknowledged.
+      </p>
+      <div className="mt-5 flex w-[240px] flex-col rounded-xl bg-ink pb-2">
+        <NavList active="Site plan" />
+      </div>
+
+      <h2 className="mt-10 text-base font-bold text-ink">Top bar</h2>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        Pages for the whole facility show the page title first, then the tab. Process screens show
+        building and department menus, then the title.
+      </p>
+      <div className="mt-5 space-y-3 overflow-x-auto">
         {[
-          { t: 'Sidebar · screen kind', d: 'Overview, Alarms, Process, Trends, Reports. Persistent, always visible, carries alarm counts.', e: 'Alarms' },
-          { t: 'Breadcrumb · scope', d: 'Site › building › department. A dropdown, not a trail of links. Switching scope reloads the same screen with new data.', e: 'Bergen · RAS 2' },
-        ].map(({ t, d, e }) => (
-          <div key={t} className="rounded-xl border border-slate-200 bg-white p-5">
-            <p className="text-sm font-semibold text-ink">{t}</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">{d}</p>
-            <p className="mt-3 inline-flex rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-600">{e}</p>
+          [{ l: 'Alarms', title: true }, { l: 'Active' }],
+          ras,
+        ].map((crumbs) => (
+          <div key={crumbs[0].l} className="w-[1140px] overflow-hidden rounded-lg border border-slate-200" style={{ zoom: 0.785 }}>
+            <TopBar crumbs={crumbs} />
           </div>
         ))}
       </div>
 
-      {/* Top bar squeeze */}
-      <h2 className="mt-10 text-base font-bold text-ink">Squeeze order</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">On smaller screens</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
-        The bar sheds its least important pieces first, so nothing ever clips. The page title goes before the scope, because the sidebar already shows which screen is open.
+        The top bar hides the least important parts first. Below 1080px the menu closes to 72px, with
+        icons only.
       </p>
-      <div className="mt-5 space-y-3">
-        {[
-          { w: 'Wide', px: 'w-full', crumb: true, title: true, clock: true, search: 'full' },
-          { w: '≤ 1240px', px: 'w-[78%]', crumb: true, title: true, clock: true, search: 'icon' },
-          { w: '≤ 1080px', px: 'w-[58%]', crumb: false, title: true, clock: false, search: 'icon' },
-        ].map(({ w, px, crumb, title, clock, search }) => (
-          <div key={w} className="flex items-center gap-4">
-            <span className="w-[80px] shrink-0 font-mono text-[11px] text-slate-400">{w}</span>
-            <div className={`${px} overflow-hidden rounded-md border border-slate-200 bg-white`}>
-              <div className="flex h-11 items-center gap-2.5 px-3">
-                <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-success" />
-                <span className="shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">RAS 2</span>
-                {crumb && <span className="shrink-0 text-[11px] text-slate-400">› Active</span>}
-                {title && <span className="min-w-0 shrink truncate text-sm font-bold text-ink">Alarms</span>}
-                <span className="ml-auto flex shrink-0 items-center gap-2">
-                  <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] text-slate-500">
-                    {search === 'full' ? 'Search ⌘K' : '⌕'}
-                  </span>
-                  <span className="h-4 w-4 rounded-full bg-slate-200" />
-                  {clock && <span className="font-mono text-[10px] text-slate-400">14:32</span>}
-                </span>
-              </div>
+      <div className="mt-5 space-y-4 overflow-x-auto">
+        {bars.map(({ w, note, px, ...bar }) => (
+          <div key={w}>
+            <p className="mb-1.5 text-xs text-slate-600"><b className="font-semibold text-ink">{w}</b> · {note}</p>
+            <div className="overflow-hidden rounded-lg border border-slate-200" style={{ zoom: 0.74, width: px }}>
+              <TopBar crumbs={bar.crumbs} clock={bar.clock ?? false} search={bar.search} />
             </div>
           </div>
         ))}
@@ -88,35 +92,21 @@ export default function NavigationAndBreadcrumbsPage() {
       </div>
       </Mobile>
 
-      <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
-        <ul className="mt-3 space-y-2">
-          {[
-            <>
-              Changing scope never changes the screen. An operator switching from RAS 1 to RAS 2 on
-              the alarm list expects the alarm list, not the dashboard.
-            </>,
-            <>
-              Screens carry no in-page <code className="font-mono text-[12px]">h1</code>;
-              the top bar owns the title, so switching tabs never moves the content below it.
-            </>,
-            <>
-              The crumb trail is dropped below 1080px because the sidebar already shows it. Scope is kept, because it cannot be inferred.
-            </>,
-            <>
-              The scope label ellipsises; its caret never does.
-            </>,
-            ...mobileItems(<>
-              Five tab-bar destinations maximum. The sixth goes behind &ldquo;More&rdquo;.
-            </>),
-          ].map((item, i) => (
-            <li key={i} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-600">
-              <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Rules
+        items={[
+          <>
+            Changing building or department keeps the user on the same kind of screen when it exists there.
+            From RAS in DPT1, choosing DPT2 opens RAS in DPT2.
+          </>,
+          <>The page title is only in the top bar. Do not repeat it on the page.</>,
+          <>Building and department always stay visible on process screens, because nothing else shows them.</>,
+          <>The alarm counts, bell and notes are never hidden.</>,
+          <>If the user has unsaved work, ask &ldquo;Discard changes?&rdquo; before leaving the page.</>,
+          ...mobileItems(<>
+            Five tab-bar destinations maximum. The sixth goes behind &ldquo;More&rdquo;.
+          </>),
+        ]}
+      />
     </div>
   )
 }

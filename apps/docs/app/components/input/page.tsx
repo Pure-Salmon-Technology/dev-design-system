@@ -1,100 +1,120 @@
 import ComponentDoc, { PhoneFrame, type Variant } from '../../../components/ComponentDoc'
+import { field, fieldLabel } from '../../../components/demo'
 import { ignitionSpecs } from '../../../components/ignition-specs'
-import { Mobile } from '../../../components/scope'
+import { Mobile, mobileItems } from '../../../components/scope'
+
+const errorText = 'mt-1.5 text-xs font-semibold text-critical-text'
 
 const variants: Variant[] = [
   {
-    name: 'Search field',
+    name: 'Text field',
     platform: 'Desktop',
-    description:
-      'The filter-bar search. Icon and input sit on one line and must never wrap. It is elastic (flex 1 1 200px, min 150px) so the filter groups beside it stay on the same row while there is room.',
-    preview: (
-      <label className="flex min-w-[280px] items-center gap-[9px] rounded-md border border-slate-300 bg-white px-3 py-2">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#666F7D" strokeWidth="2" strokeLinecap="round">
-          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-        </svg>
-        <input
-          defaultValue=""
-          placeholder="Search alarms, tags or areas"
-          className="w-full border-none bg-transparent text-[13px] text-ink outline-none placeholder:text-slate-400"
-        />
-      </label>
-    ),
-    code: `<label className="flex min-w-[280px] items-center gap-[9px] rounded-md
-  border border-slate-300 bg-white px-3 py-2">
-  <SearchIcon />
-  <input placeholder="Search alarms, tags or areas"
-    className="w-full border-none bg-transparent text-[13px] text-ink outline-none
-      placeholder:text-slate-400" />
-</label>`,
-  },
-  {
-    name: 'Text field · default, focus, error',
-    platform: 'Desktop',
-    description:
-      'Focus is a cyan border plus a 3px primary-bg ring; never a colour change alone. Error text uses critical-text, not the bare critical mark.',
+    description: 'Normal, focused, and with a required value missing. The label is always above the field.',
     preview: (
       <div className="flex w-[420px] flex-col gap-4">
         <div>
-          <label className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            Reason
-          </label>
-          <input
-            defaultValue=""
-            placeholder="Why is this being shelved?"
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-[9px] text-[13px] text-ink outline-none placeholder:text-slate-400"
-          />
+          <span className={fieldLabel}>Work order <span className="font-normal text-slate-500">(optional)</span></span>
+          <input aria-label="Work order" defaultValue="" placeholder="For example: WO-4471" className={`${field} w-full`} />
         </div>
         <div>
-          <label className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            Reason; focused
-          </label>
-          <input
-            defaultValue="Sensor replacement scheduled"
-            className="w-full rounded-md border border-primary bg-white px-3 py-[9px] text-[13px] text-ink shadow-[0_0_0_3px_var(--color-primary-bg)] outline-none"
-          />
+          <span className={fieldLabel}>Title</span>
+          <input aria-label="Title" defaultValue="Sensor replacement" className={`${field} w-full border-focus-ring shadow-[0_0_0_1px_var(--color-focus-ring)]`} />
         </div>
         <div>
-          <label className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            Duration, error
-          </label>
-          <input
-            defaultValue=""
-            className="w-full rounded-md border border-critical bg-white px-3 py-[9px] text-[13px] text-ink outline-none"
-          />
-          <p className="mt-1.5 text-[12px] font-semibold text-critical-text">
-            A shelve duration is required.
-          </p>
+          <span className={fieldLabel}>Reason</span>
+          <input aria-label="Reason" defaultValue="" className={`${field} w-full border-critical!`} />
+          <p className={errorText}>Required</p>
         </div>
       </div>
     ),
-    code: `{/* default */} <input className="w-full rounded-md border border-slate-300 bg-white
-  px-3 py-[9px] text-[13px] text-ink outline-none placeholder:text-slate-400" />
-
-{/* focus */}   border-primary shadow-[0_0_0_3px_var(--color-primary-bg)]
-{/* error */}   border-critical  +  <p className="text-critical-text">…</p>`,
+    code: `<label htmlFor="reason" className="mb-1.5 block text-xs font-semibold text-slate-600">Reason</label>
+<input id="reason" aria-invalid={error} aria-describedby="reason-error"
+  className="w-full rounded-md border border-input-border bg-white px-3 py-2 text-sm text-ink
+    outline-none placeholder:text-placeholder
+    focus:border-focus-ring focus:shadow-[0_0_0_1px_var(--color-focus-ring)]
+    aria-invalid:border-critical" />
+<p id="reason-error" className="mt-1.5 text-xs font-semibold text-critical-text">Required</p>`,
   },
   {
-    name: 'Textarea',
+    name: 'Number field',
     platform: 'Desktop',
     description:
-      'Notes and comments. Vertical resize only: horizontal resize would break the dialog grid. 1.5 line-height for multi-line legibility.',
+      'The unit stands inside the field. The value is taken on Enter or when leaving the field. Something that is not a number goes back to the last value.',
     preview: (
-      <div className="w-[420px]">
-        <label className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-          Note
-        </label>
-        <textarea
-          rows={3}
-          defaultValue=""
-          placeholder="Add context for the next shift…"
-          className="w-full resize-y rounded-md border border-slate-300 bg-white px-3 py-2.5 text-[13px] leading-relaxed text-ink outline-none placeholder:text-slate-400"
-        />
+      <div className="w-[220px]">
+        <span className={fieldLabel}>Oxygen setpoint</span>
+        <span className={`${field} flex items-center`}>
+          <input aria-label="Oxygen setpoint in mg/L" defaultValue="8.5" className="w-full min-w-0 bg-transparent text-right font-mono text-ink tabular-nums outline-none" />
+          <span className="ml-1.5 shrink-0 font-mono text-slate-500">mg/L</span>
+        </span>
+        <p className="mt-1.5 text-xs text-slate-500">Allowed: 7.0–12.0 mg/L</p>
       </div>
     ),
-    code: `<textarea rows={3} placeholder="Add context for the next shift…"
-  className="w-full resize-y rounded-md border border-slate-300 bg-white px-3 py-2.5
-    text-[13px] leading-relaxed text-ink outline-none placeholder:text-slate-400" />`,
+    code: `<span className="flex items-center rounded-md border border-input-border bg-white px-3 py-2 text-sm">
+  <input inputMode="decimal" className="w-full text-right font-mono tabular-nums outline-none" />
+  <span className="ml-1.5 font-mono text-slate-500">mg/L</span>
+</span>
+<p className="mt-1.5 text-xs text-slate-500">Allowed: 7.0–12.0 mg/L</p>`,
+  },
+  {
+    name: 'Search field in a filter bar',
+    platform: 'Desktop',
+    description: 'One line with an icon. It grows with the space it has, and shrinks to 150px before anything wraps.',
+    preview: (
+      <label className={`${field} flex w-[280px] items-center gap-2`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden className="shrink-0 text-slate-500">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input aria-label="Filter alarms" defaultValue="" placeholder="Filter alarms…" className="w-full border-none bg-transparent text-sm outline-none placeholder:text-placeholder" />
+      </label>
+    ),
+    code: `<label className="flex min-w-[150px] flex-[1_1_200px] items-center gap-2 rounded-md border
+  border-input-border bg-white px-3 py-2">
+  <SearchIcon />
+  <input aria-label="Filter alarms" placeholder="Filter alarms…"
+    className="w-full bg-transparent text-sm outline-none placeholder:text-placeholder" />
+</label>`,
+  },
+  {
+    name: 'Text area with a counter',
+    platform: 'Desktop',
+    description:
+      'For notes and reasons. It can be made taller, not wider. The counter appears when 80% of the length is used.',
+    preview: (
+      <div className="w-[420px]">
+        <span className={fieldLabel}>Reason</span>
+        <textarea
+          aria-label="Reason"
+          rows={3}
+          defaultValue="Oxygen probe drifts after cleaning. Replaced the membrane and calibrated in air, but the reading is still 0.4 mg/L below the handheld meter. New probe is ordered and expected on Thursday."
+          className={`${field} w-full resize-y leading-relaxed`}
+        />
+        <p className="mt-1 text-right font-mono text-xs text-slate-500">412 / 500</p>
+      </div>
+    ),
+    code: `<textarea rows={3} maxLength={500}
+  className="max-h-[min(50vh,480px)] w-full resize-y rounded-md border border-input-border
+    bg-white px-3 py-2 text-sm leading-relaxed" />
+{length >= 400 && <p className="mt-1 text-right font-mono text-xs text-slate-500">{length} / 500</p>}`,
+  },
+  {
+    name: 'Date field',
+    platform: 'Desktop',
+    description: 'Dates look the same on every computer: 04 Mar 2026. Use the same date picker everywhere.',
+    preview: (
+      <div className="flex items-end gap-3">
+        <div>
+          <span className={fieldLabel}>From</span>
+          <input aria-label="From" defaultValue="03 Mar 2026 00:00" className={`${field} w-[170px]`} />
+        </div>
+        <div>
+          <span className={fieldLabel}>To</span>
+          <input aria-label="To" defaultValue="05 Mar 2026 00:00" className={`${field} w-[170px]`} />
+        </div>
+      </div>
+    ),
+    code: `{/* not <input type="date">: it shows the date in the computer's own format */}
+<DateTimeField value="03 Mar 2026 00:00" />`,
   },
   {
     name: 'Mobile · text field',
@@ -168,9 +188,8 @@ export default function InputPage() {
       title="Input"
       intro={
         <>
-          Text entry. Inputs are 13px with a 1px slate-300 border.{' '}
-          <Mobile>Mobile inputs are 48px tall at 15px type so iOS will not zoom on focus. </Mobile> Focus is always
-          a cyan border <em>plus</em> a soft ring; colour alone is never the only signal.
+          Fields for text, numbers, dates and search. Text is 14px.
+          <Mobile> Mobile fields are 48px tall.</Mobile>
         </>
       }
       variants={variants}
@@ -179,30 +198,33 @@ export default function InputPage() {
         heading: 'Rules',
         items: [
           <>
-            <strong className="font-semibold text-ink">Cap a search field inside a toolbar.</strong>{' '}
-            Left to flex it takes every spare pixel and pushes the row&rsquo;s last action onto a
-            second line. Cap the width, let the bar shrink, and keep one row.
+            Mark only the optional fields, with &ldquo;(optional)&rdquo;. All the others are required.
           </>,
           <>
-            If the cap clips the placeholder, <strong>shorten the copy, do not widen the
-            field</strong>. The column headers already say what is searchable, so
-            &ldquo;Filter alarms…&rdquo; carries as much as a sentence naming every column.
+            Show &ldquo;Required&rdquo; after the first click on the main button, not while the user is still typing.
+          </>,
+          <>A red border always comes with a message below that says what to do.</>,
+          <>
+            The placeholder is an example. It never replaces the label.
           </>,
           <>
-            A search field is one line: icon + input. It may shrink, but it must never wrap; a
-            wrapped field puts the magnifier on its own row.
+            Longest text: name 60 characters, title 120, reason 500, note 1000.
           </>,
           <>
-            Numeric entry does not use a plain input. Use the{' '}
-            <strong>Stepper</strong> so a value can be nudged without a keyboard, and so the
-            allowed range is visible while editing.
+            If the user may not change the form, make the fields read-only and write once at the top: &ldquo;View only ·
+            Needs the Edit feed settings permission&rdquo;.
           </>,
-          <>
-            Placeholders are hints, never labels. Every field keeps a persistent label above it so
-            the meaning survives once the field is filled.
-          </>,
+          ...mobileItems(<>Mobile fields are 48px tall, with 15px text.</>),
         ],
       }}
+      a11y={[
+        <>Every field has a real label. Clicking the label puts the cursor in the field.</>,
+        <>
+          A field with an error has <code className="font-mono text-[12px]">aria-invalid</code>, and the message is
+          linked with <code className="font-mono text-[12px]">aria-describedby</code>.
+        </>,
+        <>In the date picker, the arrow keys move by day and Page Up and Page Down by month. Esc closes only the picker.</>,
+      ]}
     />
   )
 }

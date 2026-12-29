@@ -7,11 +7,11 @@ const variants: Variant[] = [
     name: 'Select',
     platform: 'Desktop',
     description:
-      'Filter-bar and dialog dropdown. Asymmetric padding (12px left, 8px right) leaves room for the caret without pushing the label off-centre.',
+      'A dropdown for filter bars and dialogs.',
     preview: (
       <div className="flex items-center gap-3">
-        <span className="text-[13px] font-semibold text-ink">Priority</span>
-        <button className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white py-1.5 pl-3 pr-2 text-[13px] text-ink">
+        <span className="text-sm font-semibold text-ink">Priority</span>
+        <button className="inline-flex items-center gap-2 rounded-md border border-input-border bg-white py-1.5 pl-3 pr-2 text-sm text-ink">
           All priorities
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666F7D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="6 9 12 15 18 9" />
@@ -19,8 +19,8 @@ const variants: Variant[] = [
         </button>
       </div>
     ),
-    code: `<button className="inline-flex items-center gap-2 rounded-md border border-slate-300
-  bg-white py-1.5 pl-3 pr-2 text-[13px] text-ink">
+    code: `<button className="inline-flex items-center gap-2 rounded-md border border-input-border
+  bg-white py-1.5 pl-3 pr-2 text-sm text-ink">
   All priorities
   <ChevronDownIcon />
 </button>`,
@@ -29,36 +29,38 @@ const variants: Variant[] = [
     name: 'Rows-per-page select',
     platform: 'Desktop',
     description:
-      'A native <select> restyled to match. It keeps native semantics, and the theme sets color-scheme so the OS paints the popup to match the skin instead of a light backdrop under light text.',
+      'A native select with our colours. The theme must set color-scheme, or the list opens in light colours in the dark theme.',
     preview: (
-      <div className="inline-flex items-center gap-2 text-[13px] text-slate-600">
-        Rows per page
+      <div className="inline-flex items-center gap-2 text-sm text-slate-600">
+        Show
         <select
-          defaultValue="50"
-          className="cursor-pointer appearance-none rounded-md border border-slate-300 bg-white py-1.5 pl-3 pr-7 text-[13px] text-ink outline-none [background-image:linear-gradient(45deg,transparent_50%,#666F7D_50%),linear-gradient(135deg,#666F7D_50%,transparent_50%)] [background-position:calc(100%-14px)_calc(50%+1px),calc(100%-9px)_calc(50%+1px)] [background-repeat:no-repeat] [background-size:5px_5px,5px_5px]"
+          aria-label="Rows per page"
+          defaultValue="50 rows"
+          className="cursor-pointer appearance-none rounded-md border border-input-border bg-white py-1.5 pl-3 pr-7 text-sm text-ink outline-none [background-image:linear-gradient(45deg,transparent_50%,#666F7D_50%),linear-gradient(135deg,#666F7D_50%,transparent_50%)] [background-position:calc(100%-14px)_calc(50%+1px),calc(100%-9px)_calc(50%+1px)] [background-repeat:no-repeat] [background-size:5px_5px,5px_5px]"
         >
-          <option>25</option>
-          <option>50</option>
-          <option>100</option>
+          <option>Fit to screen</option>
+          <option>20 rows</option>
+          <option>50 rows</option>
+          <option>100 rows</option>
         </select>
       </div>
     ),
-    code: `<select className="appearance-none rounded-md border border-slate-300 bg-white
-  py-1.5 pl-3 pr-7 text-[13px] text-ink cursor-pointer
+    code: `<select className="appearance-none rounded-md border border-input-border bg-white
+  py-1.5 pl-3 pr-7 text-sm text-ink cursor-pointer
   [background-image:linear-gradient(45deg,transparent_50%,#666F7D_50%),
                     linear-gradient(135deg,#666F7D_50%,transparent_50%)]
   [background-position:calc(100%-14px)_calc(50%+1px),calc(100%-9px)_calc(50%+1px)]
   [background-size:5px_5px,5px_5px] [background-repeat:no-repeat]">
-  <option>25</option><option>50</option><option>100</option>
+  <option>Fit to screen</option><option>20 rows</option><option>50 rows</option>
 </select>
 
 /* the theme must also set  color-scheme: dark | light  so the native popup follows the skin */`,
   },
   {
-    name: 'Stacked enum list',
+    name: 'Option list',
     platform: 'Desktop',
     description:
-      'For many or long options, use a full-width radio list instead: the selected row takes a cyan border and primary-bg fill.',
+      'For long options, show the whole list. The selected row has a 2px primary-text edge and a check mark.',
     preview: (
       <div className="flex w-[420px] flex-col gap-1.5">
         {[
@@ -69,12 +71,12 @@ const variants: Variant[] = [
           <button
             key={label}
             className={`flex w-full items-center gap-2.5 rounded-md border px-3 py-2.5 text-left transition-colors ${
-              sel ? 'border-primary bg-primary-bg' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+              sel ? 'border-primary-text bg-primary-bg shadow-[inset_0_0_0_1px_var(--color-primary-text)]' : 'border-input-border bg-white hover:bg-slate-50'
             }`}
           >
             <span
               className={`inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${
-                sel ? 'border-primary bg-primary text-white' : 'border-slate-300'
+                sel ? 'border-primary-text bg-primary-text text-white' : 'border-input-border'
               }`}
             >
               {sel && (
@@ -89,9 +91,9 @@ const variants: Variant[] = [
       </div>
     ),
     code: `<button className={sel
-  ? "border-primary bg-primary-bg"
-  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"}>
-  <span className={sel ? "border-primary bg-primary text-white" : "border-slate-300"}>
+  ? "border-primary-text bg-primary-bg shadow-[inset_0_0_0_1px_var(--color-primary-text)]"
+  : "border-input-border bg-white hover:bg-slate-50"}>
+  <span className={sel ? "border-primary-text bg-primary-text text-white" : "border-input-border"}>
     {sel && <CheckIcon />}
   </span>
   <span className="text-sm font-semibold text-ink">{label}</span>
@@ -173,8 +175,8 @@ export default function SelectPage() {
       title="Select"
       intro={
         <>
-          Choosing one value from a known set. Short lists use a dropdown; long or wordy lists use
-          a stacked radio list, so all options are visible.
+          Choosing one value from a known set. Short options go in a dropdown. Long
+          ones go in an option list, so everything can be read at once.
           <Mobile> On mobile the list opens as a full-height option sheet.</Mobile>
         </>
       }
@@ -189,10 +191,9 @@ export default function SelectPage() {
             OS paints a light popup behind light text, which is unreadable in dark mode.
           </>,
           <>
-            Past roughly five options, or any option longer than a few words, switch to the stacked
-            list.
+            Use the option list when the options are longer than a few words.
           </>,
-          <>Selection is border + fill + a check glyph; never fill alone.</>,
+          <>Show the selected option with an edge and a check mark, never with a background colour alone.</>,
         ],
       }}
     />

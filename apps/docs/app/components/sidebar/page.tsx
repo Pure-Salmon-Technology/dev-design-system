@@ -20,7 +20,7 @@ const variants: Variant[] = [
     name: 'Navigation rail',
     platform: 'Desktop',
     description:
-      '240px of ink chrome. Items are 38px with an 8px radius; active and hover both take slate-800, and the label turns white. Muted labels use slate-350: the ramp’s light end, because slate-400 only reaches 3.5:1 on this dark surface.',
+      '240px wide and dark. Items are 38px high. The current page and the item under the mouse have a slate-800 background and white text. Other labels are slate-350, because slate-400 is too dark to read here.',
     preview: (
       <div className="flex h-[420px] w-[240px] flex-col overflow-hidden rounded-lg bg-ink">
         <div className="flex h-[72px] items-center justify-between border-b border-white/[0.06] px-[22px]">
@@ -80,7 +80,7 @@ const variants: Variant[] = [
     name: 'Collapsed rail',
     platform: 'Desktop',
     description:
-      '72px. Labels drop, items centre, and a count badge becomes an 8px dot pinned to the icon; a number would not fit without shrinking the target.',
+      '72px wide, icons only. The count becomes an 8px dot on the icon.',
     preview: (
       <div className="flex h-[420px] w-[72px] flex-col overflow-hidden rounded-lg bg-ink">
         <div className="flex h-[72px] items-center justify-center border-b border-white/[0.06]">
@@ -117,7 +117,7 @@ const variants: Variant[] = [
     name: 'Account menu',
     platform: 'Desktop',
     description:
-      'Opens upward from the footer. The panel is always dark chrome in every theme, so its contents use fixed light values rather than the slate ramp; that ramp inverts in dark mode.',
+      'Opens upwards from the user name. It is dark in every theme, so its text has fixed light colours. The slate colours change in the dark theme.',
     preview: (
       <div className="w-[260px] rounded-[10px] border border-white/[0.16] bg-ink p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
         <div className="mb-1.5 flex items-center gap-2.5 border-b border-white/[0.12] px-2.5 pt-2 pb-2.5">
@@ -144,18 +144,18 @@ const variants: Variant[] = [
           </span>
         </button>
         <div className="my-1.5 mx-1 h-px bg-white/[0.12]" />
-        <button className="flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-[9px] text-left text-[13px] font-medium text-[#FF8078] transition-colors hover:bg-[rgba(248,113,113,0.18)] hover:text-white">
+        <button className="flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-[9px] text-left text-[13px] font-medium text-[#E6EBF3] transition-colors hover:bg-white/10 hover:text-white">
           Sign out
         </button>
       </div>
     ),
     code: `<div className="rounded-[10px] border border-white/[0.16] bg-ink p-1.5
   shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-  {/* fixed light values — NOT the slate ramp, which inverts in dark mode */}
+  {/* fixed light colours: the slate tokens change in the dark theme */}
   <button className="text-[13px] font-medium text-[#E6EBF3] hover:bg-white/10 hover:text-white">
     Profile &amp; preferences
   </button>
-  <button className="text-[#FF8078] hover:bg-[rgba(248,113,113,0.18)]">Sign out</button>
+  <button className="text-[13px] font-medium text-[#E6EBF3] hover:bg-white/10 hover:text-white">Sign out</button>
 </div>`,
   },
 ]
@@ -166,9 +166,7 @@ export default function SidebarPage() {
       title="Sidebar"
       intro={
         <>
-          The primary navigation rail. Always dark ink chrome, 240px expanded and 72px collapsed,
-          with the account footer pinned to the bottom. Alarm counts ride on the nav item they
-          belong to so the operator sees them without opening the screen.
+          The main menu. It is 240px wide, or 72px when collapsed, with the user name at the bottom. The number beside Alarms is the number of unacknowledged alarms.
         </>
       }
       variants={variants}
@@ -177,22 +175,19 @@ export default function SidebarPage() {
         heading: 'Rules',
         items: [
           <>
-            The rail is dark in every theme, so its muted tone comes from the{' '}
-            <em>light</em> end of the ramp (<code className="font-mono text-[12px]">slate-350</code>
-            ). The slate-400 used on white pages only reaches 3.5:1 here.
+            The sidebar is dark in both the light and dark theme. Use <code className="font-mono text-[12px]">slate-350</code> for its labels, not slate-400.
           </>,
           <>
-            Anything inside the account menu uses fixed light hexes, never ramp tokens; in dark
-            mode <code className="font-mono text-[12px]">slate-200</code> becomes a near-black
-            #28374F on a near-black panel.
+            Sign out has the same colour as the other items. It asks first, and it is not a danger action.
           </>,
           <>
-            Collapsed, the account menu flies out to the <em>right</em> of the rail at its own
-            width. It cannot inherit the 72px rail width or it renders as a sliver.
+            Use fixed light colours in the account menu, not tokens.
           </>,
           <>
-            In the legacy skin the rail flips to a light #E7EAED classic nav. Both have readable labels;
-            do not hard-code the dark background.
+            When the sidebar is collapsed, the account menu opens to the right of it, at its normal width.
+          </>,
+          <>
+            In the legacy skin the sidebar is light, #E7EAED. Do not fix its background colour in the code.
           </>,
         ],
       }}
