@@ -3,7 +3,7 @@ import { Mobile, ifMobile } from '../../../components/scope'
 const rules = [
   { n: '1', t: 'The shell is fluid', d: 'No fixed app width. Gutters and gaps scale with the viewport via clamp(), so the layout grows continuously rather than jumping at breakpoints.' },
   { n: '2', t: 'Card fields add and drop columns', d: 'auto-fit + minmax() with a real minimum. A grid re-columns instead of shrinking its contents.' },
-  { n: '3', t: 'Workspaces keep an asymmetric 2-pane grid', d: 'Mimic + dock, chart + pens: a flexible main pane and a clamped side rail, stacking at one shared breakpoint (1180px) rather than each screen picking its own.' },
+  { n: '3', t: 'Workspaces keep an asymmetric 2-pane grid', d: 'Chart + pens: a flexible main pane and a clamped side rail, stacking at one shared breakpoint (1180px) rather than each screen picking its own.' },
   { n: '4', t: 'Divider borders become 1px gaps', d: 'Inside wrapping grids the hairlines are gaps with a ring on each cell, so a wrapped row never shows an orphaned rule and an empty track still reads as card surface.' },
   { n: '5', t: 'Overflow is contained by the card that owns it', d: 'A wide table scrolls inside its own wrapper. The page never scrolls sideways, and no column is ever hidden.' },
 ]

@@ -142,8 +142,8 @@ export default function SwipeRowPage() {
             Only non-destructive actions are swipeable. Disabling an alarm needs a confirm, so it is never a swipe.
           </>,
           <>
-            Every swipe fires a toast with Undo, because a gesture is much easier to trigger by
-            mistake than a button.
+            Every swipe shows a toast. It has Undo only if the action can be reversed; an acknowledge
+            cannot.
           </>,
         ],
       }}

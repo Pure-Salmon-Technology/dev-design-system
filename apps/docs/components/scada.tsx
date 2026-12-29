@@ -1,14 +1,8 @@
 /**
- * NJORD process (P&ID mimic) symbols.
+ * NJORD process-screen symbols.
  *
- * Mirrors design_handoff_njord/process-symbols/process-symbols.jsx, which the
- * project packaged specifically for this design system. Geometry and path data
- * are VERBATIM; like that file, every piece of state is a prop rather than a
- * read from the app's alarm and trend stores.
- *
- * The handoff README is explicit about provenance: njord-ds-v2's SCADA
- * components are behind the app — they draw their own pump and fill the body
- * with sc-abnormal in alarm. The app replaced both. Treat this as the source.
+ * Geometry and path data come from the NJORD app and must not be redrawn. Every
+ * piece of state is a prop, so the docs can show each one.
  *
  * Styling lives in app/scada.css under the app's own .rasm-* class names.
  */
@@ -20,15 +14,19 @@ export type Alarm = {
 }
 
 /**
- * crit (red triangle) · warn (amber circle, high) · "warn lo" (yellow diamond,
- * medium and low).
- *
- * Medium and low emit BOTH classes, not "lo" alone: "lo" is additive, so every
- * .warn rule still applies and only the three it overrides — dot fill, readout
- * edge, tag ink — change. A rule added to .warn later then reaches them too.
+ * Badge classes: "crit" (red triangle), "warn" (amber circle, high),
+ * "warn lo med" (blue diamond, medium), "warn lo" (yellow diamond, low).
  */
 export const tone = (a?: Alarm | null) =>
-  !a ? 'warn' : a.level === 'critical' ? 'crit' : a.level === 'high' ? 'warn' : 'warn lo'
+  !a
+    ? 'warn'
+    : a.level === 'critical'
+      ? 'crit'
+      : a.level === 'high'
+        ? 'warn'
+        : a.level === 'medium'
+          ? 'warn lo med'
+          : 'warn lo'
 
 export type Supp = 'blocked' | 'oos'
 
@@ -45,12 +43,31 @@ export function alarmTitle(a?: Alarm | null) {
 /** The fill says run/stop and nothing else. An alarm never touches it. */
 const psBody = (running?: boolean) => (running ? 'var(--color-sc-run)' : 'var(--color-sc-stop)')
 
-type Sym = { cx: number; cy: number; s?: number; running?: boolean }
+/** Flow direction at the symbol: right, left, up or down. */
+export type Dir = 'r' | 'l' | 'u' | 'd'
+const DEG: Record<Dir, number> = { u: 0, r: 90, d: 180, l: 270 }
 
-/** Centrifugal pump — the customer's windowed disc. */
-export function SymPump({ cx, cy, s = 1.25, running }: Sym) {
+/** Machines point along the flow, and turn 90 degrees when stopped. */
+const rot = (dir: Dir | undefined, base: Dir, running?: boolean) =>
+  (DEG[dir ?? base] - DEG[base] + (running ? 0 : 90) + 360) % 360
+
+type Sym = {
+  cx: number
+  cy: number
+  s?: number
+  running?: boolean
+  dir?: Dir
+  /** The symbol stands in water: a plain disc behind it keeps it readable. */
+  water?: boolean
+}
+
+const WaterDisc = () => <circle cx="17.32" cy="16.43" r="18.9" fill="var(--color-sc-node)" />
+
+/** Centrifugal pump. */
+export function SymPump({ cx, cy, s = 1.25, running, dir, water }: Sym) {
   return (
-    <g transform={`translate(${cx},${cy}) scale(${s}) translate(-17.32,-16.43)`}>
+    <g transform={`translate(${cx},${cy}) rotate(${rot(dir, 'u', running)}) scale(${s}) translate(-17.32,-16.43)`}>
+      {water ? <WaterDisc /> : null}
       <path
         d="M33.75 16.4297C33.75 7.3558 26.3942 0 17.3203 0C8.24645 0 0.890625 7.3558 0.890625 16.4297C0.890625 25.5035 8.24645 32.8594 17.3203 32.8594C26.3942 32.8594 33.75 25.5035 33.75 16.4297Z"
         fill="var(--color-sc-fill-lite)"
@@ -64,10 +81,11 @@ export function SymPump({ cx, cy, s = 1.25, running }: Sym) {
   )
 }
 
-/** CO2 stripping fan / blower — a two-leaf rotor in the same disc. */
-export function SymFan({ cx, cy, s = 1.25, running }: Sym) {
+/** Fan or blower. */
+export function SymFan({ cx, cy, s = 1.25, running, dir, water }: Sym) {
   return (
-    <g transform={`translate(${cx},${cy}) scale(${s}) translate(-17.32,-16.43)`}>
+    <g transform={`translate(${cx},${cy}) rotate(${rot(dir, 'd', running)}) scale(${s}) translate(-17.32,-16.43)`}>
+      {water ? <WaterDisc /> : null}
       <path
         d="M33.75 16.4297C33.75 7.3558 26.3942 0 17.3203 0C8.24645 0 0.890625 7.3558 0.890625 16.4297C0.890625 25.5035 8.24645 32.8594 17.3203 32.8594C26.3942 32.8594 33.75 25.5035 33.75 16.4297Z"
         fill="var(--color-sc-fill-lite)"
@@ -82,16 +100,12 @@ export function SymFan({ cx, cy, s = 1.25, running }: Sym) {
 }
 
 /**
- * Motor / impeller in a ring — inside the drum filter and the blower cabinet.
- *
- * Ring and shaft are the run/stop body, the ground between them is
- * sc-fill-lite: the same two-tone rule as the pump and the fan. It used to
- * paint ring and shaft sc-edge in BOTH states, which left a stopped drum
- * filter reading dark — the one thing the fill is supposed to tell you.
+ * Motor, inside the drum filter. Ring and shaft carry the
+ * run/stop colour; the ground between them is always light.
  */
-export function SymMotor({ cx, cy, s = 1, running }: Sym) {
+export function SymMotor({ cx, cy, s = 1.1, running, dir }: Sym) {
   return (
-    <g transform={`translate(${cx},${cy}) scale(${s}) translate(-21.08,-18.55)`}>
+    <g transform={`translate(${cx},${cy}) rotate(${rot(dir, 'u', running)}) scale(${s}) translate(-21.08,-18.55)`}>
       <path
         className="sc-body"
         d="M39.637 18.5555C39.637 8.30849 31.3302 0.00164795 21.0832 0.00164795C10.8361 0.00164795 2.5293 8.30849 2.5293 18.5555C2.5293 28.8025 10.8361 37.1094 21.0832 37.1094C31.3302 37.1094 39.637 28.8025 39.637 18.5555Z"
@@ -106,17 +120,23 @@ export function SymMotor({ cx, cy, s = 1, running }: Sym) {
   )
 }
 
-/** Dose / control valve — a bowtie. */
-export function SymValve({ cx, cy, s = 1.1, running }: Sym) {
+/** Dose / control valve: a bowtie, always horizontal. `vertical` is only for a truly vertical pipe. */
+export function SymValve({
+  cx,
+  cy,
+  s = 1.1,
+  running,
+  vertical,
+}: Omit<Sym, 'dir' | 'water'> & { vertical?: boolean }) {
   return (
-    <g transform={`translate(${cx},${cy}) scale(${s}) translate(-10.32,-16.15)`}>
+    <g transform={`translate(${cx},${cy})${vertical ? '' : ' rotate(90)'} scale(${s}) translate(-10.32,-16.15)`}>
       <path
         className="sc-body"
         fillRule="evenodd"
         clipRule="evenodd"
         d="M19.6426 1.79492L10.3217 15.7762L1.00081 1.79492L19.6426 1.79492Z"
         fill={psBody(running)}
-        stroke="var(--color-sc-edge)"
+        stroke="var(--color-sc-valve-edge)"
         strokeWidth="0.926"
       />
       <path
@@ -125,14 +145,14 @@ export function SymValve({ cx, cy, s = 1.1, running }: Sym) {
         clipRule="evenodd"
         d="M19.6426 30.5008H1.00081L10.3217 16.5195L19.6426 30.5008Z"
         fill={psBody(running)}
-        stroke="var(--color-sc-edge)"
+        stroke="var(--color-sc-valve-edge)"
         strokeWidth="0.926"
       />
     </g>
   )
 }
 
-/** Oxygenation cone — static, because a cone has no run state. */
+/** Oxygenation cone. It has no run state. */
 export function SymCone({ cx, cy, s = 1.05 }: { cx: number; cy: number; s?: number }) {
   return (
     <g transform={`translate(${cx},${cy}) scale(${s}) translate(-14.18,-22.6)`}>
@@ -160,25 +180,30 @@ export function SymCone({ cx, cy, s = 1.05 }: { cx: number; cy: number; s?: numb
   )
 }
 
-/** Drum filter: node box 62x58, motor centred at 0.7. */
-export function DrumFilterBox({ x, y, running }: { x: number; y: number; running?: boolean }) {
+/** Drum filter: an 84x70 cabinet. The speed readout goes at x+6, y+6 and the motor sits below it. */
+export function DrumFilterBox({ x, y, running, dir }: { x: number; y: number; running?: boolean; dir?: Dir }) {
   return (
     <g>
-      <rect className="rasm-box" x={x} y={y} width={62} height={58} rx="6" />
-      <SymMotor cx={x + 31} cy={y + 29} s={0.7} running={running} />
+      <rect className="rasm-cab" x={x} y={y} width={84} height={70} rx="4" />
+      <SymMotor cx={x + 42} cy={y + 47} s={0.7} running={running} dir={dir} />
     </g>
   )
 }
 
-/** Blower cabinet 66x86, fan at 0.82 in the lower half. The speed readout sits inside the top. */
-export function BlowerCabinet({ x, y, running }: { x: number; y: number; running?: boolean }) {
+/** Blower cabinet: 84x86. The speed readout goes at x+6, y+8 and the fan sits below it. */
+export function BlowerCabinet({ x, y, running, dir }: { x: number; y: number; running?: boolean; dir?: Dir }) {
   return (
     <g>
-      <rect className="rasm-cab" x={x} y={y} width={66} height={86} rx="5" />
-      <SymFan cx={x + 33} cy={y + 60} s={0.82} running={running} />
+      <rect className="rasm-cab" x={x} y={y} width={84} height={86} rx="4" />
+      <SymFan cx={x + 42} cy={y + 60} s={0.82} running={running} dir={dir} />
     </g>
   )
 }
+
+/** Water is a solid mix, so a pipe behind it never shows through. */
+const water = (pct: number) => ({
+  fill: `color-mix(in srgb, var(--color-sc-water) ${pct}%, var(--color-sc-vessel))`,
+})
 
 type Box = { x: number; y: number; w: number; h: number }
 
@@ -186,7 +211,7 @@ export function Bioreactor({ x, y, w, h }: Box) {
   return (
     <g aria-hidden="true">
       <rect x={x} y={y} width={w} height={h} rx="4" fill="var(--color-sc-vessel)" stroke="var(--color-sc-edge)" strokeWidth="1.4" />
-      <rect x={x + 6} y={y + h * 0.42} width={w - 12} height={h * 0.58 - 6} fill="var(--color-sc-water)" opacity="0.55" />
+      <rect x={x + 6} y={y + h * 0.42} width={w - 12} height={h * 0.58 - 6} style={water(55)} />
       {[0, 1].map((b) => (
         <g key={b}>
           {Array.from({ length: 7 }).map((_, i) => (
@@ -217,7 +242,7 @@ export function Bioreactor({ x, y, w, h }: Box) {
 export function StripperColumn({ x, y, w, h }: Box) {
   return (
     <g aria-hidden="true">
-      <rect x={x} y={y} width={w} height={h} rx="3" fill="var(--color-sc-vessel)" stroke="var(--color-sc-edge)" strokeWidth="1.4" />
+      <rect x={x} y={y} width={w} height={h} rx="4" fill="var(--color-sc-vessel)" stroke="var(--color-sc-edge)" strokeWidth="1.4" />
       <rect x={x + 7} y={y + 8} width={w - 14} height={h - 40} fill="var(--color-sc-node)" stroke="var(--color-sc-line)" strokeWidth="1" />
       {Array.from({ length: 9 }).map((_, i) => (
         <line
@@ -230,30 +255,40 @@ export function StripperColumn({ x, y, w, h }: Box) {
           strokeWidth="1.2"
         />
       ))}
-      <rect x={x + 7} y={y + h - 30} width={w - 14} height={22} fill="var(--color-sc-water)" opacity="0.5" />
+      <rect x={x + 7} y={y + h - 30} width={w - 14} height={22} style={water(50)} />
     </g>
   )
 }
 
-/** Sump / collection basin — square-cornered, so it reads as civil works rather than a vessel. */
+/** Pump sump or collection basin. */
 export function SumpBasin({ x, y, w, h }: Box) {
   return (
     <g aria-hidden="true">
-      <path
-        d={`M${x},${y} H${x + w} V${y + h} H${x} Z`}
-        fill="var(--color-sc-vessel)"
-        stroke="var(--color-sc-edge)"
-        strokeWidth="1.4"
-      />
-      <rect x={x + 5} y={y + h * 0.34} width={w - 10} height={h * 0.66 - 5} fill="var(--color-sc-water)" opacity="0.5" />
+      <rect x={x} y={y} width={w} height={h} rx="4" fill="var(--color-sc-vessel)" stroke="var(--color-sc-edge)" strokeWidth="1.4" />
+      <rect x={x + 5} y={y + h * 0.34} width={w - 10} height={h * 0.66 - 5} style={water(50)} />
     </g>
   )
 }
 
-/** Inlet / outlet flag. The width grows with the label; it never truncates. */
-export function Flag({ x, y, label, dir = 'r' }: { x: number; y: number; label: string; dir?: 'r' | 'l' }) {
+/**
+ * Off-page connector: where a line leaves the screen. All connectors on one
+ * edge share one width; without `w` it fits its own label.
+ */
+export function Flag({
+  x,
+  y,
+  label,
+  dir = 'r',
+  w: wIn,
+}: {
+  x: number
+  y: number
+  label: string
+  dir?: 'r' | 'l'
+  w?: number
+}) {
   const tip = 14
-  const w = Math.max(96, Math.ceil(label.length * 7.1) + tip + 22)
+  const w = wIn ?? Math.max(96, Math.ceil(label.length * 7.1) + tip + 22)
   const h = 34
   const d =
     dir === 'r'
@@ -269,6 +304,7 @@ export function Flag({ x, y, label, dir = 'r' }: { x: number; y: number; label: 
   )
 }
 
+/** One colour by default. `fluid` only shows inside a .rasm-fluids group (the user preference). */
 export function Pipe({ d, fluid = 'proc', idle }: { d: string; fluid?: string; idle?: boolean }) {
   return <path d={d} className={`rasm-pipe fl-${fluid}${idle ? ' fl-idle' : ''}`} />
 }
@@ -321,7 +357,7 @@ export function ModeChip({ x, y, mode, eqOos }: { x: number; y: number; mode: 'A
   )
 }
 
-/** Priority badge: triangle critical, circle otherwise; faded unless unacknowledged. */
+/** Alarm badge: triangle critical, circle high, diamond medium and low. Lighter once acknowledged. */
 export function AbnormalRing({ at, alarm }: { at: [number, number]; alarm: Alarm }) {
   const crit = alarm.level === 'critical'
   const lo = alarm.level === 'medium' || alarm.level === 'low'
@@ -346,13 +382,9 @@ export function AbnormalRing({ at, alarm }: { at: [number, number]; alarm: Alarm
 }
 
 /**
- * Suppression mark: the alarm is deactivated, the condition is not.
- *
- * Neutral ink and a dashed SQUARE — never an alarm colour, and never the
- * alarm's circle or triangle. "We stopped listening" must not look like
- * "nothing is wrong", and must not look like an alarm either. Icons rather than
- * the register's B / M letters, because an out-of-service "M" would sit
- * directly under a Manual "M" mode chip in the same column.
+ * Suppression mark: the alarm is blocked or out of service. A neutral dashed
+ * square, so it never looks healthy and never looks like an alarm. An icon
+ * rather than B / M, because "M" would sit under a Manual "M" chip.
  */
 export function SuppMark({ at, supp }: { at: [number, number]; supp: Supp }) {
   return (
@@ -373,12 +405,24 @@ export function SuppMark({ at, supp }: { at: [number, number]; supp: Supp }) {
 }
 
 /**
- * Hit wrapper. `mark` is the badge anchor, PASSED IN — a symbol knows its own
- * centre, and getBBox inside an effect never resolves in time.
- *
- * `interactive` stands in for the app's onClick: these pages are static, so the
- * reference carries the role, tab stop and classes that drive :hover and
- * :focus-visible, but no handler.
+ * "?" in a dashed square: we do not know the value or the state.
+ * Neutral on purpose; it is not an alarm.
+ */
+export function QualityMark({ at, small }: { at: [number, number]; small?: boolean }) {
+  const r = small ? 6 : 8
+  return (
+    <g className="rasm-qmark" pointerEvents="none" aria-hidden="true" transform={`translate(${at[0]},${at[1]})`}>
+      <rect x={-r} y={-r} width={r * 2} height={r * 2} rx="3" />
+      <text y={small ? 3.6 : 4.2} textAnchor="middle">
+        ?
+      </text>
+    </g>
+  )
+}
+
+/**
+ * Click target around a symbol. `mark` is where the badge goes, from marks().
+ * `interactive` adds the role, tab stop and hover; the docs have no handler.
  */
 export function Eq({
   interactive,
@@ -387,6 +431,8 @@ export function Eq({
   alarm,
   supp,
   eqOos,
+  comms,
+  state,
   mark,
   className = '',
 }: {
@@ -398,6 +444,10 @@ export function Eq({
   supp?: Supp | null
   /** The MACHINE is locked out by the PLC. Independent of supp. */
   eqOos?: boolean
+  /** The PLC lost contact with the machine. */
+  comms?: boolean
+  /** The state in words, for screen readers: "Running · Auto". */
+  state?: string
   mark?: [number, number]
   className?: string
 }) {
@@ -406,6 +456,7 @@ export function Eq({
   const cls = [
     interactive ? 'rasm-eq' : '',
     eqOos ? 'eq-oos' : '',
+    comms && !eqOos ? 'eq-comms' : '',
     alarm ? `rasm-eq-abn ${tone(alarm)}${alarm.state === 'unack' ? ' unack' : ''}` : '',
     className,
   ]
@@ -413,17 +464,23 @@ export function Eq({
     .join(' ')
   const label = [
     title,
-    eqOos ? 'Equipment out of service' : null,
+    eqOos ? 'Equipment out of service' : comms ? 'Communication lost, state unknown' : state,
     alarm ? alarmTitle(alarm) : sp ? suppTitle(sp) : null,
   ]
     .filter(Boolean)
-    .join(' — ')
+    .join(' · ')
   return (
-    <g className={cls || undefined} role={interactive ? 'button' : undefined} tabIndex={interactive ? 0 : undefined}>
+    <g
+      className={cls || undefined}
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      aria-label={interactive && label ? label : undefined}
+    >
       {label ? <title>{label}</title> : null}
       {children}
       {alarm && mark ? <AbnormalRing at={mark} alarm={alarm} /> : null}
       {sp && mark ? <SuppMark at={mark} supp={sp} /> : null}
+      {comms && !eqOos && !alarm && !sp && mark ? <QualityMark at={mark} /> : null}
     </g>
   )
 }
@@ -459,18 +516,28 @@ export function Tag2({
   )
 }
 
-/** Value readout. The box is not clickable; only the trend icon (right, +13) is. */
+/** Two readout widths only: 72, or 88 when the value and unit need it. */
+export const rdWidth = (value: string, unit?: string) =>
+  value.length * 8.4 + (unit ? (unit.length + 1) * 6 : 0) + 14 <= 72 ? 72 : 88
+
+/**
+ * Value readout. Clicking the box opens the Sensor popup. The trend icon to the
+ * right is a shortcut to Trends, shown on hover and focus.
+ */
 export function RD({
   x,
   y,
-  w = 60,
+  w: wIn,
   h = 25,
   value,
   unit,
+  name,
   alarm,
   supp,
+  quality,
   trendable,
   trendOn,
+  trX,
   mono = true,
 }: {
   x: number
@@ -479,23 +546,54 @@ export function RD({
   h?: number
   value: string
   unit?: string
+  /** What is measured, for screen readers. */
+  name?: string
   alarm?: Alarm | null
   supp?: Supp | null
+  /** Bad: the sensor has failed. Stale: the value has stopped updating. */
+  quality?: 'bad' | 'stale'
   trendable?: boolean
   trendOn?: boolean
+  /** Trend icon position, when the readout sits inside a cabinet. */
+  trX?: number
   mono?: boolean
 }) {
+  const w = wIn ?? rdWidth(value, unit)
   const sp = alarm ? null : supp
+  const text = [
+    [name, value, unit].filter(Boolean).join(' '),
+    quality === 'bad' ? 'Bad value' : quality === 'stale' ? 'Not updating' : null,
+    alarm ? alarmTitle(alarm) : sp ? suppTitle(sp) : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
   return (
-    <g className={`rasm-rd${trendable ? ' t' : ''}${alarm ? ` abn ${tone(alarm)}` : ''}${sp ? ' sup' : ''}`}>
-      <rect className="rasm-rd-box" x={x} y={y} width={w} height={h} rx="4" />
-      <text className={`rasm-rd-v${mono ? '' : ' s'}`} x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle">
-        {value}
-        {unit ? <tspan className="rasm-rd-u"> {unit}</tspan> : null}
-      </text>
+    <g
+      className={`rasm-rd${trendable ? ' t' : ''}${alarm ? ` abn ${tone(alarm)}` : ''}${sp ? ' sup' : ''}${quality ? ` q-${quality}` : ''}`}
+    >
+      <g className="rasm-rd-hit" role="button" tabIndex={0} aria-label={text}>
+        <title>{text}</title>
+        <rect className="rasm-rd-box" x={x} y={y} width={w} height={h} rx="4" />
+        <text
+          className={`rasm-rd-v${mono ? '' : ' s'}`}
+          x={x + w / 2 - (quality ? 5 : 0)}
+          y={y + h / 2 + 5}
+          textAnchor="middle"
+        >
+          {value}
+          {unit ? <tspan className="rasm-rd-u"> {unit}</tspan> : null}
+        </text>
+        {quality ? <QualityMark at={[x + w - 8, y + h / 2]} small /> : null}
+      </g>
       {trendable ? (
-        <g className={`rasm-rd-tr${trendOn ? ' on' : ''}`} transform={`translate(${x + w + 13},${y + h / 2})`} role="button">
-          <rect className="rasm-rd-trhit" x={-11} y={-11} width={22} height={22} />
+        <g
+          className={`rasm-rd-tr${trendOn ? ' on' : ''}`}
+          transform={`translate(${trX ?? x + w + 13},${y + h / 2})`}
+          role="button"
+          tabIndex={0}
+          aria-label={`${trendOn ? 'Remove from' : 'Send to'} Trends: ${name ?? value}`}
+        >
+          <rect className="rasm-rd-trhit" x={-11} y={-15.5} width={31} height={31} />
           <rect className="rasm-rd-trbg" x={-9} y={-9} width={18} height={18} rx={4.5} />
           <g className="rasm-rd-trln" transform="translate(-6.3,-5.6) scale(0.7)">
             <path d="M3 3 L3 13 L15 13" />
@@ -507,11 +605,17 @@ export function RD({
   )
 }
 
-/** Run/stop trend affordance. A step wave, so binary reads apart from the analog line chart. */
-export function SymTrend({ cx, cy, on }: { cx: number; cy: number; on?: boolean }) {
+/** Run/stop trend button. A step wave, so it looks different from the value trend icon. */
+export function SymTrend({ cx, cy, on, name }: { cx: number; cy: number; on?: boolean; name?: string }) {
   return (
-    <g className={`rasm-symtrend${on ? ' on' : ''}`} transform={`translate(${cx},${cy})`} role="button">
-      <rect x={-11} y={-11} width={22} height={22} fill="transparent" />
+    <g
+      className={`rasm-symtrend${on ? ' on' : ''}`}
+      transform={`translate(${cx},${cy})`}
+      role="button"
+      tabIndex={0}
+      aria-label={`${on ? 'Remove run/stop from' : 'Send run/stop to'} Trends${name ? `: ${name}` : ''}`}
+    >
+      <rect x={-11} y={-15.5} width={31} height={31} fill="transparent" />
       <rect className="rasm-symtrend-bg" x={-9} y={-9} width={18} height={18} rx={4.5} />
       <g className="rasm-symtrend-ln" transform="translate(-6.5,-5) scale(0.72)">
         <path d="M1 12 H4 V3 H8 V12 H11 V3 H15" />
@@ -520,35 +624,33 @@ export function SymTrend({ cx, cy, on }: { cx: number; cy: number; on?: boolean 
   )
 }
 
-/** Multiplicity: green running, amber in service but stopped, grey out of service. */
+/** One dot per unit: dark running, grey stopped, hollow ring out of service. */
 export function UnitDots({ cx, y, units }: { cx: number; y: number; units: { run?: boolean; duty?: boolean }[] }) {
   const gap = 16
   const x0 = cx - ((units.length - 1) * gap) / 2
   return (
     <g aria-hidden="true">
-      {units.map((u, i) => (
-        <circle
-          key={i}
-          cx={x0 + i * gap}
-          cy={y}
-          r="5.5"
-          fill={u.run ? 'var(--color-success-solid)' : u.duty ? 'var(--color-warning-mid)' : 'var(--color-sc-stop)'}
-          stroke="var(--color-sc-edge)"
-          strokeWidth="1"
-        />
-      ))}
+      {units.map((u, i) => {
+        const inService = u.run || u.duty
+        return (
+          <circle
+            key={i}
+            cx={x0 + i * gap}
+            cy={y}
+            r="5.5"
+            fill={u.run ? 'var(--color-sc-run)' : u.duty ? 'var(--color-sc-stop)' : 'none'}
+            stroke={inService ? 'var(--color-sc-edge)' : 'var(--color-sc-stop)'}
+            strokeWidth={inService ? 1 : 1.5}
+          />
+        )
+      })}
     </g>
   )
 }
 
-/* ── department-overview stage glyphs ──────────────────────────────────────
- *
- * One symbol stands for a whole process stage, the way the legacy Oversikt
- * sheet does: the combined department sheet draws ONE drum filter and carries
- * multiplicity in a row of UnitDots under it, rather than stacking three full
- * P&IDs. These are deliberately plainer than the equipment symbols above —
- * they are never in alarm and never carry a run state, because the stage is
- * the subject and the equipment inside it is not drawn.
+/* ── department overview symbols ──
+ * One symbol for a whole process stage, with UnitDots under it. Plainer than the
+ * equipment symbols: they never show a run state or an alarm.
  */
 const vessel = {
   fill: 'var(--color-sc-vessel)',
@@ -561,8 +663,8 @@ type Stage = { cx: number; cy: number }
 export function StageTank({ cx, cy }: Stage) {
   return (
     <g aria-hidden="true">
-      <rect x={cx - 46} y={cy - 34} width="92" height="68" rx="6" {...vessel} />
-      <rect x={cx - 41} y={cy - 6} width="82" height="35" rx="4" fill="var(--color-sc-water)" opacity=".5" />
+      <rect x={cx - 46} y={cy - 34} width="92" height="68" rx="4" {...vessel} />
+      <rect x={cx - 41} y={cy - 6} width="82" height="35" rx="4" style={water(50)} />
     </g>
   )
 }
@@ -577,7 +679,7 @@ export function StageHopper({ cx, cy }: Stage) {
         width="28"
         height="16"
         rx="3"
-        fill="var(--color-sc-stop)"
+        fill="var(--color-sc-line)"
         stroke="var(--color-sc-edge)"
         strokeWidth="1.2"
       />
@@ -588,7 +690,7 @@ export function StageHopper({ cx, cy }: Stage) {
 export function StageDrum({ cx, cy }: Stage) {
   return (
     <g aria-hidden="true">
-      <rect x={cx - 46} y={cy - 32} width="92" height="64" rx="6" {...vessel} />
+      <rect x={cx - 46} y={cy - 32} width="92" height="64" rx="4" {...vessel} />
       <circle cx={cx} cy={cy} r="21" fill="none" stroke="var(--color-sc-edge)" strokeWidth="1.6" />
       <path d={`M${cx - 21},${cy} H${cx + 21} M${cx},${cy - 21} V${cy + 21}`} stroke="var(--color-sc-edge)" strokeWidth="1.2" />
     </g>
@@ -598,7 +700,7 @@ export function StageDrum({ cx, cy }: Stage) {
 export function StageHx({ cx, cy }: Stage) {
   return (
     <g aria-hidden="true">
-      <rect x={cx - 36} y={cy - 34} width="72" height="68" rx="5" {...vessel} />
+      <rect x={cx - 36} y={cy - 34} width="72" height="68" rx="4" {...vessel} />
       <path
         d={`M${cx - 36},${cy - 34} L${cx + 36},${cy + 34} M${cx + 36},${cy - 34} L${cx - 36},${cy + 34}`}
         stroke="var(--color-sc-edge)"
@@ -619,8 +721,8 @@ export function StageCone({ cx, cy }: Stage) {
 export function StageDose({ cx, cy }: Stage) {
   return (
     <g aria-hidden="true">
-      <rect x={cx - 26} y={cy - 34} width="52" height="50" rx="5" {...vessel} />
-      <rect x={cx - 22} y={cy - 8} width="44" height="20" rx="3" fill="var(--color-sc-water)" opacity=".5" />
+      <rect x={cx - 26} y={cy - 34} width="52" height="50" rx="4" {...vessel} />
+      <rect x={cx - 22} y={cy - 8} width="44" height="20" rx="3" style={water(50)} />
       <path d={`M${cx},${cy + 16} V${cy + 30}`} stroke="var(--color-sc-edge)" strokeWidth="1.4" />
     </g>
   )
@@ -629,14 +731,14 @@ export function StageDose({ cx, cy }: Stage) {
 export function StagePanel({ cx, cy }: Stage) {
   return (
     <g aria-hidden="true">
-      <rect x={cx - 34} y={cy - 28} width="68" height="56" rx="5" {...vessel} />
+      <rect x={cx - 34} y={cy - 28} width="68" height="56" rx="4" {...vessel} />
       <rect
         x={cx - 24}
         y={cy - 18}
         width="48"
         height="26"
         rx="3"
-        fill="var(--color-sc-stop)"
+        fill="var(--color-sc-line)"
         stroke="var(--color-sc-edge)"
         strokeWidth="1"
       />
@@ -644,11 +746,7 @@ export function StagePanel({ cx, cy }: Stage) {
   )
 }
 
-/**
- * Each glyph's half-width, so a pipe lands ON the symbol rather than short of
- * it. A fixed value was wrong the moment the shapes stopped being the same
- * size: the 30-wide cone left a visible gap at a shared 52.
- */
+/** Half the width of each symbol, so a pipe ends on its edge. */
 export const STAGE_HALF: Record<string, number> = {
   tank: 46,
   hopper: 38,
@@ -661,67 +759,128 @@ export const STAGE_HALF: Record<string, number> = {
   panel: 34,
 }
 
-/**
- * The canonical cluster. Every mimic is authored to this geometry, taken from
- * the RAS lift pump:
- *
- *   readout    x cx-33, y cy-48, 66x25
- *   mode chip  x cx-40, y cy-20
- *   badge      [cx-32, cy+9] — the mode-chip column, under the chip
- *   run trend  cx+30
- *   tag        baseline cy+40, description lines +13 / +25
- *
- * Fans sit their chip lower: chip cy-8, badge cy+26.
- */
-export const CLUSTER = {
-  rd: (cx: number, cy: number) => ({ x: cx - 33, y: cy - 48, w: 66 }),
-  chip: (cx: number, cy: number, fan = false) => ({ x: cx - 40, y: fan ? cy - 8 : cy - 20 }),
-  badge: (cx: number, cy: number, fan = false): [number, number] => [cx - 32, fan ? cy + 26 : cy + 9],
-  trend: (cx: number, cy: number) => ({ cx: cx + 30, cy }),
-  tag: (cx: number, cy: number) => ({ x: cx, y: cy + 40 }),
+/** Half width and half height of each symbol at its normal size. */
+export const HALF = {
+  pump: [20.5, 20.5],
+  fan: [20.5, 20.5],
+  motor: [20.4, 20.4],
+  valve: [15.8, 10.3],
+  drum: [42, 35],
+  blower: [42, 43],
 } as const
 
-export function EquipmentCluster({
+/**
+ * Where the mode chip, alarm badge and run/stop trend go. One rule for every
+ * symbol: chip and badge on the left, trend on the right, and nothing on the
+ * centre line, because that is where pipes enter.
+ */
+export function marks(cx: number, cy: number, hw: number, hh: number) {
+  const top = cy - Math.max(hh, 20)
+  return {
+    chip: [cx - hw - 20, top] as [number, number],
+    badge: [cx - hw - 11.5, cy + 13] as [number, number],
+    trend: [cx + hw + 12, top + 8.5] as [number, number],
+  }
+}
+
+const stateWords = (running?: boolean, mode?: 'A' | 'M') =>
+  `${running ? 'Running' : 'Stopped'} · ${mode === 'M' ? 'Manual' : 'Auto'}`
+
+/** A symbol with its chip, badge, trend button, readout and label, all placed by marks(). */
+export function Unit({
   kind = 'pump',
   cx,
   cy,
+  dir,
   running,
   mode = 'A',
   alarm,
+  supp,
+  eqOos,
+  comms,
+  water: inWater,
   value,
   unit = 'Hz',
   tag,
   name,
-  trendValueOn,
-  trendRunOn,
+  desc,
+  label = true,
+  valueAlarm,
+  className,
 }: {
-  kind?: 'pump' | 'fan' | 'valve'
+  kind?: 'pump' | 'fan' | 'motor' | 'valve' | 'drum' | 'blower'
   cx: number
   cy: number
+  dir?: Dir
   running?: boolean
   mode?: 'A' | 'M'
   alarm?: Alarm | null
+  supp?: Supp | null
+  eqOos?: boolean
+  comms?: boolean
+  water?: boolean
   value?: string
   unit?: string
   tag?: string
   name: string
-  trendValueOn?: boolean
-  trendRunOn?: boolean
+  desc?: string[]
+  label?: boolean
+  /** Outline the readout too, when the alarm is on the same tag. */
+  valueAlarm?: boolean
+  className?: string
 }) {
-  const S = kind === 'fan' ? SymFan : kind === 'valve' ? SymValve : SymPump
-  const fan = kind === 'fan'
-  const rd = CLUSTER.rd(cx, cy)
-  const chip = CLUSTER.chip(cx, cy, fan)
-  const t = CLUSTER.tag(cx, cy)
+  const [hw, hh] = HALF[kind]
+  const m = marks(cx, cy, hw, hh)
+  const box = kind === 'drum' || kind === 'blower'
+  // a cabinet's trend buttons sit outside it, level with the readout and the machine inside
+  const glyphY = kind === 'drum' ? cy + 12 : cy + 17
+  const trend: [number, number] = box ? [cx + 55, glyphY] : m.trend
+  const S = kind === 'fan' ? SymFan : kind === 'motor' ? SymMotor : SymPump
+  const rdY = kind === 'drum' ? cy - hh + 6 : kind === 'blower' ? cy - hh + 8 : cy - hh - 34.5
   return (
-    <g>
-      {value != null ? <RD {...rd} value={value} unit={unit} trendable={!!tag} trendOn={trendValueOn} /> : null}
-      <Eq title={name} alarm={alarm} mark={CLUSTER.badge(cx, cy, fan)} interactive>
-        <S cx={cx} cy={cy} running={running} />
+    <g className="rasm-unit">
+      <Eq
+        title={name}
+        state={stateWords(running, mode)}
+        alarm={alarm}
+        supp={supp}
+        eqOos={eqOos}
+        comms={comms}
+        mark={m.badge}
+        className={className}
+        interactive
+      >
+        {kind === 'valve' ? (
+          <SymValve cx={cx} cy={cy} running={running} />
+        ) : kind === 'drum' ? (
+          <DrumFilterBox x={cx - hw} y={cy - hh} running={running} dir={dir} />
+        ) : kind === 'blower' ? (
+          <BlowerCabinet x={cx - hw} y={cy - hh} running={running} dir={dir} />
+        ) : (
+          <S cx={cx} cy={cy} running={running} dir={dir} water={inWater} />
+        )}
       </Eq>
-      <ModeChip {...chip} mode={mode} />
-      {kind !== 'valve' ? <SymTrend {...CLUSTER.trend(cx, cy)} on={trendRunOn} /> : null}
-      <Tag2 {...t} tag={tag} desc={[name]} alarm={alarm} />
+      <ModeChip x={m.chip[0]} y={m.chip[1]} mode={mode} eqOos={eqOos} />
+      {kind !== 'valve' ? <SymTrend cx={trend[0]} cy={trend[1]} name={name} /> : null}
+      {value != null ? (
+        <RD
+          x={cx - rdWidth(value, unit) / 2}
+          y={rdY}
+          value={value}
+          unit={unit}
+          name={`${name}, speed`}
+          alarm={valueAlarm ? alarm : null}
+          quality={comms ? 'stale' : undefined}
+          trendable
+          trX={box ? cx + 55 : undefined}
+        />
+      ) : null}
+      {label ? <Tag2 x={cx} y={cy + hh + 18} tag={tag} desc={desc ?? [name]} alarm={alarm} /> : null}
     </g>
   )
+}
+
+/** Shown for about 3 seconds around a unit when the user comes from its alarm. */
+export function LocateRing({ x, y, w, h }: Box) {
+  return <rect className="rasm-locate" x={x - 7} y={y - 7} width={w + 14} height={h + 14} rx="8" pointerEvents="none" />
 }

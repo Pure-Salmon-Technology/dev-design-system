@@ -1,5 +1,12 @@
-import { SymPump, Eq, CLUSTER } from '../../../components/scada'
+import ProcessDemo, { ProcessLegend } from '../../../components/process-demo'
 import { Mobile, mobileItems } from '../../../components/scope'
+
+const tiles = [
+  ['Speed', '0', 'Hz'],
+  ['Current', '0', 'A'],
+  ['Power', '0', 'kW'],
+  ['Runtime', '4 128', 'h'],
+]
 
 export default function ScadaLoopPage() {
   return (
@@ -7,86 +14,83 @@ export default function ScadaLoopPage() {
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
       <h1 className="text-2xl font-bold tracking-tight text-ink">SCADA loop</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
-        A process mimic paired with a detail dock. The diagram answers &ldquo;what is the plant
-        doing&rdquo;; the dock answers &ldquo;what about this one thing&rdquo;. Selecting a node on
-        the mimic fills the dock without leaving the screen.
+        How a process screen works: the drawing shows what the plant is doing, and clicking
+        something opens a popup with its details. The drawing stays in view the whole time.
       </p>
 
-      <h2 className="mt-10 text-base font-bold text-ink">Mimic + dock</h2>
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_280px] gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        {/* mimic */}
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-[13px] font-bold text-ink">RAS 2 · recirculation loop</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-2 py-0.5 font-mono text-[11px] font-bold text-success-text">
-              <span className="h-[6px] w-[6px] rounded-full bg-success" />
-              Live
+      <h2 className="mt-10 text-base font-bold text-ink">The drawing</h2>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        Lift pump 1 has a critical alarm and has stopped: it is grey, turned across the pipe, and
+        has a red triangle. The pump sump temperature has stopped updating, so it is dashed with a
+        &ldquo;?&rdquo;.
+      </p>
+      <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+        <p className="mb-3 text-[13px] font-bold text-ink">RAS</p>
+        <ProcessDemo alarm={{ level: 'critical', state: 'unack' }} locate />
+        <ProcessLegend />
+      </div>
+      <p className="mt-2 text-xs text-slate-500">
+        The ring around Lift pump 1 is what the user sees for about 3 seconds after opening the
+        screen from its alarm.
+      </p>
+
+      <h2 className="mt-10 text-base font-bold text-ink">The popups</h2>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+        Equipment opens the Equipment popup. A readout opens the Sensor popup.
+      </p>
+      <div className="mt-5 grid grid-cols-1 items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-lg">
+          <div className="border-b border-slate-200 px-4 py-3">
+            <p className="text-[15px] font-bold text-ink">Lift pump 1</p>
+            <p className="mt-0.5 font-mono text-[11px] text-slate-500">DPT1-SMP0-PU1</p>
+          </div>
+          <div className="flex items-center justify-between px-4 py-3">
+            <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-600">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-sc-stop" />
+              Stopped · Auto
+            </span>
+            <span className="rounded-md bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-ink">
+              Start
             </span>
           </div>
-          <svg viewBox="0 0 460 200" className="rasm block h-auto w-full" role="img" aria-label="Tank TK-04 at 6.2 milligrams per litre, below band, feeding recirculation pump PU-11A which is running">
-            {/* tank */}
-            <path d="M40 42 h104 v92 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 Z" fill="var(--color-sc-vessel)" stroke="var(--color-sc-edge)" strokeWidth="1.5" />
-            <path d="M40 86 h104 v48 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 Z" fill="var(--color-sc-water)" opacity="0.5" />
-            <text x="92" y="34" textAnchor="middle" className="font-mono text-[11px] font-bold" fill="var(--color-ink)">TK-04</text>
-
-            {/* oxygen (gas, dashed) */}
-            <line x1="92" y1="42" x2="92" y2="16" stroke="var(--color-fl-o2)" strokeWidth="4" strokeDasharray="7 5" strokeLinecap="round" />
-
-            {/* pipes */}
-            <line x1="144" y1="106" x2="212" y2="106" stroke="var(--color-fl-proc)" strokeWidth="5" strokeLinecap="round" />
-            <line x1="252" y1="106" x2="336" y2="106" stroke="var(--color-fl-proc)" strokeWidth="5" strokeLinecap="round" />
-
-            {/* pump; selected */}
-            <g className="rasm">
-              <circle cx="232" cy="106" r="24" fill="none" stroke="var(--color-primary)" strokeWidth="2.4" />
-              <SymPump cx={232} cy={106} running />
-            </g>
-            <text x="232" y="146" textAnchor="middle" className="font-mono text-[10px]" fill="var(--color-ink)" stroke="var(--color-sc-halo)" strokeWidth="3" paintOrder="stroke">PU-11A</text>
-
-            {/* readout; abnormal */}
-            <rect x="336" y="86" width="86" height="40" rx="4" fill="#fff" stroke="var(--color-sc-abnormal)" strokeWidth="2.4" />
-            <text x="379" y="102" textAnchor="middle" className="font-mono text-[9px]" fill="var(--color-slate-500)">DO-0403</text>
-            <text x="379" y="118" textAnchor="middle" className="font-mono text-[13px] font-bold" fill="var(--color-critical-text)">6.2 mg/L</text>
-          </svg>
-
-          {/* fluid legend */}
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-slate-100 pt-3">
-            {[
-              ['Process water', 'var(--color-fl-proc)', false],
-              ['Oxygen', 'var(--color-fl-o2)', true],
-            ].map(([l, c, dashed]) => (
-              <span key={l as string} className="inline-flex items-center gap-2 text-[11px] text-slate-500">
-                <svg width="24" height="8" viewBox="0 0 24 8" aria-hidden>
-                  <line x1="1" y1="4" x2="23" y2="4" stroke={c as string} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={dashed ? '6 4' : undefined} />
-                </svg>
-                {l}
+          <div className="flex flex-wrap gap-x-4 border-b border-slate-200 px-4 text-[13px] text-slate-600">
+            {['Overview', 'Trend', 'Alarms', 'Log', 'Notes', 'Maintenance', 'Admin'].map((t, i) => (
+              <span
+                key={t}
+                className={i === 0 ? 'border-b-[3px] border-primary py-2 font-bold text-primary-text' : 'py-2'}
+              >
+                {t}
               </span>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2 p-4">
+            {tiles.map(([l, v, u]) => (
+              <div key={l} className="rounded-md bg-slate-50 px-3 py-2">
+                <p className="text-xs text-slate-600">{l}</p>
+                <p className="font-mono text-sm font-bold text-ink tabular-nums">
+                  {v} <span className="text-[11px] font-normal text-slate-500">{u}</span>
+                </p>
+              </div>
             ))}
           </div>
         </div>
 
-        {/* dock */}
-        <div className="rounded-xl border border-slate-200 bg-white">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-lg">
           <div className="border-b border-slate-200 px-4 py-3">
-            <p className="text-[13px] font-bold text-ink">PU-11A</p>
-            <p className="mt-0.5 text-[11px] text-slate-500">Recirculation pump</p>
+            <p className="text-[15px] font-bold text-ink">Pump sump temperature</p>
+            <p className="mt-0.5 font-mono text-[11px] text-slate-500">DPT1-SMP0-TT1</p>
           </div>
           <div className="px-4 py-3">
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-success-text">
-              <span className="h-[7px] w-[7px] rounded-full bg-success" />
-              Running
-            </span>
-            <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
-              {[['Flow', '284 m³/h'], ['Speed', '1 440 rpm'], ['Current', '18.2 A'], ['Runtime', '4 128 h']].map(([l, v]) => (
-                <div key={l} className="flex flex-col gap-0.5">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.5px] text-slate-400">{l}</span>
-                  <span className="font-mono text-xs text-ink tabular-nums">{v}</span>
-                </div>
-              ))}
-            </div>
-            <button className="mt-4 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm">
-              Open equipment
-            </button>
+            <p className="inline-flex items-center gap-2 rounded border border-dashed border-slate-400 px-2 py-0.5 font-mono text-lg font-bold text-slate-500">
+              8.7 °C
+              <span
+                aria-hidden
+                className="inline-flex h-4 w-4 items-center justify-center rounded-[3px] border border-dashed border-slate-500 font-sans text-[11px]"
+              >
+                ?
+              </span>
+            </p>
+            <p className="mt-2 text-xs text-slate-600">Not updating · Last good value 14:09</p>
           </div>
         </div>
       </div>
@@ -126,20 +130,27 @@ export default function ScadaLoopPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules</p>
         <ul className="mt-3 space-y-2">
           {[
+            <>Every machine opens its own popup, with its own tag and state.</>,
             <>
-              The mimic is quiet by default. Normal equipment is neutral gray; saturated colour on
-              a diagram means abnormal, and nothing else.
+              The drawing, the overview and the popup read the same tags. A pump stopped in the popup
+              shows as stopped on the drawing at once, with 0 Hz.
             </>,
             <>
-              Values live in white node boxes, not floating over the schematic. Any label that must
-              float gets the halo outline.
+              Every change to the process is confirmed before it is written, and is then listed in
+              Maneuver history.
             </>,
             <>
-              Selecting a node fills the dock; it never navigates away.
+              From an alarm, scroll the unit into view and show a ring around it for about 3 seconds.
             </>,
             <>
-              Mimics scale with their pane and never declare a minimum width. The two-pane layout
-              stacks at 1180px with a clamped rail.
+              Text on the drawing is never smaller than 10px. On a narrow screen the drawing scrolls
+              or is dragged; dragging never opens a popup.
+            </>,
+            <>
+              Values sit in readout boxes, not loose on the drawing.
+            </>,
+            <>
+              Show normal equipment in grey. Strong colour is only for alarms.
             </>,
             ...mobileItems(<>
               There is no mobile mimic. On a phone the loop is a status line and a list of readings.

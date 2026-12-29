@@ -96,7 +96,7 @@ export default function BrandAndLogoPage() {
             <li>· Put the logo in the top bar, on cards or in dialogs</li>
             <li>· Use brand navy as a UI colour; the interface uses the slate ramp</li>
             <li>· Recolour the mark to a status colour</li>
-            <li>· Add a logo watermark behind a mimic or a chart</li>
+            <li>· Add a logo watermark behind a process screen or a chart</li>
           </ul>
         </div>
       </div>

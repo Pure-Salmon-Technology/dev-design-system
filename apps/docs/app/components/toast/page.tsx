@@ -13,7 +13,7 @@ const variants: Variant[] = [
     name: 'Toast',
     platform: 'Desktop',
     description:
-      'A dark ink pill confirming a completed action, with the undo affordance built in. It states what happened and to what; never a bare “Saved”.',
+      'A dark ink pill confirming a completed action, with Undo when the action can be reversed. It states what happened and to what; never a bare “Saved”.',
     preview: (
       <div className="flex flex-col gap-3">
         <div className="flex w-[420px] items-center gap-2.5 rounded-[13px] bg-ink px-4 py-3 text-[13px] font-semibold text-white shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
@@ -65,7 +65,7 @@ const variants: Variant[] = [
           <span className="text-success">
             <Check />
           </span>
-          Alarm acknowledged
+          1 alarm blocked
           <button className="relative ml-auto shrink-0 rounded-lg border border-white/28 bg-white/[0.14] px-[11px] py-1.5 text-xs font-bold text-white">
             Undo
           </button>
@@ -148,8 +148,12 @@ export default function ToastPage() {
             &ldquo;Saved&rdquo; is not, especially after a bulk action.
           </>,
           <>
-            Anything reversible carries <strong>Undo</strong> in the toast. That is the only place
-            the operator will look for it.
+            Offer <strong>Undo</strong> only when the action can be reversed: block, reactivate, take
+            out of service and return to service.
+          </>,
+          <>
+            Acknowledge has no Undo, because Ignition cannot undo it. The toast only confirms it, for
+            example &ldquo;1 alarm acknowledged&rdquo;.
           </>,
           <>
             A toast is wrapped in a live region so a screen reader announces it.

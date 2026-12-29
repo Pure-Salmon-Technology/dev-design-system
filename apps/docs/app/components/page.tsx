@@ -68,7 +68,7 @@ const allGroups: { group: string; items: Entry[] }[] = [
       { name: 'Pagination', href: '/components/pagination', description: ifMobile('Pager on desktop, load-more on mobile.', 'Page numbers and rows per page.'), platform: 'Both' },
       { name: 'Sparkline', href: '/components/sparkline', description: 'A word-sized trace beside a value.', platform: 'Both' },
       { name: 'Trend chart', href: '/components/trend-chart', description: 'History with a scale and thresholds.', platform: 'Both' },
-      { name: 'SCADA symbols', href: '/components/scada-symbols', description: 'Equipment, pipes and fluid line coding.', platform: 'Desktop' },
+      { name: 'SCADA symbols', href: '/components/scada-symbols', description: 'Equipment, readouts, alarm badges and pipes.', platform: 'Desktop' },
     ],
   },
   {
@@ -77,7 +77,7 @@ const allGroups: { group: string; items: Entry[] }[] = [
       { name: 'Dialog', href: '/components/dialog', description: 'Modal that collects a decision.', platform: 'Desktop' },
       { name: 'Drawer', href: '/components/drawer', description: 'Right-hand detail panel.', platform: 'Desktop' },
       { name: 'Bottom sheet', href: '/components/bottom-sheet', description: 'The mobile dialog, plus centred confirms.', platform: 'Mobile' },
-      { name: 'Toast', href: '/components/toast', description: 'Transient confirmation with undo.', platform: 'Both' },
+      { name: 'Toast', href: '/components/toast', description: 'Short confirmation, with Undo where possible.', platform: 'Both' },
     ],
   },
 ]

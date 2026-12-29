@@ -33,7 +33,10 @@ export const palette = {
   black: '#000000',
 
   // ── Brand / semantic base ────────────────────────────────────────────────
-  primary:  '#00AEEE', // brand cyan: links, focus, selection
+  primary:  '#00AEEE', // brand cyan: links, selection
+  // Keyboard focus. Brand cyan is only 2.4:1 on white; this is 5.5:1.
+  focusRing:       '#00719B',
+  focusRingChrome: '#00AEEE', // focus inside the dark sidebar
   success:  '#00C483', // indicator green: bright, never carries text
   warning:  '#FBA100',
   critical: '#F53E39',
@@ -122,8 +125,8 @@ export const severityChip = {
 } as const
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Process-fluid line coding; SCADA mimic pipes.
-// Deliberately subtle: alarm status must still read louder than any pipe.
+// Process-fluid colours. Optional: pipes are one colour (scada.pipe) unless the
+// user picks colour by fluid in Preferences.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const fluids = {
@@ -141,38 +144,45 @@ export const fluids = {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SCADA equipment palette (ISA-101 HP-HMI).
-// NORMAL is neutral gray; color is reserved for ABNORMAL.
+// NORMAL is neutral grey; colour is for ABNORMAL.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const scada = {
-  pipe:        '#B8C2CF',
+  canvas:      '#F8FAFC', // the process-screen background, same as the page
+  pipe:        '#7C8796', // every pipe, unless the user picks colour by fluid
   node:        '#FFFFFF',
-  edge:        '#222B3A',
-  vessel:      '#D9D1C8',
-  water:       '#9E9E9E',
-  line:        '#9AA3AF',
-  fillLite:    '#E4E9F0',
-  cabinet:     '#EDE7DF',
-  cabinetEdge: '#B9B0A4',
-  halo:        '#FFFFFF',
-  run:         '#3C4A5E', // running / open: energized (solid neutral)
-  stop:        '#C9D2DC', // stopped / closed: de-energized (light neutral)
-  abnormal:    '#F53E39', // equipment in alarm: the ONLY saturated symbol color
-  // Manual mode. An amber FAMILY, deliberately NOT palette.warning (#FBA100):
-  // a manual chip in the exact high-alarm amber, sitting beside a high-alarm
-  // badge, reads as a second warning. This marks a MODE, not a fault.
-  //
-  // Outline and letter share this one token, so there is no fill/ink pair to
-  // keep legible; it only has to clear 4.5:1 against scada.node, the chip's own
-  // fill, and stay quieter than the alarm badges next to it.
+  edge:        '#9AA5B3',
+  boxEdge:     '#9AA5B3', // analyser and UV boxes
+  valveEdge:   '#0F172A', // valves keep a crisp outline when closed
+  vessel:      '#E1E6EC',
+  water:       '#C3CCD7', // mixed 50-55% with the vessel when drawn
+  line:        '#B7C0CB',
+  fillLite:    '#FFFFFF', // light ground inside a symbol; same as node
+  cabinet:     '#E4E8ED',
+  cabinetEdge: '#9AA5B3',
+  halo:        '#F8FAFC', // same as canvas; drawn in dark and legacy only
+  label:       '#4D5561', // description text under a tag
+  run:         '#0F172A', // running / open: the darkest thing on the canvas
+  stop:        '#76808E', // stopped / closed: mid grey, 3:1 or more on canvas and vessel
+  abnormal:    '#F53E39', // critical alarm badge
+  // Manual mode. Not palette.warning: a manual chip beside a High badge would
+  // read as a second warning. Outline and letter share this one token.
   manual:      '#9A5C00',
-  // Medium and low alarms. They earn their own yellow and their own SHAPE (a
-  // diamond) rather than sharing the high amber circle: the mimic used to carry
-  // two tones where the register carries five, so a medium and a low were
-  // indistinguishable from a high. `edge` and `text` are the readout pair.
+  // Low alarms: a yellow diamond. Medium uses sev-med. `edge` and `text` are
+  // for the readout and the tag.
   alarmLo:     '#F2CC2E',
   alarmLoEdge: '#C9A300',
   alarmLoText: '#6B5700',
+  // High alarm text on a process screen: darker than warning-text, so it stays
+  // readable on vessel water.
+  alarmHighText: '#7A4F00',
+  // Acknowledged badges: a solid lighter fill. Opacity let the pipe show through.
+  ackCrit:     '#FAB0AE',
+  ackCritInk:  '#7A1512',
+  ackHigh:     '#FBD79E',
+  ackMed:      '#B9CCF6',
+  ackLo:       '#F9E8A1',
+  ackInk:      '#0F182B',
 } as const
 
 // ─────────────────────────────────────────────────────────────────────────────

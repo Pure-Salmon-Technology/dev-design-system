@@ -1536,37 +1536,45 @@ def writeSetpoint(tagPath, newValue, reason, user):
         The process templates in your base project, or{' '}
         <C>ia.shapes.svg</C> with the downloaded symbols. Place them in{' '}
         <C>ia.container.coord</C>: the one place absolute geometry is correct.
-        Perspective&rsquo;s own <C>ia.symbol.pump</C>, <C>valve</C>, <C>motor</C> and{' '}
+        Perspective&rsquo;s own{' '}<C>ia.symbol.pump</C>, <C>valve</C>, <C>motor</C> and{' '}
         <C>vessel</C> do not match these symbols.
       </>
     ),
     script: {
-      label: 'Pipes · fluid line coding, gases dashed',
+      label: 'Pipe, and expressions for the symbol',
       code: `{
   "type": "ia.shapes.path",
   "props": {
     "path": "M144 112 H212",
     "fill": { "paint": "none" },
     "stroke": {
-      "paint": "var(--njord-fl-proc)",
+      "paint": "var(--njord-sc-pipe)",
       "width": 5,
       "linecap": "round"
     }
   }
 }
 
-/* gas lines add dashArray to "stroke" so the coding survives a
-   monochrome print and a colour-blind reader */
-"dashArray": "7 5"     /* --njord-fl-o2, --njord-fl-gas */`,
+/* symbol fill */
+if({view.params.running}, 'var(--njord-sc-run)', 'var(--njord-sc-stop)')
+
+/* rotation: pumps, fans and motors turn 90 degrees when stopped */
+{view.params.flowAngle} + if({view.params.running}, 0, 90)
+
+/* show the "?" when the tag quality is not good */
+!isGood({view.params.value})`,
     },
     notes: [
       <>
-        Normal is gray. Running and stopped differ by lightness, not hue:{' '}
-        <C>--njord-sc-abnormal</C> is the only saturated symbol colour on a mimic.
+        Fill is running or stopped only. Show an alarm with a badge on top of the symbol; do not
+        bind it to the fill or the outline.
       </>,
       <>
-        Readouts go in white node boxes, not floating over the schematic. A label
-        that must float needs the halo outline.
+        A value can have good quality and still be old. For tags that should change often, also
+        compare the timestamp with a limit.
+      </>,
+      <>
+        Put all pipes in one drawing at the back, then labels, then symbols.
       </>,
       <>
         Give clickable equipment a keyboard path. Perspective cannot set{' '}
@@ -1762,8 +1770,8 @@ system.perspective.openPopup("confirm", "Njord/Mobile/Confirm",
     notes: [
       <>Name the object and the count. &ldquo;Saved&rdquo; is useless after a bulk action.</>,
       <>
-        Anything reversible carries Undo in the toast; that is the only place the
-        operator will look for it.
+        Offer Undo when the action has a reverse in Ignition: shelve and unshelve, enable and
+        disable.
       </>,
       <>
         Ignition cannot undo an acknowledge. Do not offer Undo for it.

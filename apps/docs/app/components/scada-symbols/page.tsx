@@ -3,30 +3,30 @@ import { asset } from '../../../components/asset'
 import { ignitionSpecs } from '../../../components/ignition-specs'
 import type { Alarm, Supp } from '../../../components/scada'
 import {
-  Eq,
-  SymTrend,
-  Pipe,
-  Tag2,
+  AbnormalRing,
   Bioreactor,
-  SymPump,
-  SymFan,
-  SymMotor,
-  SymValve,
-  SymCone,
-  DrumFilterBox,
-  BlowerCabinet,
-  SumpBasin,
-  StageTank,
-  StageHopper,
-  StageDrum,
-  StageHx,
+  Flag,
+  LocateRing,
+  ModeChip,
+  Pipe,
+  QualityMark,
+  RD,
   StageCone,
   StageDose,
+  StageDrum,
+  StageHopper,
+  StageHx,
   StagePanel,
-  ModeChip,
-  EquipmentCluster,
-  RD,
-  Flag,
+  StageTank,
+  SumpBasin,
+  SuppMark,
+  SymCone,
+  SymFan,
+  SymMotor,
+  SymPump,
+  SymValve,
+  Tag2,
+  Unit,
   UnitDots,
 } from '../../../components/scada'
 
@@ -73,154 +73,104 @@ type Col = {
   alarm?: Alarm
   supp?: Supp
   eqOos?: boolean
+  comms?: boolean
   /** Docs-only: a static page cannot hover or focus itself. */
   cls?: string
 }
 
-/** Every state a symbol can be in, laid out as the application spec sheet does. */
 const COLS: Col[] = [
   { k: 'run', l: 'Running', sub: 'Auto', running: true },
   { k: 'stop', l: 'Stopped', sub: 'Auto', running: false },
   { k: 'man', l: 'Manual', sub: 'Running', running: true, mode: 'M' },
-  { k: 'hu', l: 'High', sub: 'Unacked', running: true, alarm: { level: 'high', state: 'unack' } },
-  { k: 'ha', l: 'High', sub: 'Acked', running: true, alarm: { level: 'high', state: 'ack' } },
-  { k: 'cu', l: 'Critical', sub: 'Unacked', running: false, alarm: { level: 'critical', state: 'unack' } },
-  { k: 'ca', l: 'Critical', sub: 'Acked', running: false, alarm: { level: 'critical', state: 'ack' } },
-  { k: 'mu', l: 'Medium / Low', sub: 'Unacked', running: true, alarm: { level: 'medium', state: 'unack' } },
-  { k: 'ma', l: 'Medium / Low', sub: 'Acked', running: true, alarm: { level: 'low', state: 'ack' } },
-  { k: 'hr', l: 'Returned', sub: 'Not acked', running: true, alarm: { level: 'high', state: 'returned' } },
-  { k: 'blk', l: 'Blocked', sub: 'Alarm deactivated', running: true, supp: 'blocked' },
-  { k: 'oos', l: 'Out of service', sub: 'Alarm deactivated', running: true, supp: 'oos' },
-  { k: 'eqoos', l: 'Equipment OOS', sub: 'PLC lock-out', running: false, eqOos: true },
-  { k: 'hover', l: 'Hover', sub: 'Pointer', running: true, cls: 'is-hover' },
+  { k: 'cu', l: 'Critical', sub: 'Unacknowledged', running: false, alarm: { level: 'critical', state: 'unack' } },
+  { k: 'ca', l: 'Critical', sub: 'Acknowledged', running: false, alarm: { level: 'critical', state: 'ack' } },
+  { k: 'hu', l: 'High', sub: 'Unacknowledged', running: true, alarm: { level: 'high', state: 'unack' } },
+  { k: 'ha', l: 'High', sub: 'Acknowledged', running: true, alarm: { level: 'high', state: 'ack' } },
+  { k: 'mu', l: 'Medium', sub: 'Unacknowledged', running: true, alarm: { level: 'medium', state: 'unack' } },
+  { k: 'ma', l: 'Medium', sub: 'Acknowledged', running: true, alarm: { level: 'medium', state: 'ack' } },
+  { k: 'lu', l: 'Low', sub: 'Unacknowledged', running: true, alarm: { level: 'low', state: 'unack' } },
+  { k: 'la', l: 'Low', sub: 'Acknowledged', running: true, alarm: { level: 'low', state: 'ack' } },
+  { k: 'blk', l: 'Alarm blocked', sub: 'Running', running: true, supp: 'blocked' },
+  { k: 'oos', l: 'Alarm out of service', sub: 'Running', running: true, supp: 'oos' },
+  { k: 'eqoos', l: 'Equipment out of service', sub: 'Locked by the PLC', running: false, eqOos: true },
+  { k: 'comms', l: 'Communication lost', sub: 'State unknown', running: true, comms: true },
+  { k: 'hover', l: 'Hover', sub: 'Mouse', running: true, cls: 'is-hover' },
   { k: 'focus', l: 'Focus', sub: 'Keyboard', running: true, cls: 'is-focus' },
 ]
 
-/** Each row reproduces its own placement from the mimic, never a generic one. */
 const ROWS = [
-  {
-    k: 'pump',
-    name: 'Centrifugal pump',
-    code: 'SymPump / s 1.25',
-    marks: true,
-    rdAlarm: false,
-    draw: (c: Col) => (
-      <g>
-        <Eq title="Pump" alarm={c.alarm} supp={c.supp} eqOos={c.eqOos} className={c.cls} mark={[32, 67]} interactive>
-          <SymPump cx={64} cy={58} running={c.running} />
-        </Eq>
-        <ModeChip x={24} y={38} mode={c.mode ?? 'A'} eqOos={c.eqOos} />
-        <SymTrend cx={94} cy={58} />
-      </g>
-    ),
-  },
-  {
-    k: 'fan',
-    name: 'Fan / blower',
-    code: 'SymFan / s 1.25',
-    marks: true,
-    rdAlarm: false,
-    draw: (c: Col) => (
-      <g>
-        <Eq title="CO2 fan" alarm={c.alarm} supp={c.supp} eqOos={c.eqOos} className={c.cls} mark={[32, 84]} interactive>
-          <SymFan cx={64} cy={58} running={c.running} />
-        </Eq>
-        <ModeChip x={24} y={50} mode={c.mode ?? 'A'} eqOos={c.eqOos} />
-        <SymTrend cx={94} cy={58} />
-      </g>
-    ),
-  },
-  {
-    k: 'valve',
-    name: 'Dose / control valve',
-    code: 'SymValve / s 1.1',
-    marks: true,
-    rdAlarm: false,
-    draw: (c: Col) => (
-      <g>
-        <Eq title="Dose valve" alarm={c.alarm} supp={c.supp} eqOos={c.eqOos} className={c.cls} mark={[80.5, 80]} interactive>
-          <SymValve cx={56} cy={58} running={c.running} />
-        </Eq>
-        <ModeChip x={72} y={50} mode={c.mode ?? 'A'} eqOos={c.eqOos} />
-      </g>
-    ),
-  },
-  {
-    k: 'drum',
-    name: 'Drum filter',
-    code: 'rasm-box + SymMotor / s 0.7',
-    marks: true,
-    rdAlarm: false,
-    draw: (c: Col) => (
-      <g>
-        <Eq title="Drum filter" alarm={c.alarm} supp={c.supp} eqOos={c.eqOos} className={c.cls} mark={[79, 77]} interactive>
-          <DrumFilterBox x={26} y={29} running={c.running} />
-        </Eq>
-        <ModeChip x={70} y={31} mode={c.mode ?? 'A'} eqOos={c.eqOos} />
-        <SymTrend cx={102} cy={58} />
-      </g>
-    ),
-  },
-  {
-    k: 'blower',
-    name: 'MBBR blower cabinet',
-    code: 'rasm-cab + SymFan / s 0.82',
-    marks: false,
-    rdAlarm: true,
-    draw: (c: Col) => (
-      <g>
-        <Eq title="Blower" eqOos={c.eqOos} className={c.cls} interactive>
-          <BlowerCabinet x={30} y={12} running={c.running} />
-        </Eq>
-        <RD x={37} y={16} w={52} h={24} value={c.running ? '42' : '0'} unit="Hz" alarm={c.alarm} supp={c.supp} />
-        <ModeChip x={6} y={52} mode={c.mode ?? 'A'} eqOos={c.eqOos} />
-        <SymTrend cx={108} cy={72} />
-      </g>
-    ),
-  },
-]
+  { kind: 'pump', name: 'Pump' },
+  { kind: 'fan', name: 'Fan' },
+  { kind: 'valve', name: 'Valve' },
+  { kind: 'drum', name: 'Drum filter' },
+  { kind: 'blower', name: 'Blower cabinet' },
+] as const
+
+const LEVELS = [
+  ['critical', 'Critical'],
+  ['high', 'High'],
+  ['medium', 'Medium'],
+  ['low', 'Low'],
+] as const
 
 const variants: Variant[] = [
   {
-    name: 'Equipment × state',
+    name: 'Every symbol in every state',
     platform: 'Desktop',
     description:
-      'Every symbol in every state it can render, in one place. Running is dark grey and stopped is light grey. An alarm never changes the symbol; only the badge shows it. Priority is shown by both colour and shape. Acknowledged badges are fainter but keep their colour. Suppression is a neutral dashed square, and a PLC lock-out ghosts the symbol and turns the mode chip into a lock. Only hover and focus are cyan. The badges sit where they do on a real screen.',
+      'The fill shows running or stopped, and nothing else. Pumps, fans and motors also turn 90° when stopped. An alarm adds a badge; the symbol does not change.',
     preview: (
-      <div className="overflow-x-auto">
+      <div className="rasm-body w-full overflow-x-auto p-2">
         <table className="min-w-full border-collapse">
           <thead>
             <tr>
-              <th className="border-b border-slate-200 px-1 py-2 text-left text-[10px] font-bold uppercase tracking-[0.8px] text-slate-500">
+              <th className="border-b border-slate-200 px-1 py-2 text-left text-[11px] font-bold text-slate-600">
                 Symbol
               </th>
               {COLS.map((c) => (
                 <th
                   key={c.k}
-                  className="border-b border-slate-200 px-1 py-2 text-center text-[10px] font-bold whitespace-nowrap uppercase tracking-[0.8px] text-slate-500"
+                  className="border-b border-slate-200 px-2 py-2 text-center text-[11px] font-bold whitespace-nowrap text-slate-600"
                 >
                   {c.l}
                   <br />
-                  <span className="font-medium normal-case tracking-normal text-slate-400">{c.sub}</span>
+                  <span className="font-medium text-slate-500">{c.sub}</span>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {ROWS.map((r) => (
-              <tr key={r.k}>
-                <td className="border-b border-slate-100 py-1.5 pr-3 align-middle whitespace-nowrap">
-                  <span className="text-[13px] font-semibold text-ink">{r.name}</span>
-                  <span className="block font-mono text-[11px] text-slate-500">{r.code}</span>
+              <tr key={r.kind}>
+                <td className="border-b border-slate-100 py-1.5 pr-3 align-middle text-[13px] font-semibold whitespace-nowrap text-ink">
+                  {r.name}
                 </td>
                 {COLS.map((c) => (
                   <td key={c.k} className="border-b border-slate-100 px-1 py-1.5 text-center align-middle">
                     <svg
-                      className="mx-auto block h-[110px] w-[120px]"
-                      viewBox="0 0 120 110"
-                      aria-label={r.name + ' - ' + c.l + ' ' + c.sub}
+                      className={`mx-auto block h-[110px] w-[140px]${c.cls === 'is-hover' ? ' show-trends' : ''}`}
+                      viewBox="0 0 140 110"
+                      role="group"
+                      aria-label={`${r.name}, ${c.l}, ${c.sub}`}
                     >
-                      {r.draw(c)}
+                      <Unit
+                        kind={r.kind}
+                        cx={70}
+                        cy={55}
+                        dir="r"
+                        running={c.running}
+                        mode={c.mode}
+                        alarm={c.alarm}
+                        supp={c.supp}
+                        eqOos={c.eqOos}
+                        comms={c.comms}
+                        className={c.cls}
+                        value={
+                          r.kind === 'drum' || r.kind === 'blower' ? (c.running && !c.eqOos ? '42' : '0') : undefined
+                        }
+                        name={r.name}
+                        label={false}
+                      />
                     </svg>
                   </td>
                 ))}
@@ -230,35 +180,34 @@ const variants: Variant[] = [
         </table>
       </div>
     ),
-    code: `/* Two axes that look similar and are not:
-     supp   = the ALARM is deactivated (blocked / out of service)
-     eqOos  = the MACHINE is locked out by the PLC
+    code: `/* Two different things:
+     supp   = the ALARM is blocked or out of service
+     eqOos  = the MACHINE is locked by the PLC
+   A locked machine can still have an alarm badge.
 
-   They are independent: a locked-out pump can still carry an alarm badge.
-   Precedence when both could draw: active alarm > suppression > none. */
+   Only one mark is drawn: alarm first, then supp, then "?". */
 
-<Eq alarm={alarm} supp={supp} eqOos={eqOos} mark={[cx - 32, cy + 9]}>
-  <SymPump cx={cx} cy={cy} running={running} />
-</Eq>
-<ModeChip x={cx - 40} y={cy - 20} mode={mode} eqOos={eqOos} />`,
+<Unit kind="pump" cx={cx} cy={cy} dir="r"
+      running={running} mode={mode}
+      alarm={alarm} supp={supp} eqOos={eqOos} comms={comms} />`,
   },
   {
-    name: 'The symbol set',
+    name: 'Symbols',
     platform: 'Desktop',
     description:
-      'The customer’s own symbols, recreated from the legacy SCADA capture so the picture reads the way operators already know it. A pump is a windowed disc, not a circle with a triangle; the blower is a two-leaf rotor in the same disc; the motor sits in a ring inside the drum filter and the blower cabinet. Do not replace them with standard ISA symbols.',
+      'The same symbols operators know from the current SCADA. Do not redraw them or replace them with ISA symbols. One size per type.',
     preview: (
-      <div className="flex flex-wrap items-start gap-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rasm-body flex flex-wrap items-start gap-6 p-6">
         <Cell label="Pump">
-          <SymPump cx={0} cy={0} running />
+          <SymPump cx={0} cy={0} running dir="r" />
         </Cell>
-        <Cell label="Fan / blower">
-          <SymFan cx={0} cy={0} running />
+        <Cell label="Fan">
+          <SymFan cx={0} cy={0} running dir="r" />
         </Cell>
-        <Cell label="Motor / impeller">
-          <SymMotor cx={0} cy={0} running />
+        <Cell label="Motor">
+          <SymMotor cx={0} cy={0} running dir="r" />
         </Cell>
-        <Cell label="Dose / control valve">
+        <Cell label="Valve">
           <SymValve cx={0} cy={0} running />
         </Cell>
         <Cell label="O₂ cone">
@@ -266,22 +215,318 @@ const variants: Variant[] = [
         </Cell>
       </div>
     ),
-    code: `/* Every symbol is centred on its own point and scaled from there:
-   translate(cx,cy) scale(s) translate(-halfW,-halfH)
-   Pump and fan share the same outer disc in sc-fill-lite; only the
-   inner body path differs, and that path carries the run state. */
-<g transform="translate(120,80) scale(1.25) translate(-17.32,-16.43)">
-  <path d="M33.75 16.43C33.75 7.36 26.39 0 17.32 0…" fill="var(--njord-sc-fill-lite)"/>
-  <path d="M17.27 0.10C8.22 0.10 0.89 7.44…"        fill="var(--njord-sc-run)"/>
-</g>`,
+    code: `/* sizes are for a drawing 1600 wide
+
+   symbol      scale   size
+   pump, fan   1.25    41 across
+   motor       1.1     41 across
+   valve       1.1     32 x 21, always horizontal
+   drum        cabinet 84 x 70, motor 0.7 inside
+   blower      cabinet 84 x 86, fan 0.82 inside */
+
+/* Pump: a light disc with the run/stop shape on top. */
+<path d="…" fill="var(--njord-sc-fill-lite)"/>
+<path d="…" fill="var(--njord-sc-run)"/>   /* or sc-stop */`,
   },
   {
-    name: 'Department overview stages',
+    name: 'Running and stopped',
     platform: 'Desktop',
     description:
-      'A second, plainer set for the combined department sheet, where one symbol stands for a whole process stage. It follows the legacy Oversikt sheet: draw ONE drum filter and carry multiplicity in a row of unit dots under it, rather than stacking three full P&IDs into a card. These glyphs never show a run state and are never in alarm, because they stand for a whole stage, not one machine. Green is running, amber is in service but stopped, and grey is out of service. Amber is the one to check.',
+      'A running machine is dark (white in the dark theme) and points along the flow. A stopped one is mid grey and turned across the pipe, so you can see it without colour. Valves never turn; only the fill changes.',
     preview: (
-      <div className="flex flex-wrap items-start gap-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rasm-body p-4">
+        <svg viewBox="0 0 640 110" className="rasm" style={{ width: 640 }} role="group" aria-label="Running and stopped symbols">
+          {(
+            [
+              ['pump', 80],
+              ['fan', 240],
+              ['motor', 400],
+              ['valve', 560],
+            ] as const
+          ).map(([kind, x]) =>
+            [true, false].map((running) => {
+              const cx = x + (running ? -36 : 36)
+              const S = { pump: SymPump, fan: SymFan, motor: SymMotor, valve: SymValve }[kind]
+              return (
+                <g key={kind + running}>
+                  <Pipe d={`M${cx - 34} 45 H${cx + 34}`} />
+                  <S cx={cx} cy={45} running={running} {...(kind === 'valve' ? {} : { dir: 'r' as const })} />
+                  <text className="rasm-desc" x={cx} y={92} textAnchor="middle">
+                    {kind === 'valve' ? (running ? 'Open' : 'Closed') : running ? 'Running' : 'Stopped'}
+                  </text>
+                </g>
+              )
+            }),
+          )}
+        </svg>
+      </div>
+    ),
+    code: `/* rotation = flow direction - the direction the symbol points when unrotated,
+   plus 90 when stopped */
+up 0 · right 90 · down 180 · left 270
+pump and motor point up · fan points down
+
+running  var(--njord-sc-run)
+stopped  var(--njord-sc-stop)`,
+  },
+  {
+    name: 'Alarm badges',
+    platform: 'Desktop',
+    description:
+      'Shape and colour both show the priority. An acknowledged badge has a lighter fill. A blocked alarm gets a dashed square instead, and a machine or value we cannot read gets a “?”.',
+    preview: (
+      <div className="rasm-body p-6">
+        <div className="grid grid-cols-[auto_repeat(4,88px)] items-center gap-y-3 text-center text-xs text-slate-600">
+          <span />
+          {LEVELS.map(([k, l]) => (
+            <span key={k} className="font-semibold text-ink">
+              {l}
+            </span>
+          ))}
+          {(
+            [
+              ['unack', 'Unacknowledged'],
+              ['ack', 'Acknowledged'],
+            ] as const
+          ).map(([state, l]) => [
+            <span key={state} className="pr-4 text-left">
+              {l}
+            </span>,
+            ...LEVELS.map(([level]) => (
+              <svg key={level + state} className="mx-auto" width="28" height="28" viewBox="-14 -14 28 28" aria-hidden>
+                <AbnormalRing at={[0, 0]} alarm={{ level, state }} />
+              </svg>
+            )),
+          ])}
+        </div>
+        <div className="mt-5 flex flex-wrap gap-8 border-t border-slate-200 pt-4 text-xs text-slate-600">
+          <span className="inline-flex items-center gap-2">
+            <svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden>
+              <SuppMark at={[0, 0]} supp="blocked" />
+            </svg>
+            Alarm blocked
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden>
+              <SuppMark at={[0, 0]} supp="oos" />
+            </svg>
+            Alarm out of service
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden>
+              <QualityMark at={[0, 0]} />
+            </svg>
+            Communication lost
+          </span>
+        </div>
+      </div>
+    ),
+    code: `/*            shape      unacknowledged   acknowledged
+   critical   triangle   sc-abnormal      sc-ack-crit
+   high       circle     warning          sc-ack-high
+   medium     diamond    sev-med          sc-ack-med
+   low        diamond    sc-alarm-lo      sc-ack-lo
+
+   "Returned to normal, not acknowledged" looks like acknowledged. */`,
+  },
+  {
+    name: 'Readouts',
+    platform: 'Desktop',
+    description:
+      'Click a readout to open its Sensor popup. The trend icon appears on hover and sends the value to Trends. Readouts have two widths only: 72, or 88 when the value does not fit.',
+    preview: (
+      <div className="rasm-body flex flex-wrap items-center gap-x-8 gap-y-6 p-6">
+        <Cell label="Normal" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="42" unit="Hz" />
+        </Cell>
+        <Cell label="Wide" w={100} h={40}>
+          <RD x={-44} y={-12.5} value="−14.4" unit="mbar" />
+        </Cell>
+        <Cell label="Critical" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="6.2" unit="mg/L" alarm={{ level: 'critical', state: 'unack' }} />
+        </Cell>
+        <Cell label="High" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="248" unit="cm" alarm={{ level: 'high', state: 'unack' }} />
+        </Cell>
+        <Cell label="Medium" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="7.5" unit="pH" alarm={{ level: 'medium', state: 'unack' }} />
+        </Cell>
+        <Cell label="Low" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="193" unit="cm" alarm={{ level: 'low', state: 'unack' }} />
+        </Cell>
+        <Cell label="Alarm blocked" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="1.2" unit="bar" supp="blocked" />
+        </Cell>
+        <Cell label="Bad or stale value" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="8.7" unit="°C" quality="stale" />
+        </Cell>
+        <Cell label="On Trends" w={130} h={40}>
+          <RD x={-46} y={-12.5} value="16" unit="cm" trendable trendOn />
+        </Cell>
+      </div>
+    ),
+    code: `/* width: 72, or 88 if
+     value characters x 8.4 + (unit characters + 1) x 6 + 14  is over 72
+   height 25, radius 4
+   value  mono 14px bold · unit mono 10px
+
+   bad     the sensor has failed
+   stale   the value has stopped updating
+   Both: muted text, dashed outline, "?". Tooltip: "Last good value 14:09",
+   or "No data" if there has never been one. */`,
+  },
+  {
+    name: 'Mode chip and off-page connector',
+    platform: 'Desktop',
+    description:
+      'Every pump, fan and valve has an A or M chip. Manual is not an alarm, so the chip is never filled. When the PLC locks the machine, the chip becomes a lock. A connector marks where a line leaves the screen and carries the name of the system it goes to.',
+    preview: (
+      <div className="rasm-body flex flex-wrap items-center gap-9 p-6">
+        <Cell label="Auto" w={56} h={48}>
+          <ModeChip x={-8.5} y={-8.5} mode="A" />
+        </Cell>
+        <Cell label="Manual" w={56} h={48}>
+          <ModeChip x={-8.5} y={-8.5} mode="M" />
+        </Cell>
+        <Cell label="Locked" w={56} h={48}>
+          <ModeChip x={-8.5} y={-8.5} mode="A" eqOos />
+        </Cell>
+        <Cell label="Connector" w={140} h={48}>
+          <Flag x={-54} y={-17} label="Fish tanks" />
+        </Cell>
+      </div>
+    ),
+    code: `/* chip: 17 x 17, radius 3, outline and letter in the same colour */
+Auto    outline slate-300, letter slate-600
+Manual  outline and letter sc-manual
+
+/* connector: height 34, tip 14, 12px bold
+   all connectors on one edge have the same width */`,
+  },
+  {
+    name: 'Pipes',
+    platform: 'Desktop',
+    description:
+      'All pipes are one colour and solid. There are no arrows unless the site has chosen to use them on all its screens. Users who want it can turn on colour by fluid in Preferences; gases are then dashed as well. The legacy theme always uses one colour.',
+    preview: (
+      <div className="rasm-body w-[600px] p-6">
+        <svg width="100%" height="24" viewBox="0 0 552 24" aria-hidden>
+          <Pipe d="M2 12 H550" />
+        </svg>
+        <p className="mt-2 text-xs font-semibold text-ink">Default</p>
+        <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 border-t border-slate-200 pt-5">
+          {fluids.map(([l, c, dashed]) => (
+            <div key={l} className="flex items-center gap-3">
+              <svg width="44" height="10" viewBox="0 0 44 10" aria-hidden className="shrink-0">
+                <line
+                  x1="1"
+                  y1="5"
+                  x2="43"
+                  y2="5"
+                  stroke={c}
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeDasharray={dashed ? '7 6' : undefined}
+                />
+              </svg>
+              <span className="text-[13px] text-slate-600">{l}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs font-semibold text-ink">Colour by fluid (user preference)</p>
+      </div>
+    ),
+    code: `/* default */
+stroke: var(--njord-sc-pipe);   solid, round ends
+width 5 on a 1920 x 966 screen
+
+/* colour by fluid */
+stroke: var(--njord-fl-proc);   /* raw, drain, sludge, glycol, brine, chem, feed */
+stroke: var(--njord-fl-o2);     dash 7 6   /* o2 and gas */`,
+  },
+  {
+    name: 'Where things go around a symbol',
+    platform: 'Desktop',
+    description:
+      'Use these positions on every process screen: chip and badge on the left, trend button on the right, readout above, tag and description below. Nothing goes on the centre line, because pipes enter there.',
+    preview: (
+      <div className="rasm-body show-trends w-full p-4">
+        <svg
+          viewBox="0 0 560 230"
+          className="rasm"
+          style={{ minWidth: 560 }}
+          role="group"
+          aria-label="Example: backwash pump, drum filter and bioreactor"
+        >
+          <Pipe d="M107 120 H186" />
+          <Pipe d="M270 120 H350" />
+          <Unit
+            cx={86}
+            cy={120}
+            dir="r"
+            running={false}
+            value="0"
+            tag="DPT1-FIL0-PU1"
+            name="Backwash pump filter 1"
+            alarm={{ level: 'high', state: 'unack' }}
+          />
+          <Unit kind="drum" cx={228} cy={120} dir="r" running value="42" tag="DPT1-FIL1-FE1" name="Drum filter 1" />
+          <Bioreactor x={350} y={60} w={190} h={124} />
+          <RD x={409} y={122} value="248" unit="cm" name="Level in bioreactor" trendable />
+          <Tag2 x={445} y={202} tag="DPT1-AEB0-LT1" desc={['Level in bioreactor']} />
+        </svg>
+      </div>
+    ),
+    code: `/* symbol centre (cx, cy), half width hw, half height hh, top = cy - max(hh, 20) */
+mode chip   x cx-hw-20,    y top          (17 x 17)
+badge       x cx-hw-11.5,  y cy+13        (centre)
+trend       x cx+hw+12,    y top+8.5      (centre; not on valves)
+tag         x cx,          y cy+hh+18     description 13 below
+
+/*          hw     hh
+   pump     20.5   20.5
+   valve    15.8   10.3
+   drum     42     35
+   blower   42     43 */
+
+/* A cabinet has its readout inside, at the top. */`,
+  },
+  {
+    name: 'Hover, focus and coming from an alarm',
+    platform: 'Desktop',
+    description:
+      'Clicking equipment opens its popup. When the user comes from an alarm, the unit scrolls into view with a ring around it for about 3 seconds.',
+    preview: (
+      <div className="rasm-body flex flex-wrap items-start gap-8 p-6">
+        {[
+          { l: 'Default' },
+          { l: 'Hover', cls: 'is-hover' },
+          { l: 'Focus', cls: 'is-focus' },
+          { l: 'From an alarm', ring: true },
+        ].map(({ l, cls, ring }) => (
+          <Cell key={l} label={l} w={110} h={84}>
+            <g className={cls === 'is-hover' ? 'show-trends' : undefined}>
+              <Unit cx={4} cy={0} dir="r" running name="Pump" label={false} className={cls} />
+              {ring ? <LocateRing x={-37} y={-21} w={62} h={42} /> : null}
+            </g>
+          </Cell>
+        ))}
+      </div>
+    ),
+    code: `<g role="button" tabIndex={0} aria-label="Lift pump 1 · Running · Auto" class="rasm-eq">…</g>
+
+hover   soft glow in var(--njord-primary)
+focus   2px outline in var(--njord-focus-ring), offset 1
+ring    3px in var(--njord-focus-ring), 7 outside the unit
+        pulses 3 times; no animation with reduced motion`,
+  },
+  {
+    name: 'Department overview',
+    platform: 'Desktop',
+    description:
+      'Simpler symbols for the overview, where one symbol is a whole process stage. A dot per unit shows its state: dark is running, grey is stopped, a hollow ring is out of service.',
+    preview: (
+      <div className="rasm-body flex flex-wrap items-start gap-6 p-6">
         <Cell label="Tank">
           <StageTank cx={0} cy={0} />
         </Cell>
@@ -300,178 +545,25 @@ const variants: Variant[] = [
         <Cell label="Dosing">
           <StageDose cx={0} cy={0} />
         </Cell>
-        <Cell label="Panel / control">
+        <Cell label="Control panel">
           <StagePanel cx={0} cy={0} />
         </Cell>
-        <Cell label="Sump basin">
+        <Cell label="Sump">
           <SumpBasin x={-46} y={-30} w={92} h={60} />
         </Cell>
-        <Cell label="Unit dots · 3 drum filters">
+        <Cell label="Three units: running, stopped, out of service">
           <UnitDots cx={0} y={0} units={[{ run: true }, { duty: true }, {}]} />
         </Cell>
       </div>
     ),
-    code: `/* A pipe must land ON the glyph, so it is routed to the glyph's own
-   half-width. A single shared value was wrong the moment the shapes
-   stopped being the same size: the 30-wide cone left a visible gap
-   at a fixed 52. */
-STAGE_HALF = { tank:46, hopper:38, drum:46, hx:36, cone:30,
-               dose:26, bio:48, sump:48, panel:34 }
+    code: `/* half width of each symbol, so a pipe ends on its edge */
+tank 46 · hopper 38 · drum 46 · heat exchanger 36 · cone 30
+dosing 26 · bioreactor 48 · sump 48 · panel 34
 
-<StageDrum cx={cx} cy={cy} />
-<UnitDots cx={cx} y={cy + 52} units={[{ run: true }, { duty: true }, {}]} />
-
-/* The sheet is authored in viewBox units, so BOUND its width rather than
-   letting it scale down — a 1600-wide sheet in a 790px card rendered its
-   tags at 4.85px. Rows wrap to the measured container instead. */`,
-  },
-  {
-    name: 'Mode chip and readout',
-    platform: 'Desktop',
-    description:
-      'Every controllable symbol carries an A / M chip. Manual is drawn exactly like Auto — outline and letter, never a fill — with only the colour differing, so it does not compete with the alarm badges. The readout box is not clickable; hovering it reveals the trend icon, and only that icon sends the value to Trends.',
-    preview: (
-      <div className="flex flex-wrap items-center gap-9 rounded-xl border border-slate-200 bg-white p-6">
-        <Cell label="Auto" w={56} h={56}>
-          <ModeChip x={-8.5} y={-8.5} mode="A" />
-        </Cell>
-        <Cell label="Manual" w={56} h={56}>
-          <ModeChip x={-8.5} y={-8.5} mode="M" />
-        </Cell>
-        <Cell label="Readout, trendable" w={130} h={56}>
-          <RD x={-33} y={-12.5} w={66} value="42" unit="Hz" trendable />
-        </Cell>
-        <Cell label="Readout, manual setpoint" w={130} h={56}>
-          <RD x={-33} y={-12.5} w={66} value="0.0" unit="L/h" trendable alarm={{ level: 'high', state: 'unack' }} />
-        </Cell>
-        <Cell label="Flow flag" w={140} h={56}>
-          <Flag x={-60} y={-17} label="Fish tanks" />
-        </Cell>
-      </div>
-    ),
-    code: `/* A/M chip — 17x17, rx 3, outline only */
-<rect width="17" height="17" rx="3" fill="var(--njord-sc-node)"
-      stroke="var(--njord-sc-manual)" stroke-width="1.2"/>
-<text text-anchor="middle" fill="var(--njord-sc-manual)">M</text>
-
-/* Readout — rx 4, mono value, smaller unit, trend icon 13px to the right */
-<rect width="60" height="25" rx="4"/>`,
-  },
-  {
-    name: 'Fluid line coding',
-    platform: 'Desktop',
-    description:
-      'Ten process fluids, each with its own pipe colour. Gases are also dashed, so they can be told apart without colour. The colours are muted so alarms stand out.',
-    preview: (
-      <div className="grid w-[560px] grid-cols-2 gap-x-8 gap-y-3">
-        {fluids.map(([l, c, dashed]) => (
-          <div key={l} className="flex items-center gap-3">
-            <svg width="44" height="10" viewBox="0 0 44 10" aria-hidden className="shrink-0">
-              <line
-                x1="1"
-                y1="5"
-                x2="43"
-                y2="5"
-                stroke={c}
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeDasharray={dashed ? '9 5' : undefined}
-              />
-            </svg>
-            <span className="text-[13px] text-slate-600">{l}</span>
-          </div>
-        ))}
-      </div>
-    ),
-    code: `--fl-proc:   #2C6FA8   /* process / recirculated water */
---fl-raw:    #4093D2   /* raw · intake · make-up        */
---fl-drain:  #6E7B8C   /* effluent · drain · overflow   */
---fl-sludge: #8A7250   --fl-glycol: #B87214
---fl-brine:  #2AA198   --fl-chem:   #B0563F
---fl-feed:   #5F7A2E
---fl-o2:     #1F8FA8   /* gas — DASHED */
---fl-gas:    #6E7B8C   /* gas — DASHED */`,
-  },
-  {
-    name: 'Mimic fragment',
-    platform: 'Desktop',
-    description:
-      'The standard layout around a symbol, shown twice. Use these positions on every process screen: readout above at cy-48, mode chip left at cx-40, alarm badge under the chip at [cx-32, cy+9], run/stop trend right at cx+30, tag and description below from cy+40. Fans sit their chip lower.',
-    preview: (
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-5">
-        <svg
-          viewBox="0 0 560 230"
-          className="rasm block h-auto w-full"
-          role="img"
-          aria-label="Backwash pump filter 1 stopped and in alarm, feeding drum filter 1, which discharges to the bioreactor at 248 centimetres"
-        >
-          <Pipe d="M118 120 H176" />
-          <Pipe d="M242 120 H300" />
-
-          <EquipmentCluster
-            cx={86}
-            cy={120}
-            running={false}
-            mode="A"
-            value="0"
-            unit="Hz"
-            tag="DPT1-FIL0-PU1"
-            name="Backwash pump filter 1"
-            alarm={{ level: 'high', state: 'unack' }}
-          />
-
-          <DrumFilterBox x={178} y={91} running />
-          <ModeChip x={186} y={99} mode="A" />
-          <Tag2 x={209} y={172} tag="DPT1-FIL1-FE1" desc={['Drum filter 1']} />
-
-          <Bioreactor x={300} y={52} w={200} h={130} />
-          <RD x={367} y={107} w={66} value="248" unit="cm" trendable />
-          <Tag2 x={400} y={200} tag="DPT1-AEB0-LT1" desc={['Level in bioreactor']} />
-        </svg>
-      </div>
-    ),
-    code: `/* The cluster every mimic is authored to, from symbol centre (cx, cy): */
-readout    x cx-33, y cy-48, 66x25
-mode chip  x cx-40, y cy-20        /* fan: cy-8  */
-badge      [cx-32, cy+9]           /* fan: cy+26 */
-run trend  cx+30
-tag        baseline cy+40, description lines +13 / +25
-
-/* The badge anchor is PASSED IN, never measured: getBBox inside an effect
-   never resolves in time, and re-measuring every render would loop. */`,
-  },
-  {
-    name: 'Interactive nodes',
-    platform: 'Desktop',
-    description:
-      'Clicking a piece of equipment opens its popup; hovering a readout reveals the trend icon, and only that icon sends the parameter to Trends. Clickable groups take role="button" and are keyboard-activatable, with the same 2px focus ring as any other control.',
-    preview: (
-      <div className="flex items-center gap-10 rounded-xl border border-slate-200 bg-white p-6">
-        {[
-          { l: 'Default', ring: false, hover: false },
-          { l: 'Hover', ring: false, hover: true },
-          { l: 'Focus', ring: true, hover: false },
-        ].map(({ l, ring, hover }) => (
-          <div key={l} className="flex flex-col items-center gap-2.5">
-            <svg
-              width="72"
-              height="60"
-              viewBox="-36 -30 72 60"
-              className={ring ? 'rounded outline outline-2 outline-offset-[1px] outline-primary' : ''}
-              aria-hidden
-            >
-              {hover ? <circle r="23" fill="none" stroke="var(--color-primary)" strokeWidth="1.6" /> : null}
-              <SymPump cx={0} cy={0} running />
-            </svg>
-            <span className="text-xs text-slate-600">{l}</span>
-          </div>
-        ))}
-      </div>
-    ),
-    code: `<g role="button" tabIndex={0} class="rasm-eq">…</g>
-
-/* focus ring parity with every other control */
-.rasm-eq:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px }`,
+/* unit dot: radius 5.5, 16 apart */
+running         fill sc-run
+stopped         fill sc-stop
+out of service  no fill, 1.5 outline in sc-stop`,
   },
 ]
 
@@ -481,8 +573,8 @@ export default function ScadaSymbolsPage() {
       title="SCADA symbols"
       intro={
         <>
-          Symbols, pipes and value boxes for process screens. They follow ISA-101: normal is grey,
-          and strong colour means something is wrong.
+          Symbols, pipes and readouts for process screens. Normal is grey; strong colour means
+          something is wrong.
           <span className="mt-3 block">
             <a
               href={asset('/downloads/njord-process-symbols.zip')}
@@ -491,8 +583,8 @@ export default function ScadaSymbolsPage() {
             >
               Download the symbol pack
             </a>{' '}
-            · 41 symbols as flat SVG in all three skins, plus the stylesheet and the SCADA tokens.
-            Use it in Figma, or anywhere CSS variables do not work.
+            · 48 symbols as SVG in all three themes, plus the stylesheet and the colours. For Figma,
+            or anywhere CSS variables do not work.
           </span>
         </>
       }
@@ -502,110 +594,56 @@ export default function ScadaSymbolsPage() {
         heading: 'Rules',
         items: [
           <>
-            <strong className="font-semibold text-ink">Suppressed is neither healthy nor an
-            alarm.</strong> A blocked or out-of-service alarm draws a neutral, dashed{' '}
-            <strong>square</strong>{' '}in the badge slot. The shape and colour are different from every alarm badge.
-            It carries an icon rather than the register&rsquo;s B / M letters, because an
-            out-of-service{' '}<em>M</em> would sit directly under a Manual <em>M</em> mode chip in
-            the same column.
+            <strong className="font-semibold text-ink">Why running is not green.</strong>{' '}On a
+            plant where most pumps run, green would fill the screen and alarms would be harder to
+            see. Green and grey also look almost the same to colour-blind users. Dark, light and
+            turned symbols work for everyone. Green stays where there is text, for example
+            &ldquo;In operation&rdquo;.
           </>,
           <>
-            <strong className="font-semibold text-ink">A locked-out machine is not a suppressed
-            alarm.</strong> Both can be true at once. Equipment out
-            of service comes per machine from the PLC: the symbol ghosts to 40% and the mode chip
-            becomes a <strong>lock</strong>. Its alarm badge, if it has one, keeps full opacity on top.
+            <strong className="font-semibold text-ink">Alarms are a badge only.</strong> Do not
+            recolour or outline the symbol: a red pump would look like it is running red.
           </>,
           <>
-            <strong className="font-semibold text-ink">Cyan is interaction, never state.</strong>{' '}
-            Hover, focus and &ldquo;on Trends&rdquo; are the only things that may use it. A symbol
-            never turns cyan because of something the process is doing.
+            <strong className="font-semibold text-ink">A blocked alarm is not an alarm, and not
+            healthy.</strong> It gets a neutral dashed square, never an alarm colour.
           </>,
           <>
-            <strong className="font-semibold text-ink">Priority is colour AND shape, three
-            ways.</strong> Red triangle critical, amber circle high, yellow diamond medium and
-            low. They can be told apart without colour.
+            <strong className="font-semibold text-ink">Only out of service is faded.</strong>{' '}
+            The symbol drops to 40% and the chip becomes a lock. Its alarm badge keeps full strength.
           </>,
           <>
-            <strong className="font-semibold text-ink">A symbol that can hold an alarm needs both
-            a tag and a badge anchor.</strong> If either is missing, the alarm is never drawn. The
-            MBBR blower cabinet is the exception: its alarm is on the speed readout, because a badge
-            under the mode chip would cover the air pipe.
+            <strong className="font-semibold text-ink">Communication lost is not out of
+            service.</strong>{' '}The symbol gets a dashed grey outline and a &ldquo;?&rdquo;. Start and
+            mode changes are blocked, and the popup says why.
           </>,
           <>
-            <strong className="font-semibold text-ink">Hover is two stacked shadows, not one
-            with a spread.</strong>{' '}
-            <code className="font-mono text-[11px]">drop-shadow()</code> takes no spread argument,
-            so <code className="font-mono text-[11px]">drop-shadow(0 0 0 2px …)</code> is invalid and shows nothing. Stack two shadows instead.
+            <strong className="font-semibold text-ink">Cyan is for hover, selection and
+            &ldquo;on Trends&rdquo;.</strong> Never for a process state.
           </>,
           <>
-            <strong className="font-semibold text-ink">A mode chip shares the line under the
-            readout with the setpoint.</strong> Placed beside the glyph it lands on the process
-            pipe or the return run. A setpoint sits under every reading and turns amber only when
-            the value leaves its band.
+            <strong className="font-semibold text-ink">Tanks, cabinets and cones never look on or
+            off.</strong> They all have a 4px corner radius.
           </>,
           <>
-            <strong className="font-semibold text-ink">The viewBox must never outgrow its
-            container.</strong> Text shrinks with the drawing: a 1600-unit sheet in a 790px card
-            shows its tags at under 5px. Bound the
-            width and wrap the rows; never fix it by shrinking the font. Measure what actually
-            rendered:{' '}
-            <code className="font-mono text-[11px]">
-              parseFloat(getComputedStyle(tag).fontSize) * (svgRect.width / viewBox.width)
-            </code>
-            .
+            <strong className="font-semibold text-ink">Copy tags and descriptions exactly.</strong>{' '}
+            Wrap a long description to two lines; do not shorten it.
           </>,
           <>
-            When a diagram wraps to a second row, route the connector{' '}
-            <strong>through the gutter between rows</strong>. Along the next row&rsquo;s centreline
-            it runs straight through that row&rsquo;s first glyphs.
+            <strong className="font-semibold text-ink">Every pump and valve needs a tag.</strong>{' '}
+            Without one it cannot show an alarm or open a popup. If it has no tag, leave it out.
           </>,
           <>
-            <strong className="font-semibold text-ink">An alarm on a machine is only a
-            badge.</strong>{' '}No ring and no new fill colour: the fill already means run/stop, so a
-            red pump reads as &ldquo;running red&rdquo; rather than &ldquo;in alarm&rdquo;.
+            <strong className="font-semibold text-ink">More than two readouts on one tank</strong>{' '}
+            become a list with &ldquo;tag · description&rdquo; beside each one, 33 apart.
           </>,
           <>
-            <strong className="font-semibold text-ink">Shape carries priority, not just colour.</strong>{' '}
-            A <strong>triangle</strong> badge is critical; a <strong>circle</strong> is high;
-            a <strong>diamond</strong> is medium and low. Unacknowledged badges are stronger than acknowledged ones.
+            <strong className="font-semibold text-ink">A pump standing in water</strong> gets a
+            plain disc behind it, so a stopped pump is still easy to see.
           </>,
           <>
-            Mark only <strong>standing</strong> alarms. Do not draw a blocked or deactivated alarm as an alarm.
-          </>,
-          <>
-            <strong className="font-semibold text-ink">Manual mode is not an alarm.</strong> It
-            takes <code className="font-mono text-[12px]">sc-manual</code>, an amber family that is
-            deliberately <em>not</em> <code className="font-mono text-[12px]">warning</code>: a
-            manual chip in the exact high-alarm amber, beside a high-alarm badge, reads as a second
-            warning. Outline and letter share the one token, so it only has to clear 4.5:1 against{' '}
-            <code className="font-mono text-[12px]">sc-node</code>, its own fill, and must stay
-            quieter than the alarm badges next to it.
-          </>,
-          <>
-            Normal is <strong>gray</strong>. Running and stopped differ by lightness, not hue;
-            colour on a mimic is reserved for abnormal states.
-          </>,
-          <>
-            <code className="font-mono text-[12px]">sc-abnormal</code> is the only saturated colour
-            on the diagram, and it belongs to the alarm <strong>badge</strong>, not to the symbol.
-            Everything else is neutral or a desaturated fluid tone.
-          </>,
-          <>
-            <strong className="font-semibold text-ink">An alarm never recolours or outlines the
-            symbol.</strong>{' '}Its fill already means run/stop, so a red pump reads as
-            &ldquo;running red&rdquo;. An outline would compete with the badge.
-          </>,
-          <>
-            Gases are dashed as well as coloured, so fluid coding survives a monochrome print or a
-            colour-blind reader.
-          </>,
-          <>
-            The legacy skin is monochrome by definition; every fluid falls back to the pipe colour.
-            Never hard-code a fluid hex.
-          </>,
-          <>
-            Mimics scale with their pane and never declare a minimum width, or they break every
-            two-pane workspace layout.
+            <strong className="font-semibold text-ink">Text is never smaller than 10px.</strong>{' '}
+            On a narrow screen the drawing scrolls instead of shrinking.
           </>,
         ],
       }}

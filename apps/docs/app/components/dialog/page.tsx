@@ -170,9 +170,10 @@ export default function DialogPage() {
         heading: 'Rules',
         items: [
           <>
-            <strong className="font-semibold text-ink">Acknowledging everything is a danger
-            confirm.</strong> Amber <code className="font-mono text-[12px]">alert-triangle</code>,
-            red primary. It affects many alarms and cannot be undone per row.
+            <strong className="font-semibold text-ink">Acknowledge all asks first.</strong>{' '}
+            Put the number in the title and the button: &ldquo;Acknowledge all 4 alarms?&rdquo; and
+            &ldquo;Acknowledge 4&rdquo;. Use the primary button, not the red one: it is routine, but it
+            cannot be undone.
           </>,
           <>
             Anchor with <code className="font-mono text-[12px]">align-items: flex-start</code> and a{' '}

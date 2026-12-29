@@ -59,7 +59,9 @@ const slateSteps: [string, string, string][] = [
 ]
 
 const brand: [string, string, string][] = [
-  ['primary', palette.primary, 'Links, focus, selection'],
+  ['primary', palette.primary, 'Links and selection'],
+  ['focus-ring', palette.focusRing, 'Keyboard focus'],
+  ['focus-ring-chrome', palette.focusRingChrome, 'Keyboard focus in the sidebar'],
   ['success', palette.success, 'Indicator only · never text'],
   ['warning', palette.warning, 'High priority'],
   ['critical', palette.critical, 'Critical priority'],
@@ -73,20 +75,34 @@ const tintRows = Object.entries(status).map(([name, members]) => ({
 }))
 
 const scadaRows: [string, string, string][] = [
-  ['sc-run', scada.run, 'Running / open · energised'],
-  ['sc-stop', scada.stop, 'Stopped / closed · de-energised'],
-  ['sc-abnormal', scada.abnormal, 'In alarm'],
-  ['sc-manual', scada.manual, 'Manual mode · an amber family, not --warning'],
-  ['sc-pipe', scada.pipe, 'Connector pipes'],
-  ['sc-line', scada.line, 'Thin rules and leaders'],
-  ['sc-edge', scada.edge, 'Symbol outlines'],
-  ['sc-node', scada.node, 'Value node fill'],
-  ['sc-halo', scada.halo, 'Halo behind a node on dark'],
-  ['sc-vessel', scada.vessel, 'Tank and vessel walls'],
-  ['sc-water', scada.water, 'Liquid level fill'],
-  ['sc-fill-lite', scada.fillLite, 'Light equipment fill'],
-  ['sc-cabinet', scada.cabinet, 'Cabinet body'],
+  ['sc-canvas', scada.canvas, 'Background'],
+  ['sc-run', scada.run, 'Running / open'],
+  ['sc-stop', scada.stop, 'Stopped / closed'],
+  ['sc-pipe', scada.pipe, 'Pipes'],
+  ['sc-node', scada.node, 'Readout boxes and chips'],
+  ['sc-fill-lite', scada.fillLite, 'Light part of a symbol'],
+  ['sc-vessel', scada.vessel, 'Tanks and vessels'],
+  ['sc-water', scada.water, 'Water, mixed with the vessel'],
+  ['sc-edge', scada.edge, 'Tank and cone outlines'],
+  ['sc-line', scada.line, 'Lines inside a vessel'],
+  ['sc-cabinet', scada.cabinet, 'Cabinets'],
   ['sc-cabinet-edge', scada.cabinetEdge, 'Cabinet outline'],
+  ['sc-box-edge', scada.boxEdge, 'Analyser box outline'],
+  ['sc-valve-edge', scada.valveEdge, 'Valve outline'],
+  ['sc-label', scada.label, 'Description text'],
+  ['sc-halo', scada.halo, 'Outline behind labels, dark and legacy'],
+  ['sc-manual', scada.manual, 'Manual mode'],
+  ['sc-abnormal', scada.abnormal, 'Critical alarm badge'],
+  ['sc-alarm-lo', scada.alarmLo, 'Low alarm badge'],
+  ['sc-alarm-lo-edge', scada.alarmLoEdge, 'Low alarm readout outline'],
+  ['sc-alarm-lo-text', scada.alarmLoText, 'Low alarm text'],
+  ['sc-alarm-high-text', scada.alarmHighText, 'High alarm text'],
+  ['sc-ack-crit', scada.ackCrit, 'Critical, acknowledged'],
+  ['sc-ack-crit-ink', scada.ackCritInk, '“!” on ack-crit'],
+  ['sc-ack-high', scada.ackHigh, 'High, acknowledged'],
+  ['sc-ack-med', scada.ackMed, 'Medium, acknowledged'],
+  ['sc-ack-lo', scada.ackLo, 'Low, acknowledged'],
+  ['sc-ack-ink', scada.ackInk, '“!” on the other three'],
 ]
 
 /** Alias names carry no `color-` prefix: they live on :root, not in @theme. */
@@ -362,8 +378,9 @@ export default function ColorPage() {
       {/* ── Fluids ── */}
       <h2 className="mt-10 text-base font-bold text-ink">Process fluids</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        Pipe colours for SCADA mimics. Deliberately desaturated so alarm status still reads louder
-        than any pipe; gases are dashed as well as coloured.
+        Pipes on a process screen are one colour,{' '}
+        <span className="font-mono text-xs">sc-pipe</span>. These colours are used only when the
+        user turns on colour by fluid in Preferences. Gases are also dashed.
       </p>
       <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
         {Object.entries(fluids).map(([key, { color, label, dashed }]) => {
@@ -393,11 +410,9 @@ export default function ColorPage() {
       </div>
 
       {/* ── SCADA ── */}
-      <h2 className="mt-10 text-base font-bold text-ink">SCADA equipment</h2>
+      <h2 className="mt-10 text-base font-bold text-ink">Process screens</h2>
       <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-slate-500">
-        High-performance HMI: normal is neutral, and{' '}
-        <span className="font-mono text-xs">sc-abnormal</span> is the only saturated symbol colour
-        on a mimic, apart from the manual and low-alarm yellows. Includes the ones that only appear inside a symbol.
+        Colours for process screens. Normal is neutral; strong colour is only for alarms.
       </p>
       <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
         {scadaRows.map(([token, hex, note]) => (

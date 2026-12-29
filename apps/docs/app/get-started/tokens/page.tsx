@@ -57,13 +57,13 @@ const families = [
   },
   {
     prefix: '--njord-fl-*',
-    name: 'Process-fluid line coding',
-    what: 'Ten pipe colours for SCADA mimics. Deliberately desaturated: a pipe must never read louder than an alarm.',
+    name: 'Process fluids',
+    what: 'Ten pipe colours, used only when the user turns on colour by fluid. Otherwise every pipe is sc-pipe.',
   },
   {
     prefix: '--njord-sc-*',
-    name: 'SCADA equipment',
-    what: 'ISA-101 HP-HMI symbol palette. Running and stopped are both neutral; abnormal red is the only saturated symbol colour in the set.',
+    name: 'Process screens',
+    what: 'Symbols, vessels, pipes and alarm badges. Running and stopped are both neutral; strong colour is only for alarms.',
   },
   {
     prefix: '--njord-r-* · --njord-shadow*',
@@ -220,7 +220,7 @@ export default function DesignTokens() {
         >
           njord-process-symbols.zip
         </a>{' '}
-        · the 41 SCADA symbols as flat SVG in all three skins, for Figma or anywhere CSS variables
+        · the 48 SCADA symbols as flat SVG in all three skins, for Figma or anywhere CSS variables
         do not reach. See{' '}
         <Link href="/components/scada-symbols" className="font-semibold text-primary-text hover:underline">
           SCADA symbols

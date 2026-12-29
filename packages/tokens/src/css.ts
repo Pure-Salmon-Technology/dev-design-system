@@ -97,9 +97,12 @@ const FLUID_CSS: Record<keyof typeof fluids, string> = {
 }
 
 const SCADA_CSS: Record<keyof typeof scada, string> = {
+  canvas: 'canvas',
   pipe: 'pipe',
   node: 'node',
   edge: 'edge',
+  boxEdge: 'box-edge',
+  valveEdge: 'valve-edge',
   vessel: 'vessel',
   water: 'water',
   line: 'line',
@@ -107,6 +110,7 @@ const SCADA_CSS: Record<keyof typeof scada, string> = {
   cabinet: 'cabinet',
   cabinetEdge: 'cabinet-edge',
   halo: 'halo',
+  label: 'label',
   run: 'run',
   stop: 'stop',
   abnormal: 'abnormal',
@@ -114,6 +118,13 @@ const SCADA_CSS: Record<keyof typeof scada, string> = {
   alarmLo: 'alarm-lo',
   alarmLoEdge: 'alarm-lo-edge',
   alarmLoText: 'alarm-lo-text',
+  alarmHighText: 'alarm-high-text',
+  ackCrit: 'ack-crit',
+  ackCritInk: 'ack-crit-ink',
+  ackHigh: 'ack-high',
+  ackMed: 'ack-med',
+  ackLo: 'ack-lo',
+  ackInk: 'ack-ink',
 }
 
 /** Elevation steps carry no suffix in the HMI at the base step. */
@@ -153,7 +164,9 @@ export function tokenGroups(): CssGroup[] {
   ]
 
   const brand: CssToken[] = [
-    { web: '--color-primary', ignition: '--njord-primary', value: palette.primary, comment: 'brand cyan · links, focus, selection' },
+    { web: '--color-primary', ignition: '--njord-primary', value: palette.primary, comment: 'brand cyan · links, selection' },
+    { web: '--color-focus-ring', ignition: '--njord-focus-ring', value: palette.focusRing, comment: 'keyboard focus on any surface' },
+    { web: '--color-focus-ring-chrome', ignition: '--njord-focus-ring-chrome', value: palette.focusRingChrome, comment: 'keyboard focus inside the dark sidebar' },
     { web: '--color-success', ignition: '--njord-success', value: palette.success, comment: 'indicator green · never carries text' },
     { web: '--color-warning', ignition: '--njord-warning', value: palette.warning },
     { web: '--color-critical', ignition: '--njord-critical', value: palette.critical },
@@ -395,8 +408,8 @@ export function tokenGroups(): CssGroup[] {
     { title: 'Status tints · bg / mid / text / solid', tokens: tints },
     { title: 'Severity: mark, ink on that mark, and text on a normal surface', tokens: sev },
     { title: 'Severity: filled chip pairs (fill + the ink it carries)', tokens: sevChip },
-    { title: 'Process-fluid line coding (SCADA mimic pipes)', tokens: fl },
-    { title: 'SCADA equipment palette (ISA-101 HP-HMI)', tokens: sc },
+    { title: 'Process-fluid colours (optional, off by default)', tokens: fl },
+    { title: 'Process screens (ISA-101)', tokens: sc },
     { title: 'Font families', tokens: fonts },
     { title: 'Type scale · semantic text roles', tokens: type },
     { title: 'Type scale · mobile re-tuned roles (393px)', tokens: mobileType },

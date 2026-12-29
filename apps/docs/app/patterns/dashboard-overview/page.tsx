@@ -432,23 +432,18 @@ export default function DashboardOverviewPage() {
       <h2 className="mt-10 text-base font-bold text-ink">The department sheet is a drawer on the rail</h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
         Clicking a department&rsquo;s name in the Tank Vitals rail opens its process sheet directly
-        beneath it: every process in that department as one simplified combined mimic, one symbol per
-        stage with multiplicity carried in a row of unit dots. The rail{' '}<em>is</em>{' '}the selector, so
-        there is no dropdown and the all-department view never goes away. Do not auto-expand the fold
-        on pick &mdash; a department that was just clicked is by definition visible, and forcing the
-        fold open pushes the drawer far below the click. There is no SCADA or fullscreen button on
-        the sheet: it is deliberately low-density and readable whole at card size, and clicking a
-        stage opens that system&rsquo;s real diagram, which is the drill-down. A department that owns
-        a hand-drawn combined mimic still gets the composed sheet here, with a link out to the
-        detailed one &mdash; a full P&amp;ID at a fixed 1500-unit viewBox squeezed into a card scales
-        to about half and renders its tags at 5px.
+        below. The sheet shows one symbol per process stage, with a dot for each unit. The rail is
+        the selector, so there is no dropdown and the list of all departments stays in view. Do not
+        expand the list when a department is picked: it is already visible, and expanding pushes the
+        sheet far below the click. Clicking a stage opens that system&rsquo;s full process screen. Do
+        not put the full process screen in this card; its text would be too small to read.
       </p>
       <p className="mt-2.5 text-[13px] leading-relaxed text-slate-500">
         See{' '}
         <Link href="/components/scada-symbols" className="font-semibold text-primary-text hover:underline">
           SCADA symbols
         </Link>{' '}
-        for the stage glyphs and the three-state unit dots the sheet is built from.
+        for the stage symbols and unit dots.
       </p>
 
       <Mobile>
