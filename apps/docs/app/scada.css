@@ -126,6 +126,14 @@ g.abn.med > .rasm-tag { fill: var(--color-sev-med-text); }
 .rasm-qmark rect { fill: var(--color-sc-node); stroke: var(--color-slate-500); stroke-width: 1.1; stroke-dasharray: 2 1.6; }
 .rasm-qmark text { font-family: var(--font-sans); font-size: 10px; font-weight: 700; fill: var(--color-slate-600); }
 /* no signal from the machine: hatched symbol, grey chip, no value */
+/* no signal: the last known state, faded, dashed edge; readout keeps the last value, dashed and muted */
+.sc-nosig .sc-body { fill: var(--color-sc-vessel); }
+.sc-nosig .rasm-cab { fill: var(--color-sc-vessel); stroke: none; }
+.sc-nosig path.sc-body[stroke] { stroke: var(--color-sc-edge) !important; stroke-dasharray: 2.4 1.6; }
+.sc-nosig-ol { fill: none; stroke: var(--color-sc-edge); stroke-width: 1.1; stroke-dasharray: 3 2.5; }
+.rasm-rd.nosig .rasm-rd-box { stroke: var(--color-slate-500); stroke-dasharray: 3 2.5; }
+.rasm-rd.nosig :is(.rasm-rd-v, .rasm-rd-u) { fill: var(--color-slate-500); }
+/* RESERVED (SymStateUnknown): hatched body for a unit with no state at all */
 .sc-nosig-bg { fill: var(--color-sc-node); }
 .sc-nosig-ln { stroke: var(--color-slate-400); stroke-width: 1.6; }
 .sc-nosig-body { stroke: var(--color-slate-500); stroke-width: 1.3; }

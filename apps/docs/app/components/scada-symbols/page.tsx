@@ -95,7 +95,7 @@ const COLS: Col[] = [
   { k: 'blk', l: 'Alarm blocked', sub: 'Running', running: true, supp: 'blocked' },
   { k: 'oos', l: 'Alarm out of service', sub: 'Running', running: true, supp: 'oos' },
   { k: 'eqoos', l: 'Equipment out of service', sub: 'Locked by the PLC', running: false, eqOos: true },
-  { k: 'comms', l: 'No signal', sub: 'State unknown', running: true, comms: true },
+  { k: 'comms', l: 'No signal', sub: 'Last known, faded', running: true, comms: true },
   { k: 'hover', l: 'Hover', sub: 'Mouse', running: true, cls: 'is-hover' },
   { k: 'focus', l: 'Focus', sub: 'Keyboard', running: true, cls: 'is-focus' },
 ]
@@ -188,7 +188,8 @@ const variants: Variant[] = [
    A locked machine can still have an alarm badge.
 
    Only one mark is drawn: the alarm first, then supp.
-   No signal (comms) is not a mark: the symbol itself is hatched. */
+   No signal (comms): the last known state, faded, dashed edge,
+   and one "?" in the badge slot (an alarm badge wins). */
 
 <Unit kind="pump" cx={cx} cy={cy} dir="r"
       running={running} mode={mode}

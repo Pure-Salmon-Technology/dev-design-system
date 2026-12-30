@@ -327,17 +327,8 @@ export const FLUIDS: Record<string, { label: string; gas: boolean }> = {
 /** Auto / Manual. Outline and letter share ONE token; Manual is a mode, never --warning. */
 export function ModeChip({ x, y, mode, eqOos, comms }: { x: number; y: number; mode: 'A' | 'M'; eqOos?: boolean; comms?: boolean }) {
   const man = mode === 'M'
-  // The last reported mode may no longer be true, so the chip is grey.
-  if (comms && !eqOos)
-    return (
-      <g className="rasm-mode-nosig">
-        <title>Mode unknown (no signal)</title>
-        <rect x={x} y={y} width="17" height="17" rx="3" />
-        <text className="rasm-mode" x={x + 8.5} y={y + 12.5} textAnchor="middle">
-          {mode}
-        </text>
-      </g>
-    )
+  // No signal keeps the last known mode: the "?" under the chip says it is not live.
+  void comms
   // A locked-out machine has no meaningful Auto/Manual, so the chip becomes a lock.
   if (eqOos)
     return (
@@ -434,10 +425,23 @@ export function QualityMark({ at, small }: { at: [number, number]; small?: boole
 }
 
 /**
- * No signal from the machine: we do not know if it runs, so it is drawn neither
- * running nor stopped. The outline of the symbol, hatched, in neutral grey.
+ * No signal: the symbol keeps its LAST KNOWN state, faded (body --sc-vessel), with this dashed
+ * outline on its edge. A valve gets no outline: its own edge turns dashed (CSS).
  */
-function SymNoSignal({ cx, cy, hw, hh, round }: { cx: number; cy: number; hw: number; hh: number; round: boolean }) {
+function NoSignalOutline({ cx, cy, hw, hh, round }: { cx: number; cy: number; hw: number; hh: number; round: boolean }) {
+  return round ? (
+    <circle className="sc-nosig-ol" cx={cx} cy={cy} r={Math.min(hw, hh) - 0.4} />
+  ) : (
+    <rect className="sc-nosig-ol" x={cx - hw + 0.4} y={cy - hh + 0.4} width={hw * 2 - 0.8} height={hh * 2 - 0.8} rx="3" />
+  )
+}
+
+/**
+ * RESERVED, not used for no signal. A unit with no state to show at all (never reported,
+ * not commissioned, simulated): the outline of the symbol, hatched, in neutral grey.
+ * No signal keeps the last known state instead (Unit, comms).
+ */
+export function SymStateUnknown({ cx, cy, hw, hh, round }: { cx: number; cy: number; hw: number; hh: number; round: boolean }) {
   const id = `nosig-${useId().replace(/[^A-Za-z0-9_-]/g, '')}`
   return (
     <g>
@@ -499,7 +503,7 @@ export function Eq({
     .join(' ')
   const label = [
     title,
-    eqOos ? 'Equipment out of service' : comms ? 'No signal, state unknown' : state,
+    eqOos ? 'Equipment out of service' : comms ? `No signal, last known ${(state || '').toLowerCase()}` : state,
     alarm ? alarmTitle(alarm) : sp ? suppTitle(sp) : null,
   ]
     .filter(Boolean)
@@ -598,7 +602,7 @@ export function RD({
   const w = wIn ?? rdWidth(value, unit)
   const sp = alarm ? null : supp
   const text = [
-    (noSignal ? [name] : [name, value, unit]).filter(Boolean).join(' '),
+    [name, noSignal ? 'last known' : null, value, unit].filter(Boolean).join(' '),
     noSignal ? 'No signal' : null,
     quality === 'bad' ? 'Bad value' : quality === 'stale' ? 'Not updating' : null,
     alarm ? alarmTitle(alarm) : sp ? suppTitle(sp) : null,
@@ -612,14 +616,10 @@ export function RD({
       <g className="rasm-rd-hit" role="button" tabIndex={0} aria-label={text}>
         <title>{text}</title>
         <rect className="rasm-rd-box" x={x} y={y} width={w} height={h} rx="4" />
-        {noSignal ? (
-          <text className="rasm-rd-nosig" x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle">
-            No signal
-          </text>
-        ) : (
+        {(
           <text
             className={`rasm-rd-v${mono ? '' : ' s'}`}
-            x={x + w / 2 - (quality ? 5 : 0)}
+            x={x + w / 2 - (quality ? 7 : 0)}
             y={y + h / 2 + 5}
             textAnchor="middle"
           >
@@ -627,7 +627,7 @@ export function RD({
             {unit ? <tspan className="rasm-rd-u"> {unit}</tspan> : null}
           </text>
         )}
-        {quality ? <QualityMark at={[x + w - 8, y + h / 2]} small /> : null}
+        {quality ? <QualityMark at={[x + w - 10, y + h / 2]} small /> : null}
       </g>
       {trendable ? (
         <g
@@ -894,18 +894,21 @@ export function Unit({
         className={className}
         interactive
       >
-        {comms && !eqOos ? (
-          <SymNoSignal cx={cx} cy={cy} hw={hw} hh={hh} round={kind !== 'valve' && !box} />
-        ) : kind === 'valve' ? (
-          <SymValve cx={cx} cy={cy} running={running} />
-        ) : kind === 'drum' ? (
-          <DrumFilterBox x={cx - hw} y={cy - hh} running={running} dir={dir} />
-        ) : kind === 'blower' ? (
-          <BlowerCabinet x={cx - hw} y={cy - hh} running={running} dir={dir} />
-        ) : (
-          <S cx={cx} cy={cy} running={running} dir={dir} water={inWater} />
-        )}
+        <g className={comms && !eqOos ? 'sc-nosig' : undefined}>
+          {kind === 'valve' ? (
+            <SymValve cx={cx} cy={cy} running={running} />
+          ) : kind === 'drum' ? (
+            <DrumFilterBox x={cx - hw} y={cy - hh} running={running} dir={dir} />
+          ) : kind === 'blower' ? (
+            <BlowerCabinet x={cx - hw} y={cy - hh} running={running} dir={dir} />
+          ) : (
+            <S cx={cx} cy={cy} running={running} dir={dir} water={inWater} />
+          )}
+          {comms && !eqOos && kind !== 'valve' ? <NoSignalOutline cx={cx} cy={cy} hw={hw} hh={hh} round={!box} /> : null}
+          {comms && !eqOos && box ? <NoSignalOutline cx={cx} cy={glyphY} hw={13.4} hh={13.4} round /> : null}
+        </g>
       </Eq>
+      {comms && !eqOos && !alarm && !supp ? <QualityMark at={m.badge} /> : null}
       <ModeChip x={m.chip[0]} y={m.chip[1]} mode={mode} eqOos={eqOos} comms={comms} />
       {kind !== 'valve' ? <SymTrend cx={trend[0]} cy={trend[1]} name={name} /> : null}
       {value != null ? (
