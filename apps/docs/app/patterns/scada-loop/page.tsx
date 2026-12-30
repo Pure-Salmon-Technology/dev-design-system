@@ -107,7 +107,8 @@ export default function ScadaLoopPage() {
               for a reason.
             </>,
             <>
-              With no signal, show &ldquo;No signal · state unknown&rdquo; instead of the last state. For a
+              With no signal, show &ldquo;No signal · last known running&rdquo; (or stopped) and the last values
+              with a dashed edge. Start and mode are blocked: &ldquo;No communication with the unit&rdquo;. For a
               unit out of service, show a lock and &ldquo;Out of service&rdquo;.
             </>,
             <>

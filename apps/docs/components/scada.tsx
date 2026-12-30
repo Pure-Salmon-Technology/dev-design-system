@@ -154,7 +154,7 @@ export function SymValve({
   )
 }
 
-/** Oxygenation cone. It has no run state. */
+/** Oxygen cone. It has no run state. */
 export function SymCone({ cx, cy, s = 1.05 }: { cx: number; cy: number; s?: number }) {
   return (
     <g transform={`translate(${cx},${cy}) scale(${s}) translate(-14.18,-22.6)`}>
@@ -480,7 +480,7 @@ export function Eq({
   title?: string
   children: React.ReactNode
   alarm?: Alarm | null
-  /** The ALARM is deactivated. Independent of eqOos, and an active alarm wins. */
+  /** The ALARM is suppressed. Independent of eqOos, and an active alarm wins. */
   supp?: Supp | null
   /** The MACHINE is locked out by the PLC. Independent of supp. */
   eqOos?: boolean
@@ -516,6 +516,8 @@ export function Eq({
       aria-label={interactive && label ? label : undefined}
     >
       {label ? <title>{label}</title> : null}
+      {/* solid backing, so the pipe behind the faded symbol does not show through */}
+      {eqOos ? <g className="eq-oos-knock" aria-hidden="true">{children}</g> : null}
       {children}
       {alarm && mark ? <AbnormalRing at={mark} alarm={alarm} /> : null}
       {sp && mark ? <SuppMark at={mark} supp={sp} /> : null}
@@ -574,6 +576,7 @@ export function RD({
   supp,
   quality,
   noSignal,
+  noData,
   trendable,
   trendOn,
   trX,
@@ -591,8 +594,10 @@ export function RD({
   supp?: Supp | null
   /** Bad: the sensor has failed. Stale: the value has stopped updating. */
   quality?: 'bad' | 'stale'
-  /** No contact with the machine: the box says "No signal" and shows no value. */
+  /** No contact with the machine: the last value, dashed and muted. */
   noSignal?: boolean
+  /** Bad or old value, and no last good value to show: "—". */
+  noData?: boolean
   trendable?: boolean
   trendOn?: boolean
   /** Trend icon position, when the readout sits inside a cabinet. */
@@ -601,10 +606,12 @@ export function RD({
 }) {
   const w = wIn ?? rdWidth(value, unit)
   const sp = alarm ? null : supp
+  const shown = noData ? '—' : value
   const text = [
-    [name, noSignal ? 'last known' : null, value, unit].filter(Boolean).join(' '),
+    [name, noSignal ? 'last known' : null, shown, unit].filter(Boolean).join(' '),
     noSignal ? 'No signal' : null,
     quality === 'bad' ? 'Bad value' : quality === 'stale' ? 'Not updating' : null,
+    noData ? 'No data' : null,
     alarm ? alarmTitle(alarm) : sp ? suppTitle(sp) : null,
   ]
     .filter(Boolean)
@@ -623,7 +630,7 @@ export function RD({
             y={y + h / 2 + 5}
             textAnchor="middle"
           >
-            {value}
+            {shown}
             {unit ? <tspan className="rasm-rd-u"> {unit}</tspan> : null}
           </text>
         )}
@@ -905,7 +912,7 @@ export function Unit({
             <S cx={cx} cy={cy} running={running} dir={dir} water={inWater} />
           )}
           {comms && !eqOos && kind !== 'valve' ? <NoSignalOutline cx={cx} cy={cy} hw={hw} hh={hh} round={!box} /> : null}
-          {comms && !eqOos && box ? <NoSignalOutline cx={cx} cy={glyphY} hw={13.4} hh={13.4} round /> : null}
+          {comms && !eqOos && kind === 'drum' ? <NoSignalOutline cx={cx} cy={glyphY} hw={13.4} hh={13.4} round /> : null}
         </g>
       </Eq>
       {comms && !eqOos && !alarm && !supp ? <QualityMark at={m.badge} /> : null}

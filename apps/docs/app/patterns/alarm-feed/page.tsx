@@ -7,7 +7,7 @@ import { Mobile } from '../../../components/scope'
 export const metadata = { title: 'Alarm feed' }
 
 const rows = [
-  { sev: 'Critical', badge: 'bg-critical-solid text-white', rail: 'shadow-[inset_3px_0_0_var(--color-critical)]', tint: 'bg-[color-mix(in_srgb,var(--color-critical)_7%,#fff)]', dot: 'bg-sev-crit', a: 'Dissolved oxygen low-low', tag: 'DPT1-FTA4-OT1', area: 'DPT1 Fish Tank 4', age: '4 h 12 min', state: 'UNACK' },
+  { sev: 'Critical', badge: 'bg-critical-solid text-white', rail: 'shadow-[inset_3px_0_0_var(--color-critical)]', tint: 'bg-[color-mix(in_srgb,var(--color-critical)_7%,#fff)]', dot: 'bg-sev-crit', a: 'Dissolved oxygen low-low', tag: 'DPT1-FTA4-QT1', area: 'DPT1 Fish Tank 4', age: '4 h 12 min', state: 'UNACK' },
   { sev: 'High', badge: 'bg-warning-bg text-warning-text', rail: 'shadow-[inset_3px_0_0_var(--color-warning)]', tint: 'bg-[color-mix(in_srgb,var(--color-warning)_6%,#fff)]', dot: 'bg-sev-high', a: 'Pump vibration high', tag: 'DPT1-SMP0-PU1', area: 'DPT1 Pump Sump', age: '38 h 04 min', state: 'ACK' },
   { sev: 'Medium', badge: 'bg-medium-bg text-medium-text', rail: 'shadow-[inset_3px_0_0_var(--color-medium)]', tint: '', dot: 'bg-sev-med', a: 'Flow deviation from setpoint', tag: 'DPT2-UVA0-FT1', area: 'DPT2 UV', age: '21 min', state: 'RTN' },
 ]

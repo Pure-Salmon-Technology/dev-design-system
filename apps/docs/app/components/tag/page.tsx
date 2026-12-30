@@ -8,7 +8,7 @@ const variants: Variant[] = [
     name: 'Equipment tag',
     platform: 'Desktop + Mobile',
     description:
-      'The code of a machine or sensor: department, system and unit, for example DPT1-SMP0-PU1. Mono, 12px, slate-600.',
+      'The code of a machine or sensor: department, system and device, for example DPT1-SMP0-PU1. All codes are on the UX writing page. Mono, 12px, slate-600.',
     preview: (
       <div className="flex flex-wrap items-center gap-5">
         {['DPT1-SMP0-PU1', 'DPT1-SMP0-LT1', 'DPT1-FIL0-PT1', 'DPT2-STR0-LT1'].map((t) => (
@@ -138,7 +138,7 @@ const variants: Variant[] = [
             Dissolved oxygen low-low
           </p>
           <div className="mt-1.5 flex items-center gap-2">
-            <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DPT1-FTA4-OT1</span>
+            <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DPT1-FTA4-QT1</span>
             <span className="font-mono text-[12px] font-semibold text-ink tabular-nums">
               6.2 mg/L
             </span>
@@ -147,7 +147,7 @@ const variants: Variant[] = [
       </PhoneFrame>
     ),
     code: `<div className="mt-1.5 flex items-center gap-2">
-  <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DPT1-FTA4-OT1</span>
+  <span className="font-mono text-[11px] tracking-[0.3px] text-slate-500">DPT1-FTA4-QT1</span>
   <span className="font-mono text-[12px] font-semibold text-ink tabular-nums">6.2 mg/L</span>
 </div>`,
   },

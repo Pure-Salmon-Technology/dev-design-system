@@ -230,7 +230,7 @@ export default function StatesPage() {
             Centred, normal
           </p>
           <div className="rounded-lg border border-slate-200 px-[14px] py-3 text-center text-xs text-slate-500">
-            No matching parameters
+            No matching signals
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -346,7 +346,7 @@ export default function StatesPage() {
             <>
               The text is one line and says what to do:{' '}
               <em>
-                &ldquo;Plot parameters together, then save them as a group&rdquo;
+                &ldquo;Plot signals together, then save them as a group&rdquo;
               </em>
               .
             </>,

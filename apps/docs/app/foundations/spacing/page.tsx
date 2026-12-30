@@ -125,7 +125,7 @@ export default function SpacingPage() {
         {[
           ['Screen gutter', '16px', 'Left and right padding on every screen'],
           ['Card stack gap', '12px', 'Between stacked cards'],
-          ['Tile grid gap', '10px', 'Between vitals tiles'],
+          ['Tile grid gap', '10px', 'Between tank status tiles'],
           ['Card padding', '16px', 'Vertical and horizontal inside a card'],
           ['Row height', '48px min', 'List rows, option rows'],
           ['Touch target', '44px min', 'Every interactive control (WCAG 2.5.5)'],

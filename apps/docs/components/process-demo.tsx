@@ -34,8 +34,8 @@ export default function ProcessDemo({ alarm, locate }: { alarm?: Alarm | null; l
         <RD x={369} y={222} value="248" unit="cm" name="Level in bioreactor" trendable />
         <Tag2 x={405} y={298} tag="DPT1-AEB0-LT1" desc={['Level in bioreactor']} />
 
-        <Unit kind="blower" cx={405} cy={65} dir="d" running value="42" name="Blower 1 MBBR" label={false} />
-        <Tag2 x={476} y={62} anchor="start" tag="DPT1-AEB0-BM1" desc={['Blower 1 MBBR']} />
+        <Unit kind="blower" cx={405} cy={65} dir="d" running value="42" name="MBBR blower 1" label={false} />
+        <Tag2 x={476} y={62} anchor="start" tag="DPT1-AEB0-BM1" desc={['MBBR blower 1']} />
 
         <Tag2 x={680} y={72} tag="DPT1-SMP0-TT1" desc={['Pump sump temperature']} />
         <RD x={644} y={95} value="8.7" unit="°C" name="Pump sump temperature" quality="stale" trendable />

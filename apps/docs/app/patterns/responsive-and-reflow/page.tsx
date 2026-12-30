@@ -11,7 +11,7 @@ const rules = [
 ]
 
 const breakpoints = [
-  ['1760', 'Alarm register numbers are in one row from this width, otherwise 3 + 3'],
+  ['1760', 'Master alarm database numbers are in one row from this width, otherwise 3 + 3'],
   ['1500', 'Alarm row buttons show only icons'],
   ['1440', 'With the menu open, the tag in alarm tables moves under the area'],
   ['1400 / 1100', 'Consumption cards go to 3, then 2 columns'],
@@ -69,7 +69,7 @@ export default function ResponsiveAndReflowPage() {
             <p className="mb-1.5 font-mono text-[11px] text-slate-400">{label}</p>
             <div className={`${w} rounded-lg border border-slate-200 bg-slate-50 p-2.5`}>
               <div className={`grid gap-2 ${cols}`}>
-                {[['Min O₂ sat', '80.7', '%'], ['Tanks in operation', '29', 'of 30'], ['Max TAN', '0.62', 'mg/L'], ['Max turbidity', '0.45', 'NTU']].map(([l, v, u]) => (
+                {[['Min O₂ saturation', '80.7', '%'], ['Tanks in operation', '29', 'of 30'], ['Max TAN', '0.62', 'mg/L'], ['Max turbidity', '0.45', 'NTU']].map(([l, v, u]) => (
                   <div key={l} className="rounded-lg border border-slate-200 bg-white px-3 py-2.5">
                     <p className="truncate text-[10px] font-bold uppercase tracking-[0.6px] text-primary-text">{l}</p>
                     <p className="mt-1.5 font-mono text-base text-ink tabular-nums">{v} <span className="font-sans text-xs text-slate-600">{u}</span></p>

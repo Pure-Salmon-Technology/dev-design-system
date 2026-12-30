@@ -30,7 +30,7 @@ const sections = [
     title: 'Patterns',
     href: '/patterns/dashboard-overview',
     desc: 'How components work together on the screens.',
-    items: ['Dashboard overview', 'Alarm feed', 'Alarm register', 'SCADA loop', 'Responsive & reflow'],
+    items: ['Dashboard overview', 'Alarm feed', 'Master alarm database', 'SCADA loop', 'Responsive & reflow'],
   },
   {
     title: 'Templates',

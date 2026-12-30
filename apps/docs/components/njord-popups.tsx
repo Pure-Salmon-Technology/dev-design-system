@@ -120,7 +120,7 @@ export function EquipmentPopup() {
         more="2 more"
       />
       <div className="flex flex-col gap-4 p-4">
-        <Cells cols="grid-cols-2" rows={[['Speed', '37', 'Hz'], ['Current', '186.0', 'A'], ['Power', '31.0', 'kW'], ['Tank pressure', '6.02', 'mVs']]} />
+        <Cells cols="grid-cols-2" rows={[['Speed', '37', 'Hz'], ['Current', '186.0', 'A'], ['Power', '31.0', 'kW'], ['Fish tank pressure', '6.02', 'mVs']]} />
         <div>
           <p className={small}>Setpoints</p>
           {[
@@ -142,7 +142,7 @@ export function EquipmentPopup() {
           <Cells size={18} cols="grid-cols-3" rows={[['Today', '565', 'min'], ['Yesterday', '947', 'min'], ['Total', '34461', 'hours']]} />
         </div>
         <div>
-          <p className={`mb-1.5 ${small}`}>Start time</p>
+          <p className={`mb-1.5 ${small}`}>Starts</p>
           <Cells size={18} cols="grid-cols-3" rows={[['Today', '1', 'times'], ['Yesterday', '176', 'times'], ['Total', '42961', 'times']]} />
         </div>
       </div>
@@ -164,7 +164,7 @@ export function SensorPopup() {
     <Popup
       width={720}
       icon="gauge"
-      name="Blower cabinet temp 1"
+      name="Blower cabinet temperature 1"
       tag="DPT1-AEB0-BM1-TT1"
       badge={<span className="rounded-sm bg-success-bg px-2 py-[3px] text-[10px] font-bold tracking-[0.6px] text-success-text">OK</span>}
     >

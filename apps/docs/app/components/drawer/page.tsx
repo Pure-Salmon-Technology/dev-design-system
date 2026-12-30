@@ -18,7 +18,7 @@ const variants: Variant[] = [
           <button className="ml-auto rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-ink">Acknowledge</button>
         </div>
         <div className="min-h-[600px] p-5">
-          {['DPT1-FTA4-OT1 · Dissolved oxygen low-low', 'DPT1-SMP0-PU1 · Vibration high', 'DPT2-UVA0-FT1 · Flow deviation'].map((t) => (
+          {['DPT1-FTA4-QT1 · Dissolved oxygen low-low', 'DPT1-SMP0-PU1 · Vibration high', 'DPT2-UVA0-FT1 · Flow deviation'].map((t) => (
             <div key={t} className="mb-2 rounded-md border border-slate-200 bg-white px-3.5 py-3 text-[13px] text-slate-600">
               {t}
             </div>
@@ -41,7 +41,7 @@ const variants: Variant[] = [
                 </span>
               </div>
               <p className="text-[17px] font-bold leading-snug text-ink">Dissolved oxygen low-low</p>
-              <p className="mt-1.5 text-[13px] text-slate-500">DPT1 · Tank 4 · DPT1-FTA4-OT1</p>
+              <p className="mt-1.5 text-[13px] text-slate-500">DPT1 · Tank 4 · DPT1-FTA4-QT1</p>
             </div>
             <button aria-label="Close" className="rounded-md p-0.5 text-slate-500 hover:bg-slate-100 hover:text-ink">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
@@ -153,7 +153,7 @@ const variants: Variant[] = [
           {[
             ['Cause', 'Oxygen cone output insufficient for current biomass and feed rate.'],
             ['Consequence', 'Fish stress and reduced feed intake within 30 minutes.'],
-            ['Operator action', 'Verify cone is running, raise DO setpoint by 0.5 mg/L, confirm recovery within 15 minutes.'],
+            ['Operator action', 'Verify cone is running, raise the O₂ setpoint by 0.5 mg/L, confirm recovery within 15 minutes.'],
           ].map(([l, v]) => (
             <div key={l} className="flex flex-col gap-1">
               <span className="text-[10px] font-bold uppercase tracking-[0.5px] text-slate-400">{l}</span>

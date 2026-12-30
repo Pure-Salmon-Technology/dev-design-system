@@ -22,7 +22,7 @@ const rows = [
     badge: 'bg-critical-solid text-white',
     state: { g: 'U', l: 'UNACK', cls: 'bg-critical-bg text-critical-text border-[color-mix(in_srgb,var(--color-critical)_22%,transparent)]' },
     area: 'DPT1 Fish Tank 4',
-    tag: 'DPT1-FTA4-OT1',
+    tag: 'DPT1-FTA4-QT1',
     alarm: 'Dissolved oxygen low-low',
     value: '6.2 mg/L',
     age: '4 h 12 min',
@@ -202,7 +202,7 @@ const variants: Variant[] = [
       <PhoneFrame className="border-none bg-transparent shadow-none">
         <div className="flex flex-col gap-2">
           {[
-            { sev: 'Critical', rail: 'bg-sev-crit', badge: 'bg-critical-solid text-white', area: 'DPT1 Fish Tank 4', t: '04:12', a: 'Dissolved oxygen low-low', tag: 'DPT1-FTA4-OT1', v: '6.2 mg/L', stale: false },
+            { sev: 'Critical', rail: 'bg-sev-crit', badge: 'bg-critical-solid text-white', area: 'DPT1 Fish Tank 4', t: '04:12', a: 'Dissolved oxygen low-low', tag: 'DPT1-FTA4-QT1', v: '6.2 mg/L', stale: false },
             { sev: 'High', rail: 'bg-sev-high', badge: 'bg-warning-bg text-warning-text', area: 'DPT1 Pump Sump', t: '38:04', a: 'Pump vibration high', tag: 'DPT1-SMP0-PU1', v: '7.8 mm/s', stale: true },
           ].map((r) => (
             <div

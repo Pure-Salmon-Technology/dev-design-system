@@ -92,7 +92,7 @@ const variants: Variant[] = [
         <div className="flex gap-0.5 rounded-xl bg-slate-100 p-[3px]">
           {[
             { l: 'Active', on: true },
-            { l: 'Deactivated', on: false },
+            { l: 'Suppressed', on: false },
             { l: 'History', on: false },
           ].map(({ l, on }) => (
             <button

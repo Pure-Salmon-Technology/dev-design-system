@@ -77,7 +77,7 @@ export default function SearchAndFilterPage() {
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#666F7D" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                 <input defaultValue="TK-04" className="flex-1 border-none bg-transparent text-[15px] text-ink outline-none" />
               </div>
-              {['Tank 4', 'DPT1-FTA4-OT1'].map((t, i, a) => (
+              {['Tank 4', 'DPT1-FTA4-QT1'].map((t, i, a) => (
                 <div key={t} className={`flex min-h-[44px] items-center px-1 py-2.5 text-sm font-semibold text-ink ${i < a.length - 1 ? 'border-b border-slate-100' : ''}`}>
                   {t}
                 </div>

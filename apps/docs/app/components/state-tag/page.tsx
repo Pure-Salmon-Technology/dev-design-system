@@ -11,7 +11,7 @@ const glyph =
 const states = [
   { g: 'U', l: 'UNACK', cls: 'bg-critical-bg text-critical-text border-[color-mix(in_srgb,var(--color-critical)_22%,transparent)]', d: 'Active and not yet acknowledged.' },
   { g: 'A', l: 'ACK', cls: 'bg-slate-100 text-slate-600 border-slate-200', d: 'Active, acknowledged by an operator.' },
-  { g: 'R', l: 'RTN', cls: 'bg-slate-100 text-slate-600 border-slate-300', d: 'Back to normal, not yet acknowledged.' },
+  { g: 'R', l: 'RTN', cls: 'bg-slate-100 text-slate-600 border-slate-300', d: 'Returned to normal, not yet acknowledged.' },
   { g: 'N', l: 'NORMAL', cls: 'bg-success-bg text-success-text border-[color-mix(in_srgb,var(--color-success)_22%,transparent)]', d: 'Inactive and acknowledged.' },
 ]
 
@@ -52,7 +52,7 @@ const variants: Variant[] = [
     name: 'Blocked and out of service',
     platform: 'Desktop',
     description:
-      'Both are grey: a deactivated alarm needs no attention colour. The tag sits beside the alarm state and does not replace it.',
+      'Both are grey: a suppressed alarm needs no attention colour. The tag sits beside the alarm state and does not replace it.',
     preview: (
       <div className="flex w-[460px] flex-col gap-3">
         {suppressed.map(({ g, l, cls, d }) => (

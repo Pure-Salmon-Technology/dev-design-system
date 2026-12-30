@@ -32,9 +32,9 @@ const Foot = ({ trend = false }: { trend?: boolean }) => (
 const groups: { g: string; rows: { l: string; h: string; level?: 'critical' | 'high'; sel?: boolean }[] }[] = [
   { g: 'Tanks', rows: [{ l: 'Tank 4', h: 'DPT1 Fish Tank', level: 'critical' }] },
   {
-    g: 'Parameters',
+    g: 'Signals',
     rows: [
-      { l: 'Tank 4 oxygen', h: 'DPT1-FTA4-OT1', level: 'critical', sel: true },
+      { l: 'Tank 4 oxygen', h: 'DPT1-FTA4-QT1', level: 'critical', sel: true },
       { l: 'Tank 4 temperature', h: 'DPT1-FTA4-TT1' },
     ],
   },
@@ -91,8 +91,8 @@ const variants: Variant[] = [
   <div className="mt-1.5 flex flex-col overflow-hidden rounded-xl border border-slate-200
     bg-white shadow-lg" style={{ maxHeight: "min(60vh, space below - 12px)" }}>
     <div id="search-list" role="listbox" aria-label="Results" className="overflow-y-auto p-1.5">
-      <div role="group" aria-labelledby="g-parameters">
-        <p id="g-parameters">Parameters</p>
+      <div role="group" aria-labelledby="g-signals">
+        <p id="g-signals">Signals</p>
         <div id="search-opt-1" role="option" aria-selected="true" className="bg-primary-bg">…</div>
       </div>
     </div>

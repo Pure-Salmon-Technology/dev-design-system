@@ -15,7 +15,7 @@ const variants: Variant[] = [
       'A 3px cyan line under the selected tab, with its label bold in primary-text. The space for the bold label is always reserved, so the other tabs do not move.',
     preview: (
       <div className="w-[640px] rounded-lg border border-slate-200 bg-white px-5 pt-3 pb-8">
-        <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Deactivated', n: 3 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} />
+        <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Suppressed', n: 3 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} />
       </div>
     ),
     code: `<div role="tablist" aria-label="Alarms" className="flex items-end gap-0.5 border-b border-slate-200">
@@ -26,7 +26,7 @@ const variants: Variant[] = [
       font-bold text-slate-600">7</span>
   </button>
   <button role="tab" aria-selected="false" tabIndex={-1}
-    className="… border-transparent font-medium text-slate-600 hover:bg-slate-50">Deactivated</button>
+    className="… border-transparent font-medium text-slate-600 hover:bg-slate-50">Suppressed</button>
 </div>
 <div role="tabpanel" id="alarms-panel" aria-labelledby="alarms-tab-0">…</div>`,
   },
@@ -37,7 +37,7 @@ const variants: Variant[] = [
       'Tabs that do not fit go into a menu that says how many there are. The selected tab always stays visible.',
     preview: (
       <div className="w-[420px] rounded-lg border border-slate-200 bg-white px-5 pt-3 pb-5">
-        <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Deactivated', n: 3 }]} more="3 more" />
+        <Tabs items={[{ l: 'Active', n: 7 }, { l: 'Suppressed', n: 3 }]} more="3 more" />
         <div className="mt-1 ml-auto w-[210px] rounded-md border border-slate-200 bg-white p-1 shadow-[0_12px_32px_rgba(15,24,43,0.12)]">
           {['All alarms', 'Historical', 'Statistics'].map((l) => (
             <button key={l} className="block w-full rounded-sm px-2.5 py-2 text-left text-sm text-ink hover:bg-slate-50">{l}</button>
@@ -97,7 +97,7 @@ const variants: Variant[] = [
         <div className="flex gap-0.5 rounded-xl bg-slate-100 p-[3px]">
           {[
             { l: 'Active', on: true },
-            { l: 'Deactivated', on: false },
+            { l: 'Suppressed', on: false },
             { l: 'History', on: false },
           ].map(({ l, on }) => (
             <button

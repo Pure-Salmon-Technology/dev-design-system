@@ -30,12 +30,12 @@ const variants: Variant[] = [
     preview: (
       <div className="flex gap-2.5">
         <button className={btn.secondary}>Cancel</button>
-        <button className={btn.secondary}>Export</button>
+        <button className={btn.secondary}>Download</button>
       </div>
     ),
     code: `<button className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5
   py-2 text-sm font-semibold text-ink shadow-sm hover:bg-slate-50">
-  Export
+  Download
 </button>`,
   },
   {

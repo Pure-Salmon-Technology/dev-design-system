@@ -17,9 +17,9 @@ const variants: Variant[] = [
         <Kpis
           rows={[
             { l: 'Active alarms', v: '18', d: '2 critical · 8 high · 16 new since 06:45', tone: 'critical' },
-            { l: 'Over capacity', v: '1', d: 'Tank 2 · 105 % of max', tone: 'warning' },
+            { l: 'Over max biomass', v: '1', d: 'Tank 2 · 105 % of max biomass', tone: 'warning' },
             { l: 'Mortality · 7 days', v: '5 041', u: 'fish', d: '1.9 % of stock · ↓ vs previous week' },
-            { l: 'Deactivated', v: '4', d: '2 new since 06:45 · 3 blocked · 1 out of service' },
+            { l: 'Suppressed', v: '4', d: '2 new since 06:45 · 3 blocked · 1 out of service' },
           ]}
         />
       </Zoom>
@@ -46,8 +46,8 @@ const variants: Variant[] = [
         <Kpis
           line
           rows={[
-            { l: 'Min O₂ sat', v: '80.7', u: '%', d: 'Tank 2 · below emergency O₂ limit 82 %', tone: 'warning', warnValue: true },
-            { l: 'Tanks in operation', v: '29', u: 'of 30', d: '1 deactivated' },
+            { l: 'Min O₂ saturation', v: '80.7', u: '%', d: 'Tank 2 · below emergency O₂ limit 82 %', tone: 'warning', warnValue: true },
+            { l: 'Tanks in operation', v: '29', u: 'of 30', d: '1 out of operation' },
             { l: 'Max TAN', v: '0.62', u: 'mg/L', d: 'Biofilter · alarm limit 1.50 mg/L' },
             { l: 'Max turbidity', v: '0.45', u: 'NTU', d: 'Drum filter outlet · alarm limit 1.0 NTU' },
           ]}

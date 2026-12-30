@@ -47,13 +47,13 @@ const variants: Variant[] = [
         <div className="flex flex-wrap items-center gap-3 rounded-t-xl bg-ink px-4 py-2.5 text-white">
           <span className="font-mono text-[13px] font-bold">12 selected</span>
           <span className="ml-auto flex items-center gap-2">
-            <button className={bb}>Reactivate</button>
+            <button className={bb}>Unblock</button>
             <button className={bbGhost}>Clear</button>
           </span>
         </div>
         <table className="w-full border-collapse">
           <tbody>
-            {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
+            {['DPT1-FTA4-QT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
               <tr key={t}>
                 <td className="border-b border-slate-100 px-4 py-3 text-[13px] text-slate-600">{t}</td>
               </tr>
@@ -77,7 +77,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="relative p-0">
         <div className="space-y-2 p-3 pb-2">
-          {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high', 'DPT2-UVA0-FT1 · Flow deviation'].map((t) => (
+          {['DPT1-FTA4-QT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high', 'DPT2-UVA0-FT1 · Flow deviation'].map((t) => (
             <div key={t} className="rounded-[14px] border border-slate-200 bg-white px-3 py-2.5 text-[12px] text-slate-600">
               {t}
             </div>

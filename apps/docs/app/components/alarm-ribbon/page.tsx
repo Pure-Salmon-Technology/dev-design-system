@@ -57,7 +57,7 @@ const variants: Variant[] = [
       'One line, at least 40px high. The left edge and the background follow the priority. An alarm less than two minutes old also has a New label and the banner flashes three times.',
     preview: (
       <Zoom width={1160} fit={832}>
-        <Line level="high" alarm="CO₂-fan 2 Communication error" tag="DPT1-STR0-AV2" area="DPT1 CO₂-stripper" age="1 min" fresh />
+        <Line level="high" alarm="CO₂-fan 2 Communication error" tag="DPT1-STR0-AV2" area="DPT1 CO₂ degasser" age="1 min" fresh />
         <Line level="medium" alarm="Drum filter 1 wash water pressure Low alarm" tag="DPT1-FIL0-PT1" area="DPT1 Drum filter" age="12 min" />
         <Line level="low" alarm="Pump sump temperature High alarm" tag="DPT1-SMP0-TT1" area="DPT1 Pump Sump" age="40 min" />
       </Zoom>
@@ -101,7 +101,7 @@ border-l-slate-400 bg-slate-50     {/* Low and diagnostic */}`,
               Dissolved oxygen low-low
             </b>
             <span className="text-[11px] text-slate-600">
-              <span className="font-mono text-[11px]">DPT1-FTA4-OT1</span> · 04:12
+              <span className="font-mono text-[11px]">DPT1-FTA4-QT1</span> · 04:12
             </span>
           </span>
           <span className="shrink-0 rounded-full bg-[rgba(15,24,43,0.10)] px-[7px] py-0.5 font-mono text-[11px] font-extrabold text-ink">

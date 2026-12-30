@@ -18,7 +18,7 @@ export default function AlarmsTemplatePage() {
       <Zoom width={1440}>
         <Shell active="Alarms" crumbs={[{ l: 'Alarms', title: true }, { l: 'Active' }]} height={900}>
           <div className="mb-4">
-            <Tabs items={[{ l: 'Active' }, { l: 'Deactivated' }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }, { l: 'Rationalization' }]} />
+            <Tabs items={[{ l: 'Active' }, { l: 'Suppressed' }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }, { l: 'Rationalization' }]} />
           </div>
           <ActiveAlarmList />
         </Shell>
@@ -28,7 +28,7 @@ export default function AlarmsTemplatePage() {
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Anatomy</p>
         <ul className="mt-3 space-y-2">
           {[
-            <><strong>Tabs</strong>: Active, Deactivated, All alarms, Historical, Statistics and Rationalization. Blocked and out-of-service alarms are under Deactivated.</>,
+            <><strong>Tabs</strong>: Active, Suppressed, All alarms, Historical, Statistics and Rationalization. Blocked and out-of-service alarms are under Suppressed.</>,
             <><strong>Filter bar</strong>: a text filter, five priorities, three states, sorting, the alarm rate and Acknowledge all.</>,
             <><strong>Table</strong>: grouped by state. Each row has a priority badge, a state tag and five buttons. Unacknowledged critical and high alarms also have a coloured line on the left.</>,
             <><strong>Details panel</strong>: opens on the right, 440px wide, below the alarm banner. The list stays open.</>,
@@ -46,7 +46,7 @@ export default function AlarmsTemplatePage() {
         viewPath="views/Njord/Templates/Alarms/view.json"
         tree={`Alarms (inside the Dashboard shell — sidebar, top bar and ribbon are inherited)
 └── Flex column
-    ├── Tabs           Active · Deactivated · All alarms · Historical · Statistics · Rationalization
+    ├── Tabs           Active · Suppressed · All alarms · Historical · Statistics · Rationalization
     ├── FilterBar      text, priority, state, sort, alarm rate, Acknowledge all
     ├── BulkBar        conditional · mounts above the table when rows are selected
     ├── AlarmTable     ia.display.alarmstatustable, styled with njord/table/*

@@ -93,7 +93,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="border-none bg-transparent shadow-none">
         <div className="flex flex-col gap-2">
-          {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
+          {['DPT1-FTA4-QT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
             <div key={t} className="rounded-[14px] border border-slate-200 bg-white px-[13px] py-3 text-[12px] text-slate-600">
               {t}
             </div>
@@ -123,7 +123,7 @@ export default function PaginationPage() {
       title="Pagination"
       intro={
         <>
-          Moves through a long register. It sits in the footer of the table.
+          Moves through a long list. It sits in the footer of the table.
           <Mobile> Mobile loads more rows instead, so the operator keeps their place in the list.</Mobile>
         </>
       }

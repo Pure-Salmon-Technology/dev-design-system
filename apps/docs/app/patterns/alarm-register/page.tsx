@@ -3,36 +3,36 @@ import { btn } from '../../../components/demo'
 import { Card, Chip, DOT, Divider, FilterField, FilterLabel, Prio, Rules, Segmented, SelectBox, Zoom, type Level } from '../../../components/njord-shell'
 import { mobileItems } from '../../../components/scope'
 
-export const metadata = { title: 'Alarm register' }
+export const metadata = { title: 'Master alarm database' }
 
 const kpis: { l: string; v: string; extra?: string; dot?: string; icon?: string; tone?: string }[] = [
   { l: 'Total alarms', v: '2 600' },
   { l: 'Rationalized', v: '1 032', extra: '40 %', dot: 'bg-success' },
-  { l: 'Not configured', v: '1 186', dot: 'bg-slate-300' },
+  { l: 'Not rationalized', v: '1 186', dot: 'bg-slate-300' },
   { l: 'Re-evaluate', v: '382', dot: 'bg-warning' },
-  { l: 'High/critical open', v: '881', icon: 'alert-triangle', tone: 'text-critical-text' },
+  { l: 'Critical and High open', v: '881', icon: 'alert-triangle', tone: 'text-critical-text' },
   { l: 'Review overdue', v: '941', icon: 'calendar-clock' },
 ]
 
 const donut: [string, string, number, string][] = [
   ['Rationalized', '1032', 40, '#1F6FB5'],
   ['Re-evaluate', '382', 15, '#7B4FD6'],
-  ['Not configured', '1186', 45, 'var(--color-slate-300)'],
+  ['Not rationalized', '1186', 45, 'var(--color-slate-300)'],
 ]
 
 const rows: [string, string, Level, string, string, string][] = [
-  ['DPT1-AEB0-BL1', 'Aeration blower Motor fault', 'high', 'Start standby unit; raise work order', '1 s', '5 s'],
-  ['DPT1-AEB0-BL1', 'Aeration blower Communication error', 'high', 'Start standby unit; raise work order', '10 s', '0 s'],
-  ['DPT1-AEB0-BL2', 'Aeration blower High temperature', 'high', '', '0 s', '2 s'],
-  ['DPT1-AEB0-BL2', 'Aeration blower Soft starter fault', 'high', '', '10 s', '5 s'],
-  ['DPT1-AEB0-BL3', 'Aeration blower Missing operation feedback', 'low', '', '2 s', '2 s'],
+  ['DPT1-AEB0-BM1', 'Aeration blower Motor fault', 'high', 'Start standby unit; raise work order', '1 s', '5 s'],
+  ['DPT1-AEB0-BM1', 'Aeration blower Communication error', 'high', 'Start standby unit; raise work order', '10 s', '0 s'],
+  ['DPT1-AEB0-BM2', 'Aeration blower High temperature', 'high', '', '0 s', '2 s'],
+  ['DPT1-AEB0-BM2', 'Aeration blower Soft starter fault', 'high', '', '10 s', '5 s'],
+  ['DPT1-AEB0-BM3', 'Aeration blower Missing operation feedback', 'low', '', '2 s', '2 s'],
 ]
 
 export default function AlarmRegisterPage() {
   return (
     <div className="max-w-[900px]">
       <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">Patterns</p>
-      <h1 className="text-2xl font-bold tracking-tight text-ink">Alarm register</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-ink">Master alarm database</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">
         The list of every configured alarm, with its priority, limits and what to do. It is the
         Rationalization tab under Alarms.
@@ -83,7 +83,7 @@ export default function AlarmRegisterPage() {
               <FilterField placeholder="Filter tag, alarm, area, text…" className="flex-1" />
               <Divider />
               <span className="text-sm font-semibold text-ink">Status</span>
-              <Segmented dark items={[{ l: 'All' }, { l: 'Not configured', dot: 'bg-slate-500' }, { l: 'Rationalized', dot: 'bg-success' }, { l: 'Re-evaluate', dot: 'bg-warning' }]} />
+              <Segmented dark items={[{ l: 'All' }, { l: 'Not rationalized', dot: 'bg-slate-500' }, { l: 'Rationalized', dot: 'bg-success' }, { l: 'Re-evaluate', dot: 'bg-warning' }]} />
               <span className="basis-full" />
               <FilterLabel icon="sliders-horizontal">Priority</FilterLabel>
               <span className="flex gap-1.5">
@@ -93,7 +93,7 @@ export default function AlarmRegisterPage() {
               </span>
               <Divider />
               <FilterLabel icon="calendar-clock">Annual review</FilterLabel>
-              <Segmented dark items={[{ l: 'All' }, { l: 'Overdue' }, { l: 'In date' }]} />
+              <Segmented dark items={[{ l: 'All' }, { l: 'Overdue' }, { l: 'Current' }]} />
               <span className="flex w-full justify-end gap-2.5">
                 {[['eye-off', 'Hide overview'], ['columns-3', 'Columns'], ['file-text', 'Report'], ['upload', 'Import'], ['download', 'Download']].map(([i, l]) => (
                   <button key={l} className={btn.secondary}>
@@ -105,7 +105,7 @@ export default function AlarmRegisterPage() {
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="bg-slate-50">
-                  {['', 'Tag', 'Alarm text', 'Priority', 'Comment', 'Setpoint', 'On-delay', 'Off-delay'].map((h) => (
+                  {['', 'Tag', 'Alarm text', 'Priority', 'Comment', 'Alarm limit', 'On-delay', 'Off-delay'].map((h) => (
                     <th key={h} className="whitespace-nowrap border-b border-slate-200 px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.8px] text-slate-600">
                       {h || <span className="inline-block h-4 w-4 rounded border-[1.5px] border-input-border bg-white align-middle" />}
                     </th>
@@ -161,14 +161,14 @@ export default function AlarmRegisterPage() {
 
       <Rules
         items={[
-          <>An alarm has one of three statuses: Not configured, Rationalized or Re-evaluate.</>,
+          <>An alarm has one of three statuses: Not rationalized, Rationalized or Re-evaluate.</>,
           <>Changing a priority or a limit needs a reason. Save who changed it and when.</>,
           <>An empty comment shows an Add link, so missing text is easy to see.</>,
           <>An alarm not reviewed in the last year is Overdue.</>,
-          <>Red is only for High/critical open: critical and high alarms that are not rationalized yet.</>,
+          <>Red is only for Critical and High open: critical and high alarms that are not rationalized yet.</>,
           <>The six numbers are in one row on wide screens (from 1760px), otherwise 3 + 3.</>,
           ...mobileItems(<>
-            The register is editable on mobile: field engineers rationalize at the equipment.
+            The database is editable on mobile: field engineers rationalize at the equipment.
           </>),
         ]}
       />

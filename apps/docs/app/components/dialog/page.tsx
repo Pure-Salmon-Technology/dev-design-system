@@ -92,7 +92,7 @@ const variants: Variant[] = [
     preview: (
       <Scrim>
         <Panel w={420}>
-          <Confirm icon={icons.wrench} title="Take this alarm out of service?" text="It stays deactivated until someone returns it. It does not come back by itself." detail="Pump vibration high · DPT1-SMP0-PU1">
+          <Confirm icon={icons.wrench} title="Take this alarm out of service?" text="It stays out of service until someone returns it. It does not come back by itself." detail="Pump vibration high · DPT1-SMP0-PU1">
             <div className="mt-2 w-full text-left">
               <span className={fieldLabel}>Reason or work order</span>
               <textarea rows={2} defaultValue="" aria-label="Reason or work order" placeholder="For example: sensor swap, work order WO-4471" className={`${field} w-full resize-y`} />
@@ -121,7 +121,7 @@ const variants: Variant[] = [
     preview: (
       <Scrim>
         <Panel w={560}>
-          <Head icon={icons.shield} title="Confirm changes" tag="DPT1-FTA4-OT1" />
+          <Head icon={icons.shield} title="Confirm changes" tag="DPT1-FTA4-QT1" />
           <div className="p-[18px]">
             <p className="text-sm text-slate-600">Check each change before it is written to the plant.</p>
             <table className="mt-3 w-full border-collapse text-sm">
@@ -159,7 +159,7 @@ const variants: Variant[] = [
         </Panel>
       </Scrim>
     ),
-    code: `<header>Confirm changes <span className="font-mono text-xs">DPT1-FTA4-OT1</span></header>
+    code: `<header>Confirm changes <span className="font-mono text-xs">DPT1-FTA4-QT1</span></header>
 <p>Check each change before it is written to the plant.</p>
 <table>
   <thead><tr><th>Setting</th><th>Change</th><th>Allowed</th></tr></thead>
@@ -196,7 +196,7 @@ const variants: Variant[] = [
             <p className="mt-1.5 text-xs font-semibold text-critical-text">Pick a reason</p>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
               A blocked alarm leaves the active list and gives no alert. It comes back when the time is up, or when someone
-              reactivates it.
+              unblocks it.
             </p>
           </div>
           <Foot>
@@ -225,7 +225,7 @@ const variants: Variant[] = [
     preview: (
       <Scrim>
         <Panel w={420}>
-          <Confirm icon={icons.alert} danger title="Discard changes?" text="What you entered in this window has not been saved." />
+          <Confirm icon={icons.alert} danger title="Discard changes?" text="Unsaved changes in this window will be lost." />
           <Foot>
             <button className={btn.secondary}>Cancel</button>
             <button className={btn.danger}>Discard changes</button>
@@ -271,7 +271,7 @@ export default function DialogPage() {
           </>,
           <>
             The title names the task and a chip beside it names the object: &ldquo;Confirm changes&rdquo; and
-            &ldquo;DPT1-FTA4-OT1&rdquo;.
+            &ldquo;DPT1-FTA4-QT1&rdquo;.
           </>,
           <>
             <strong className="font-semibold text-ink">Acknowledge all asks first.</strong>{' '}Put the number in the title

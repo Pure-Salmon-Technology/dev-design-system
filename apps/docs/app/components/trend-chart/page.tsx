@@ -23,7 +23,7 @@ type Pen = { name: string; tag: string; unit: string; color: string; v: number[]
 
 /* Signal colours come from the chart-1 to chart-8 tokens, in that order. */
 const PENS: Pen[] = [
-  { name: 'Dissolved oxygen', tag: 'DPT1-FTA2-OT1', unit: 'mg/L', color: 'var(--color-chart-1)', v: series(60, 7.6, 0.22, -1.5, 3) },
+  { name: 'Dissolved oxygen', tag: 'DPT1-FTA2-QT1', unit: 'mg/L', color: 'var(--color-chart-1)', v: series(60, 7.6, 0.22, -1.5, 3) },
   { name: 'Water temperature', tag: 'DPT1-SMP0-TT1', unit: '°C', color: 'var(--color-chart-2)', v: series(60, 12.4, 0.16, 0.5, 11) },
   { name: 'Recirculation flow', tag: 'DPT2-UVA0-FT1', unit: 'm³/h', color: 'var(--color-chart-3)', v: series(60, 1284, 22, -40, 7) },
 ]
@@ -359,10 +359,10 @@ const pad = (max - min) * 0.16
 <text>HI 9.2 ↑</text>`,
   },
   {
-    name: 'Investigating an alarm',
+    name: 'Opened from an alarm',
     platform: 'Desktop',
     description:
-      'Investigate on an alarm opens the chart with that alarm in the middle. The bar above shows the alarm, and how much time to show on each side. The signal is added to the ones already in the chart. Clear focus goes back to the normal view.',
+      'Open trend on an alarm opens the chart with that alarm in the middle. The bar above shows the alarm, and how much time to show on each side. The signal is added to the ones already in the chart. Clear focus goes back to the normal view.',
     preview: (
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
@@ -378,7 +378,7 @@ const pad = (max - min) * 0.16
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.8px] text-slate-400">Investigating</p>
             <p className="truncate text-[13px] font-bold text-ink">Dissolved oxygen Low-low alarm</p>
-            <p className="font-mono text-[11px] text-slate-500">DPT1-FTA2-OT1 · centered 04 Mar 04:12</p>
+            <p className="font-mono text-[11px] text-slate-500">DPT1-FTA2-QT1 · centered 04 Mar 04:12</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <span className="text-[11px] font-semibold text-slate-500">Window ±</span>
@@ -487,7 +487,7 @@ const pad = (max - min) * 0.16
           <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-warning-mid bg-warning-bg px-3 py-2 text-[11px] leading-relaxed text-slate-600">
             <span className="mt-[1px] shrink-0 text-warning-text">⚠</span>
             <span>
-              This range asks the historian for about <b className="font-mono tabular-nums">43 200</b> points across 3 signals. It will
+              This range loads about <b className="font-mono tabular-nums">43 200</b> points across 3 signals. It will
               be slow, and the chart draws at most 2 000 per signal. Widen the interval, or take the raw data instead.{' '}
               <span className="font-semibold text-primary-text">Download without plotting</span>
             </span>
@@ -673,7 +673,7 @@ export default function TrendChartPage() {
           <>Show alarm limits only for the selected signal. The other signals have a different scale.</>,
           <>Do not show start, end and interval all the time. They appear when the user chooses Custom.</>,
           <>Warn before a slow query, not after.</>,
-          <>Investigate adds a signal. It does not remove the ones already in the chart.</>,
+          <>Open trend adds a signal. It does not remove the ones already in the chart.</>,
           <>While new data loads, show a loading placeholder instead of the old chart.</>,
           <>Do not set a minimum width. The chart follows the size of its card.</>,
           <>

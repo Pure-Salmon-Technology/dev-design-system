@@ -159,7 +159,7 @@ const variants: Variant[] = [
             </svg>
           </div>
           <p className="m-0 text-[12px] leading-relaxed text-ink">
-            Verify the oxygen cone is running, then raise the DO setpoint by 0.5 mg/L and confirm
+            Verify the oxygen cone is running, then raise the O₂ setpoint by 0.5 mg/L and confirm
             recovery within 15 minutes.
           </p>
           <p className="mt-[9px] font-mono text-[11px] text-slate-600">

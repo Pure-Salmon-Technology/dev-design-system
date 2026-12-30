@@ -82,7 +82,7 @@ const variants: Variant[] = [
           <tbody>
             {[
               ['DPT1-FIL0-PT1', '2.41 bar', 'Normal'],
-              ['DPT1-FTA4-OT1', '6.2 mg/L', 'Low'],
+              ['DPT1-FTA4-QT1', '6.2 mg/L', 'Low'],
             ].map(([a, b, c]) => (
               <tr key={a}>
                 <td className="border-b border-slate-100 px-3.5 py-3 font-mono text-xs text-ink">{a}</td>

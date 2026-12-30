@@ -48,7 +48,7 @@ export default function DensityPage() {
                 </tr>
               </thead>
               <tbody>
-                {[['DPT1-FIL0-PT1', '2.41 bar'], ['DPT1-FTA4-OT1', '6.20 mg/L'], ['DPT2-UVA0-FT1', '284 m³/h']].map(([a, b]) => (
+                {[['DPT1-FIL0-PT1', '2.41 bar'], ['DPT1-FTA4-QT1', '6.20 mg/L'], ['DPT2-UVA0-FT1', '284 m³/h']].map(([a, b]) => (
                   <tr key={a}>
                     <td className={`border-b border-slate-100 font-mono text-[11px] text-ink ${pad}`}>{a}</td>
                     <td className={`border-b border-slate-100 font-mono text-slate-600 tabular-nums ${pad} ${size}`}>{b}</td>

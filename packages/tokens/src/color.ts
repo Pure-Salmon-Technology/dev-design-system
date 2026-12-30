@@ -135,9 +135,9 @@ export const severityChip = {
 
 export const fluids = {
   process: { color: '#2C6FA8', label: 'Process / recirculated water', dashed: false },
-  raw:     { color: '#4093D2', label: 'Raw · intake · make-up water', dashed: false },
+  raw:     { color: '#4093D2', label: 'Raw · make-up water', dashed: false },
   drain:   { color: '#6E7B8C', label: 'Effluent · drain · overflow',  dashed: false },
-  sludge:  { color: '#8A7250', label: 'Sludge · dead-fish transport', dashed: false },
+  sludge:  { color: '#8A7250', label: 'Sludge · dead fish transport', dashed: false },
   glycol:  { color: '#B87214', label: 'Glycol / heat-exchanger loop', dashed: false },
   brine:   { color: '#2AA198', label: 'Brine loop · seawater exchange', dashed: false },
   oxygen:  { color: '#1F8FA8', label: 'Oxygen (gas)',                 dashed: true },

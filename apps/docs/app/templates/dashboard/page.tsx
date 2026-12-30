@@ -50,9 +50,9 @@ export default function DashboardTemplatePage() {
         ├── KpiRow     Water chemistry, 4 cards
         ├── KpiRow     Operations, 4 cards
         ├── Two columns   Active alarms · Facility status
-        ├── Two columns   Recently deactivated · On-call
+        ├── Two columns   Recently suppressed · On-call
         ├── Notes
-        ├── Tank vitals and levels
+        ├── Tank status and levels
         ├── Consumption
         └── Maneuver history
 

@@ -1155,7 +1155,7 @@ system.perspective.openPopup("search", "Njord/Search",
       json: `{
   "type": "ia.container.tab",
   "props": {
-    "tabs": ["Active", "Deactivated", "All alarms", "Historical", "Statistics"],
+    "tabs": ["Active", "Suppressed", "All alarms", "Historical", "Statistics"],
     "currentTabIndex": 0,
     "menuType": "modern",
     "tabSize": { "width": 120, "height": 40 },
@@ -1533,18 +1533,22 @@ def writeChanges(changes, comment, user):
   }
 }
 
-/* symbol fill */
-if({view.params.running}, 'var(--njord-sc-run)', 'var(--njord-sc-stop)')
+/* symbol fill; light when there is no signal from the machine */
+if(!isGood({view.params.running}), 'var(--njord-sc-vessel)',
+if({view.params.running}, 'var(--njord-sc-run)', 'var(--njord-sc-stop)'))
 
 /* rotation: pumps, fans and motors turn 90 degrees when stopped */
-{view.params.flowAngle} + if({view.params.running}, 0, 90)
+{view.params.flowAngle} + if({view.custom.lastRunning}, 0, 90)
 
 /* show the "?" on a readout when the tag quality is not good */
 !isGood({view.params.value})
 
-/* no signal from the machine: hatched symbol, grey chip, "No signal" */
-if(!isGood({view.params.running}), 'nosignal',
-if({view.params.running}, 'running', 'stopped'))`,
+/* no signal: show the dashed edge and one "?" under the A/M chip */
+!isGood({view.params.running})
+
+# last known state: change script on the view parameter "running"
+if currentValue.quality.good:
+    self.custom.lastRunning = currentValue.value`,
     },
     notes: [
       <>
@@ -1557,6 +1561,14 @@ if({view.params.running}, 'running', 'stopped'))`,
       </>,
       <>
         Put all pipes in one drawing at the back, then labels, then symbols.
+      </>,
+      <>
+        <C>lastRunning</C> is empty again when the page is reopened. To keep the last known state, save it in a
+        memory tag.
+      </>,
+      <>
+        Out of service: put a copy of the shape in <C>--njord-sc-canvas</C> under the faded symbol, so the pipe
+        does not show through.
       </>,
       <>
         Give clickable equipment a keyboard path. Perspective cannot set{' '}

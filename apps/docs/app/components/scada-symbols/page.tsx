@@ -55,7 +55,7 @@ function Cell({
 
 const fluids = [
   ['Process / recirculated', 'var(--color-fl-proc)', false],
-  ['Raw · intake · make-up', 'var(--color-fl-raw)', false],
+  ['Raw · make-up', 'var(--color-fl-raw)', false],
   ['Effluent · drain', 'var(--color-fl-drain)', false],
   ['Sludge · dead fish', 'var(--color-fl-sludge)', false],
   ['Glycol loop', 'var(--color-fl-glycol)', false],
@@ -214,7 +214,7 @@ const variants: Variant[] = [
         <Cell label="Valve">
           <SymValve cx={0} cy={0} running />
         </Cell>
-        <Cell label="O₂ cone">
+        <Cell label="Oxygen cone">
           <SymCone cx={0} cy={0} />
         </Cell>
       </div>
@@ -320,7 +320,7 @@ stopped  var(--njord-sc-stop)`,
             <svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden>
               <QualityMark at={[0, 0]} small />
             </svg>
-            Bad or stale value
+            Bad value, or not updating
           </span>
         </div>
       </div>
@@ -361,8 +361,11 @@ stopped  var(--njord-sc-stop)`,
         <Cell label="Alarm blocked" w={100} h={40}>
           <RD x={-36} y={-12.5} value="1.2" unit="bar" supp="blocked" />
         </Cell>
-        <Cell label="Bad or stale value" w={100} h={40}>
+        <Cell label="Not updating" w={100} h={40}>
           <RD x={-36} y={-12.5} value="8.7" unit="°C" quality="stale" />
+        </Cell>
+        <Cell label="No data" w={100} h={40}>
+          <RD x={-36} y={-12.5} value="8.7" unit="°C" quality="bad" noData />
         </Cell>
         <Cell label="No signal" w={100} h={40}>
           <RD x={-36} y={-12.5} value="0" unit="Hz" noSignal />
@@ -377,10 +380,13 @@ stopped  var(--njord-sc-stop)`,
    height 25, radius 4
    value  mono 14px bold · unit mono 10px
 
-   bad     the sensor has failed
-   stale   the value has stopped updating
-   Both: muted text, dashed outline, "?". Tooltip: "Last good value 14:09",
-   or "No data" if there has never been one. */`,
+   Bad value      the sensor has failed
+   Not updating   the value is too old
+   Both: muted text, dashed outline, "?" 4px from the right edge, value 7px left.
+   Tooltip: "Not updating · Last good value 14:09".
+   Never had a good value: show "—" with the unit.
+   The name for screen readers has the same text, then "No data":
+   "Pump sump temperature — °C · Bad value · No data" */`,
   },
   {
     name: 'Mode chip and off-page connector',
@@ -474,7 +480,7 @@ stroke: var(--njord-fl-o2);     dash 7 6   /* o2 and gas */`,
             running={false}
             value="0"
             tag="DPT1-FIL0-PU1"
-            name="Backwash pump filter 1"
+            name="Backwash pump 1 (drum filter 1)"
             alarm={{ level: 'high', state: 'unack' }}
           />
           <Unit kind="drum" cx={228} cy={120} dir="r" running value="42" tag="DPT1-FIL1-FE1" name="Drum filter 1" />
@@ -546,7 +552,7 @@ ring    3px in var(--njord-focus-ring), 7 outside the unit
         <Cell label="Heat exchanger">
           <StageHx cx={0} cy={0} />
         </Cell>
-        <Cell label="O₂ cone">
+        <Cell label="Oxygen cone">
           <StageCone cx={0} cy={0} />
         </Cell>
         <Cell label="Dosing">
@@ -616,12 +622,14 @@ export default function ScadaSymbolsPage() {
             healthy.</strong> It gets a neutral dashed square, never an alarm colour.
           </>,
           <>
-            <strong className="font-semibold text-ink">Only out of service is faded.</strong>{' '}
-            The symbol drops to 40% and the chip becomes a lock. Its alarm badge keeps full strength.
+            <strong className="font-semibold text-ink">Out of service is faded, with a lock.</strong>{' '}
+            The symbol drops to 40% and the chip becomes a lock. Its alarm badge keeps full strength. A copy of the
+            shape in the background colour lies under it, so the pipe does not show through.
           </>,
           <>
-            <strong className="font-semibold text-ink">No signal means the state is unknown.</strong>{' '}The symbol is hatched, so it looks neither running nor stopped. The chip is
-            grey and the readout says &ldquo;No signal&rdquo; instead of a number. Start and mode changes are blocked, and the popup says why.
+            <strong className="font-semibold text-ink">No signal keeps the last known state.</strong>{' '}The
+            symbol, the A or M chip and the last value stay. The symbol is light with a dashed edge, and the chip looks as usual. One &ldquo;?&rdquo; sits
+            under the chip, unless there is an alarm badge. Start and mode changes are blocked, and the popup says why.
           </>,
           <>
             <strong className="font-semibold text-ink">Cyan is for hover, selection and

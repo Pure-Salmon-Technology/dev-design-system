@@ -15,7 +15,7 @@ const ROWS: { t: string; area: string; tag: string; a: string; note?: string; p:
 ]
 
 const ACKED: typeof ROWS = [
-  { t: '04.03.2026 12:56:12', area: 'DPT2 CO₂-stripper', tag: 'DPT2-STR1-PT1', a: 'Vacuum in CO₂ stripping High alarm', note: 'Check the fan and the filter.', p: 'high', s: 'ACK' },
+  { t: '04.03.2026 12:56:12', area: 'DPT2 CO₂ degasser', tag: 'DPT2-STR1-PT1', a: 'Vacuum in CO₂ stripping High alarm', note: 'Check the fan and the filter.', p: 'high', s: 'ACK' },
 ]
 
 const TINT: Partial<Record<Level, string>> = {

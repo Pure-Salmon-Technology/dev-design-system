@@ -13,8 +13,8 @@ const variants: Variant[] = [
       'Tabs on the left and page buttons on the right. There is no title and no description, because the top bar already names the page.',
     preview: (
       <div className="flex w-full max-w-[760px] flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="max-w-full overflow-x-auto pb-px"><Tabs items={[{ l: 'Active', n: 18 }, { l: 'Deactivated', n: 4 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} /></div>
-        <button className={btn.secondary}>Export</button>
+        <div className="max-w-full overflow-x-auto pb-px"><Tabs items={[{ l: 'Active', n: 18 }, { l: 'Suppressed', n: 4 }, { l: 'All alarms' }, { l: 'Historical' }, { l: 'Statistics' }]} /></div>
+        <button className={btn.secondary}>Download</button>
       </div>
     ),
     code: `<div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

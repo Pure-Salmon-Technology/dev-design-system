@@ -188,7 +188,7 @@ export default function IconsPage() {
       <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-white p-5">
         <button className="inline-flex items-center gap-[7px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-sm">
           <Glyph name="download" size={14} />
-          Export
+          Download
         </button>
         <button
           aria-label="More actions"

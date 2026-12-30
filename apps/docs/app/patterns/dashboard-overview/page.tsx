@@ -8,11 +8,11 @@ export const metadata = { title: 'Dashboard overview' }
 
 const parts: [string, string][] = [
   ['Water chemistry', 'The worst value on the site, and where it is: lowest O₂, highest TAN, highest turbidity. These cards have a blue line on top.'],
-  ['Operations', 'Active alarms, tanks over capacity, mortality and deactivated alarms.'],
+  ['Operations', 'Active alarms, tanks over max biomass, mortality and suppressed alarms.'],
   ['Active alarms and Facility status', 'The six most important alarms, next to the state of each building.'],
-  ['Recently deactivated and On-call', 'Alarms someone has turned off, and who is paged now.'],
+  ['Recently suppressed and On-call', 'Alarms someone has turned off, and who is paged now.'],
   ['Notes', 'New notes from other shifts.'],
-  ['Tank vitals and levels', 'O₂ and level for every tank. A click on a department name opens its overview.'],
+  ['Tank status and levels', 'O₂ and level for every tank. A click on a department name opens its overview.'],
   ['Consumption', 'Feed, lye, oxygen, water and electricity for the last 7 days.'],
   ['Maneuver history', 'The latest changes made by people and by the system.'],
 ]
@@ -68,7 +68,7 @@ export default function DashboardOverviewPage() {
           <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[1px] text-slate-400">Water chemistry</p>
           <div className="grid grid-cols-2 gap-2.5">
             {[
-              ['Min O₂ Sat', '88.4', '%', true],
+              ['Min O₂ saturation', '88.4', '%', true],
               ['Max TAN', '0.62', 'mg/L', false],
               ['Max Turbidity', '0.45', 'NTU', false],
               ['Tanks', '25', 'of 26', false],

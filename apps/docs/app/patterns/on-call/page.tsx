@@ -13,7 +13,7 @@ const sms = 'message-square'
 
 const groups: { name: string; from?: string; covers: string; dot: string; win: string; lines: Person[][] }[] = [
   {
-    name: 'All alarms', covers: 'All alarms', dot: 'bg-slate-400', win: '00:00–24:00',
+    name: 'All alarms', covers: 'Low and above', dot: 'bg-slate-400', win: '00:00–24:00',
     lines: [[[sms, 'Duty phone 1'], [sms, 'Duty phone 2'], ['mail', 'M. Haugen']], [[sms, 'K. Berg']], [['phone', 'K. Almeida']], []],
   },
   {
@@ -62,7 +62,7 @@ export default function OnCallPage() {
           <div className="flex items-center gap-2.5">
             <FilterField placeholder="Find person…" className="w-[280px]" />
             <button className="ml-auto inline-flex items-center gap-2 rounded-full bg-warning-bg px-3.5 py-1.5 text-sm font-semibold text-warning-text">
-              <span className="h-2.5 w-2.5 rounded-full bg-warning" /> 4 undelivered · 24 h <NjIcon name="chevron-right" size={14} />
+              <span className="h-2.5 w-2.5 rounded-full bg-warning" /> 4 failed · 24 h <NjIcon name="chevron-right" size={14} />
             </button>
             <button className={btn.secondary}><NjIcon name="plus" size={16} /> New group</button>
             <button className={btn.secondary}><NjIcon name="settings" size={16} /> Settings</button>
@@ -74,12 +74,12 @@ export default function OnCallPage() {
           </Card>
           <Card className="overflow-hidden">
             <div className="flex justify-end border-b border-slate-200 px-3.5 py-2.5">
-              <button className={`${btn.secondary} px-2.5! py-1.5! text-xs!`}><NjIcon name="history" size={13} /> Change log</button>
+              <button className={`${btn.secondary} px-2.5! py-1.5! text-xs!`}><NjIcon name="history" size={13} /> Change history</button>
             </div>
             <table className="w-full table-fixed border-collapse text-left text-sm">
               <thead>
                 <tr>
-                  {[['Duty', 162], ['Alarm group', 108], ['Paging window', 118], ['1st line'], ['2nd line'], ['3rd line'], ['24/7']].map(([h, w]) => (
+                  {[['Duty', 162], ['Covers', 108], ['Paging window', 118], ['1st line'], ['2nd line'], ['3rd line'], ['24/7']].map(([h, w]) => (
                     <th key={h} style={{ width: w }} className="border-b border-slate-200 px-2.5 py-3 text-[10px] font-bold uppercase tracking-[0.8px] text-slate-600 first:pl-4">{h}</th>
                   ))}
                 </tr>
@@ -135,7 +135,7 @@ export default function OnCallPage() {
             &ldquo;From 23:00&rdquo;. Do not hide or move the row.
           </>,
           <>
-            Coverage warns when all alarms are not covered around the clock, or when a group has nobody
+            Coverage warns when alarms from Low and above are not covered around the clock, or when a group has nobody
             on the 1st line.
           </>,
           <>

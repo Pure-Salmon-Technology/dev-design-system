@@ -52,7 +52,7 @@ const variants: Variant[] = [
     preview: (
       <PhoneFrame className="relative p-0">
         <div className="p-4">
-          {['DPT1-FTA4-OT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
+          {['DPT1-FTA4-QT1 · Dissolved oxygen low', 'DPT1-SMP0-PU1 · Vibration high'].map((t) => (
             <div key={t} className="mb-2 rounded-[14px] border border-slate-200 bg-white px-3 py-2.5 text-[12px] text-slate-600">
               {t}
             </div>
@@ -143,7 +143,7 @@ export default function ToastPage() {
             Say what was changed: &ldquo;4 alarms blocked&rdquo;, &ldquo;Saved · Tank 2&rdquo;. No full stop.
           </>,
           <>
-            Offer <strong>Undo</strong> only when the action can be reversed: block, reactivate, take out of service and
+            Offer <strong>Undo</strong> only when the action can be reversed: block, unblock, take out of service and
             return to service.
           </>,
           <>

@@ -56,8 +56,8 @@ export function DashboardKpis() {
       <Kpis
         line
         rows={[
-          { l: 'Min O₂ sat', v: '80.7', u: '%', d: 'Tank 2 · below emergency O₂ limit 82 %', tone: 'warning', warnValue: true },
-          { l: 'Tanks in operation', v: '29', u: 'of 30', d: '1 deactivated' },
+          { l: 'Min O₂ saturation', v: '80.7', u: '%', d: 'Tank 2 · below emergency O₂ limit 82 %', tone: 'warning', warnValue: true },
+          { l: 'Tanks in operation', v: '29', u: 'of 30', d: '1 out of operation' },
           { l: 'Max TAN', v: '0.62', u: 'mg/L', d: 'Biofilter · alarm limit 1.50 mg/L' },
           { l: 'Max turbidity', v: '0.45', u: 'NTU', d: 'Drum filter outlet · alarm limit 1.0 NTU' },
         ]}
@@ -66,9 +66,9 @@ export function DashboardKpis() {
       <Kpis
         rows={[
           { l: 'Active alarms', v: '18', d: '2 critical · 8 high · 16 new since 06:45', tone: 'critical' },
-          { l: 'Over capacity', v: '1', d: 'Tank 2 · 105 % of max', tone: 'warning' },
+          { l: 'Over max biomass', v: '1', d: 'Tank 2 · 105 % of max biomass', tone: 'warning' },
           { l: 'Mortality · 7 days', v: '5 041', u: 'fish', d: '1.9 % of stock · ↓ vs previous week' },
-          { l: 'Deactivated', v: '4', d: '2 new since 06:45 · 3 blocked · 1 out of service' },
+          { l: 'Suppressed', v: '4', d: '2 new since 06:45 · 3 blocked · 1 out of service' },
         ]}
       />
     </>
@@ -78,10 +78,10 @@ export function DashboardKpis() {
 const ALARMS: { p: Level; area: string; a: string; tag: string; age: string; s: State }[] = [
   { p: 'critical', area: 'DPT1 Pump Sump', a: 'pH 2 in pump sump High-high alarm', tag: 'DPT1-SMP0-QT4', age: '3 min', s: 'UNACK' },
   { p: 'critical', area: 'DPT2 Oxygen to Fish Tank 8', a: 'Pressure signal error', tag: 'DPT2-DOX2-PT1', age: '21 min', s: 'UNACK' },
-  { p: 'high', area: 'DPT2 CO₂-stripper', a: 'Vacuum in CO₂ stripping High alarm', tag: 'DPT2-STR1-PT1', age: '6 min', s: 'ACK' },
+  { p: 'high', area: 'DPT2 CO₂ degasser', a: 'Vacuum in CO₂ stripping High alarm', tag: 'DPT2-STR1-PT1', age: '6 min', s: 'ACK' },
   { p: 'high', area: 'DPT2 Pump Sump', a: 'Level in pump sump Low alarm', tag: 'DPT2-SMP0-LT1', age: '15 min', s: 'UNACK' },
   { p: 'high', area: 'DPT1 Lye', a: 'Lye pump 2 General fault from pump', tag: 'DPT1-DNA0-PU2', age: '24 min', s: 'ACK' },
-  { p: 'high', area: 'DPT1 CO₂-stripper', a: 'CO₂-fan 2 Communication error', tag: 'DPT1-STR0-AV2', age: '30 min', s: 'UNACK' },
+  { p: 'high', area: 'DPT1 CO₂ degasser', a: 'CO₂-fan 2 Communication error', tag: 'DPT1-STR0-AV2', age: '30 min', s: 'UNACK' },
 ]
 
 const AreaLink = ({ children }: { children: ReactNode }) => (
@@ -154,13 +154,13 @@ export function FacilityCard() {
   )
 }
 
-export function DeactivatedCard() {
+export function SuppressedCard() {
   return (
     <Card>
-      <CardHead icon="bell-off" title="Recently deactivated" count="2" right={<Segmented items={[{ l: 'Since sign-in' }, { l: '12 h' }, { l: '24 h' }]} />} />
+      <CardHead icon="bell-off" title="Recently suppressed" count="2" right={<Segmented items={[{ l: 'Since sign-in' }, { l: '12 h' }, { l: '24 h' }]} />} />
       {([
-        ['medium', 'DPT2 UV plant', 'Flow through UV Low alarm', 'DPT2-UVA0-FT1', '7 min ago', 'K. Almeida · Known transient during backwash · reactivates in 8 h'],
-        ['high', 'DPT1 Fish Tank 5', 'Feed screw fault', 'DPT1-FTA5-TB1', '14 min ago', 'E. Sørensen · Nuisance, drive under investigation · reactivates in 1 h'],
+        ['medium', 'DPT2 UV plant', 'Flow through UV Low alarm', 'DPT2-UVA0-FT1', '7 min ago', 'K. Almeida · Known transient during backwash · unblocks in 8 h'],
+        ['high', 'DPT1 Fish Tank 5', 'Feed screw fault', 'DPT1-FTA5-TB1', '14 min ago', 'E. Sørensen · Nuisance, drive under investigation · unblocks in 1 h'],
       ] as const).map(([p, area, a, tag, ago, why]) => (
         <div key={tag} className="flex gap-3 border-b border-slate-200 px-4 py-3.5">
           <Rail level={p} />
@@ -174,7 +174,7 @@ export function DeactivatedCard() {
           </span>
         </div>
       ))}
-      <div className="flex items-center justify-between px-5 py-2.5 text-xs text-slate-600">4 deactivated in total · 3 blocked · 1 out of service <More>View all deactivated</More></div>
+      <div className="flex items-center justify-between px-5 py-2.5 text-xs text-slate-600">4 suppressed in total · 3 blocked · 1 out of service <More>View all suppressed</More></div>
     </Card>
   )
 }
@@ -193,7 +193,7 @@ export function OnCallCard() {
     <Card>
       <CardHead icon="phone-call" title="On-call" count="2 paging" right={<More>Settings</More>} />
       {([
-        ['All alarms', 'Duty phone 1, Duty phone 2, K. Berg, M. Haugen', 'All alarms', undefined],
+        ['All alarms', 'Duty phone 1, Duty phone 2, K. Berg, M. Haugen', 'Low and above', undefined],
         ['Critical alarms', 'E. Sørensen', 'Critical only', undefined],
         ['Night shift', 'Duty phone 1', 'High and above', '23:00'],
       ] as const).map(([n, who, what, from]) => (
@@ -214,7 +214,7 @@ export function NotesCard() {
       <CardHead icon="notebook-pen" title="Notes" count="2 new" right={<More>All notes</More>} />
       <div className="grid grid-cols-3 gap-10 px-5 py-3">
         {[
-          ['Shift handover, 06:00', 'Tank 2 running over planned capacity; O₂ setpoint raised and feed screw output reduced.', 'DPT1 · Day shift', 'E. Sørensen · 04.03.2026 06:02'],
+          ['Shift handover, 06:00', 'Tank 2 running above max biomass; O₂ setpoint raised and feed screw output reduced.', 'DPT1 · Day shift', 'E. Sørensen · 04.03.2026 06:02'],
           ['Feed delivery Wednesday', 'New feed pallet arriving Wednesday AM, clear space in the feed room.', 'Facility', 'K. Berg · 03.03.2026 16:40'],
         ].map(([t, b, where, who]) => (
           <div key={t}>
@@ -252,23 +252,23 @@ const TANKS: [string, string, number, string, number, string][] = [
   ['Tank 1', '89.5', 56, '200', 48, 'In operation'],
   ['Tank 2', '80.4', 22, '204', 56, 'Paused'],
   ['Tank 3', '83.1', 32, '206', 62, 'In operation'],
-  ['Tank 4', '–', -1, '–', -1, 'Deactivated'],
+  ['Tank 4', '–', -1, '–', -1, 'Out of operation'],
   ['Tank 5', '82.9', 31, '201', 50, 'In operation'],
   ['Tank 6', '90.0', 58, '199', 45, 'In operation'],
   ['Tank 7', '87.7', 50, '204', 56, 'In operation'],
   ['Tank 8', '86.7', 46, '199', 45, 'In operation'],
 ]
 
-export function TankVitalsCard() {
+export function TankStatusCard() {
   return (
     <Card>
-      <CardHead icon="gauge" title="Tank vitals and levels" note="Every department and support system · O₂ saturation · tank level · every level sensor" />
+      <CardHead icon="gauge" title="Tank status and levels" note="Every department and support system · O₂ saturation · tank level · every level sensor" />
       <div className="px-5 py-2">
         <div className="flex items-center gap-2.5 text-xs text-slate-600">
           <button className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold tracking-[0.6px] text-ink">
             <NjIcon name="workflow" size={13} color="var(--color-slate-500)" /> DPT1 <span className="text-slate-600">OVERVIEW</span>
           </button>
-          Building 1 · Post-Smolt
+          Building 1 · Post-smolt
           <span className="ml-auto pr-2"><More>Fish Tank</More></span>
         </div>
         <div className="mt-2.5 flex gap-2">
@@ -342,7 +342,7 @@ export function ManeuverCard() {
           {[
             ['04.03.2026 12:52', 'DPT1 Fish Tank 2', 'O₂ saturation setpoint', '92.0 %', '94.0 %', 'E. Sørensen'],
             ['04.03.2026 12:42', 'DPT2 MBBR', 'Biofilter recirculation pump', 'Stopped', 'Running', 'System'],
-            ['04.03.2026 12:23', 'DPT2 CO₂-stripper', 'Stripper fan 2 mode', 'Auto', 'Manual', 'K. Berg'],
+            ['04.03.2026 12:23', 'DPT2 CO₂ degasser', 'CO₂ degasser fan 2 mode', 'Auto', 'Manual', 'K. Berg'],
           ].map(([t, area, m, a, b, who]) => (
             <tr key={t}>
               <td className="border-b border-slate-100 px-3.5 py-2.5 font-mono text-xs text-ink">{t}</td>
@@ -376,9 +376,9 @@ export default function DashboardContent() {
         <DashboardKpis />
       </div>
       <div className="grid grid-cols-2 gap-4"><ActiveAlarmsCard /><FacilityCard /></div>
-      <div className="grid grid-cols-2 gap-4"><DeactivatedCard /><OnCallCard /></div>
+      <div className="grid grid-cols-2 gap-4"><SuppressedCard /><OnCallCard /></div>
       <NotesCard />
-      <TankVitalsCard />
+      <TankStatusCard />
       <ConsumptionCard />
       <ManeuverCard />
     </div>

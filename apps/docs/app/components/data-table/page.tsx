@@ -10,7 +10,7 @@ const td = 'border-b border-slate-100 px-3.5 py-3 text-sm text-slate-600'
 
 const rows = [
   ['DPT1-FIL0-PT1', 'Pump sump', '2.41', 'bar', 'Normal'],
-  ['DPT1-FTA4-OT1', 'DPT1 Fish Tank 4', '6.20', 'mg/L', 'Low'],
+  ['DPT1-FTA4-QT1', 'DPT1 Fish Tank 4', '6.20', 'mg/L', 'Low'],
   ['DPT2-UVA0-FT1', 'Water treatment', '284.0', 'm³/h', 'Normal'],
 ]
 
@@ -151,7 +151,7 @@ const variants: Variant[] = [
               </thead>
               <tbody>
                 <tr>
-                  {['DPT1-FTA4-OT1', 'DPT1 Fish Tank 4', '6.20', 'mg/L', 'Low', '04.03.2026 09:12', 'K. Berg'].map((c, i) => (
+                  {['DPT1-FTA4-QT1', 'DPT1 Fish Tank 4', '6.20', 'mg/L', 'Low', '04.03.2026 09:12', 'K. Berg'].map((c, i) => (
                     <td key={i} className={`${td} whitespace-nowrap ${[0, 2, 3, 5].includes(i) ? 'font-mono text-[13px]' : ''} ${i === 2 ? 'text-right' : ''}`}>{c}</td>
                   ))}
                 </tr>
@@ -180,7 +180,7 @@ const variants: Variant[] = [
       <div className="w-[620px] overflow-hidden rounded-xl border border-slate-200 bg-white">
         <table className="w-full border-collapse">
           <thead>
-            <tr>{['Tank', 'Fish', 'Avg weight', 'Biomass', 'Feed 24 h', 'Mortality 24 h'].map((h, i) => <th key={h} className={`${th} ${i ? 'text-right' : ''}`}>{h}</th>)}</tr>
+            <tr>{['Tank', 'Fish', 'Average weight', 'Biomass', 'Feed today', 'Mortality 24 h'].map((h, i) => <th key={h} className={`${th} ${i ? 'text-right' : ''}`}>{h}</th>)}</tr>
           </thead>
           <tbody>
             {[
@@ -267,7 +267,7 @@ export default function DataTablePage() {
             the unit.
           </>,
           <>
-            A dash &ldquo;—&rdquo; means there is no value. A deactivated tank shows a dash in every column.
+            A dash &ldquo;—&rdquo; means there is no value. A tank out of operation shows a dash in every column.
           </>,
           <>
             Dates in tables are &ldquo;04.03.2026 13:52&rdquo;. Seconds only in event logs.
