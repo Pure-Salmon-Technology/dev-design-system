@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { NavList, Rules, TopBar, type Crumb } from '../../../components/njord-shell'
 import { Mobile, mobileItems } from '../../../components/scope'
 
@@ -109,6 +111,12 @@ export default function NavigationAndBreadcrumbsPage() {
           </>),
         ]}
       />
+      <p className="mt-6 text-[13px] text-slate-600">
+        Related:{' '}
+        <Link href="/patterns/view-only" className="font-semibold text-primary-text underline underline-offset-2">View-only mode</Link> ·{' '}
+        <Link href="/patterns/permissions" className="font-semibold text-primary-text underline underline-offset-2">Roles and permissions</Link> ·{' '}
+        <Link href="/patterns/sign-in" className="font-semibold text-primary-text underline underline-offset-2">Sign-in and inactivity</Link>
+      </p>
     </div>
   )
 }
